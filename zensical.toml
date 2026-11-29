@@ -1,0 +1,218 @@
+[project]
+
+site_name = "PharmaNet Technical Docs"
+site_description = "Complete technical documentation for PharmaNet — a verified pharmacies network and search Technical built with Flutter, React, Supabase, and PostgreSQL."
+site_author = "PharmaNet Team"
+site_url = "https://github.com/pharmanet-org/techical"
+
+nav = [
+  { "Overview" = [
+    { "About PharmaNet" = "index.md" },
+    { "Platform Overview" = "overview/index.md" },
+    { "Architecture" = "overview/architecture.md" },
+    { "Tech Stack" = "overview/tech-stack.md" },
+    { "Database Schema" = "overview/database-schema.md" },
+  ]},
+  { "Mobile App (Flutter)" = [
+    { "Overview" = "mobile/index.md" },
+    { "Getting Started" = "mobile/getting-started.md" },
+    { "Architecture" = "mobile/architecture.md" },
+    { "Features" = [
+      { "Overview" = "mobile/features/index.md" },
+      { "Authentication" = "mobile/features/auth.md" },
+      { "Onboarding" = "mobile/features/onboarding.md" },
+      { "Home" = "mobile/features/home.md" },
+      { "Products" = "mobile/features/products.md" },
+      { "Pharmacies" = "mobile/features/pharmacies.md" },
+      { "Cart & Checkout" = "mobile/features/cart.md" },
+      { "Orders" = "mobile/features/orders.md" },
+      { "Payments" = "mobile/features/payments.md" },
+      { "Promotions & Offers" = "mobile/features/promotions-offers.md" },
+      { "Notifications" = "mobile/features/notifications.md" },
+      { "Profile & Security" = "mobile/features/profile.md" },
+      { "Wishlist" = "mobile/features/wishlist.md" },
+      { "Chat & Messenger" = "mobile/features/chat.md" },
+      { "Reviews" = "mobile/features/reviews.md" },
+      { "Pharmacist Dashboard" = "mobile/features/pharmacist.md" },
+      { "Featured & Subscriptions" = "mobile/features/featured-subscriptions.md" },
+    ]},
+    { "Models" = [
+      { "Overview" = "mobile/models/index.md" },
+      { "User & Profile" = "mobile/models/user.md" },
+      { "Product" = "mobile/models/product.md" },
+      { "Order" = "mobile/models/order.md" },
+      { "Promotion" = "mobile/models/promotion.md" },
+      { "Notification" = "mobile/models/notification.md" },
+      { "Cart" = "mobile/models/cart.md" },
+      { "Address" = "mobile/models/address.md" },
+      { "Chat" = "mobile/models/chat.md" },
+      { "Review" = "mobile/models/review.md" },
+    ]},
+    { "Providers" = [
+      { "Overview" = "mobile/providers/index.md" },
+      { "Auth" = "mobile/providers/auth.md" },
+      { "Products" = "mobile/providers/products.md" },
+      { "Orders" = "mobile/providers/orders.md" },
+      { "Cart" = "mobile/providers/cart.md" },
+      { "Notifications" = "mobile/providers/notifications.md" },
+      { "Promotions" = "mobile/providers/promotions.md" },
+      { "Location" = "mobile/providers/location.md" },
+      { "Settings" = "mobile/providers/settings.md" },
+    ]},
+  ]},
+  { "Admin Web App" = [
+    { "Overview" = "admin-web/index.md" },
+    { "Getting Started" = "admin-web/getting-started.md" },
+    { "Architecture" = "admin-web/architecture.md" },
+    { "Features" = [
+      { "Overview" = "admin-web/features/index.md" },
+      { "Dashboard" = "admin-web/features/dashboard.md" },
+      { "Users" = "admin-web/features/users.md" },
+      { "Products" = "admin-web/features/products.md" },
+      { "Categories" = "admin-web/features/categories.md" },
+      { "Orders" = "admin-web/features/orders.md" },
+      { "Payments" = "admin-web/features/payments.md" },
+      { "CMS: Banners & Pages" = "admin-web/features/cms.md" },
+      { "Promotions" = "admin-web/features/promotions.md" },
+      { "Reports" = "admin-web/features/reports.md" },
+      { "Settings" = "admin-web/features/settings.md" },
+      { "Featured Products" = "admin-web/features/featured-products.md" },
+      { "Pharmacy Subscriptions" = "admin-web/features/subscriptions.md" },
+    ]},
+    { "Services" = "admin-web/services.md" },
+  ]},
+  { "Seller Web App" = [
+    { "Overview" = "seller-web/index.md" },
+    { "Getting Started" = "seller-web/getting-started.md" },
+    { "Architecture" = "seller-web/architecture.md" },
+    { "Features" = [
+      { "Overview" = "seller-web/features/index.md" },
+      { "Dashboard" = "seller-web/features/dashboard.md" },
+      { "Products" = "seller-web/features/products.md" },
+      { "Orders" = "seller-web/features/orders.md" },
+      { "Payments" = "seller-web/features/payments.md" },
+      { "Promotions & Offers" = "seller-web/features/promotions-offers.md" },
+      { "Settings" = "seller-web/features/settings.md" },
+      { "Featured Products" = "seller-web/features/featured-products.md" },
+      { "Subscriptions" = "seller-web/features/subscriptions.md" },
+      { "Reports" = "seller-web/features/reports.md" },
+    ]},
+    { "Services" = "seller-web/services.md" },
+  ]},
+  { "Supabase Backend" = [
+    { "Overview" = "supabase/index.md" },
+    { "Schema" = "supabase/schema.md" },
+    { "Tables" = [
+      { "Profiles" = "supabase/tables/profiles.md" },
+      { "Sellers (Pharmacies)" = "supabase/tables/sellers.md" },
+      { "Products" = "supabase/tables/products.md" },
+      { "Categories & Brands" = "supabase/tables/categories.md" },
+      { "Orders" = "supabase/tables/orders.md" },
+      { "Notifications" = "supabase/tables/notifications.md" },
+      { "Promotions & Offers" = "supabase/tables/promotions.md" },
+      { "Banners" = "supabase/tables/banners.md" },
+      { "Subscriptions" = "supabase/tables/subscriptions.md" },
+      { "Featured Products" = "supabase/tables/featured-products.md" },
+      { "Addresses" = "supabase/tables/addresses.md" },
+      { "Reviews" = "supabase/tables/reviews.md" },
+      { "Chats & Messages" = "supabase/tables/chats.md" },
+      { "Settings & Pages" = "supabase/tables/settings.md" },
+    ]},
+    { "Views" = "supabase/views.md" },
+    { "RLS Policies" = "supabase/rls-policies.md" },
+    { "Realtime" = "supabase/realtime.md" },
+    { "Migrations" = "supabase/migrations.md" },
+  ]},
+  { "Guides" = [
+    { "Overview" = "guides/index.md" },
+    { "Local Setup" = "guides/setup-local.md" },
+    { "Database Setup" = "guides/setup-database.md" },
+    { "Contributing" = "guides/contribute.md" },
+    { "Debugging" = "guides/debugging.md" },
+    { "Deployment" = "guides/deployment.md" },
+  ]},
+  { "Contributing" = "contributing.md" },
+]
+
+[project.theme]
+language = "en"
+logo = "https://avatars.githubusercontent.com/u/259612302?s=200&v=4"
+favicon = "https://avatars.githubusercontent.com/u/259612302?s=200&v=4"
+
+features = [
+    "announce.dismiss",
+    "content.code.annotate",
+    "content.code.copy",
+    "content.code.select",
+    "content.footnote.tooltips",
+    "content.tabs.link",
+    "content.tooltips",
+    "navigation.footer",
+    "navigation.indexes",
+    "navigation.instant",
+    "navigation.instant.prefetch",
+    "navigation.path",
+    "navigation.sections",
+    "navigation.top",
+    "navigation.tracking",
+    "search.highlight",
+]
+
+[project.theme.font]
+text = "Inter"
+code = "Jetbrains Mono"
+
+[[project.theme.palette]]
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to light mode"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/github"
+link = "https://github.com/pharmanet-org"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/github"
+link = "https://github.com/pharmanet-org/pharmanet-guide-docs/issues"
+name = "Report an issue"
+
+[project.markdown_extensions.abbr]
+[project.markdown_extensions.admonition]
+[project.markdown_extensions.attr_list]
+[project.markdown_extensions.def_list]
+[project.markdown_extensions.footnotes]
+[project.markdown_extensions.md_in_html]
+[project.markdown_extensions.toc]
+permalink = true
+[project.markdown_extensions.pymdownx.arithmatex]
+generic = true
+[project.markdown_extensions.pymdownx.betterem]
+[project.markdown_extensions.pymdownx.caret]
+[project.markdown_extensions.pymdownx.details]
+[project.markdown_extensions.pymdownx.emoji]
+emoji_generator = "zensical.extensions.emoji.to_svg"
+emoji_index = "zensical.extensions.emoji.twemoji"
+[project.markdown_extensions.pymdownx.highlight]
+anchor_linenums = true
+line_spans = "__span"
+pygments_lang_class = true
+[project.markdown_extensions.pymdownx.inlinehilite]
+[project.markdown_extensions.pymdownx.keys]
+[project.markdown_extensions.pymdownx.magiclink]
+[project.markdown_extensions.pymdownx.mark]
+[project.markdown_extensions.pymdownx.smartsymbols]
+[project.markdown_extensions.pymdownx.superfences]
+custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" }
+]
+[project.markdown_extensions.pymdownx.tabbed]
+alternate_style = true
+combine_header_slug = true
+[project.markdown_extensions.pymdownx.tasklist]
+custom_checkbox = true
+[project.markdown_extensions.pymdownx.tilde]
