@@ -5,7 +5,7 @@ description: Admin dashboard with KPI cards, revenue charts, and recent activity
 
 # Dashboard
 
-Source: `pharmanet-admin/src/pages/Dashboard/Dashboard.jsx`
+Source: `servicebook-admin/src/pages/Dashboard/Dashboard.jsx`
 
 ## Overview
 
@@ -16,9 +16,9 @@ The dashboard provides a high-level view of platform metrics with real-time data
 | Metric | Source |
 |--------|--------|
 | Total Users | `dashboardService.getStats()` |
-| Total Sellers (Pharmacies) | `dashboardService.getStats()` |
-| Total Products | `dashboardService.getStats()` |
-| Pending Prescriptions | `dashboardService.getStats()` |
+| Total Sellers (Service Providers) | `dashboardService.getStats()` |
+| Total Services | `dashboardService.getStats()` |
+| Pending Booking Requests | `dashboardService.getStats()` |
 | Revenue Overview | `dashboardService.getStats()` |
 
 Each KPI card shows: current value, trend arrow (up/down), and percentage change.
@@ -27,9 +27,9 @@ Each KPI card shows: current value, trend arrow (up/down), and percentage change
 
 | Chart | Type | Data Source |
 |-------|------|-------------|
-| Revenue Overview | AreaChart | Latest orders |
-| Sales by Category | PieChart | Order items by category |
-| Daily Sales Volume | BarChart | Order totals by day |
+| Revenue Overview | AreaChart | Latest bookings |
+| Sales by Category | PieChart | Booking items by category |
+| Daily Sales Volume | BarChart | Booking totals by day |
 
 ## Components
 
@@ -39,7 +39,7 @@ Each KPI card shows: current value, trend arrow (up/down), and percentage change
 | `RevenueChart` | `components/dashboard/RevenueChart.jsx` | Revenue area chart |
 | `SalesChart` | `components/dashboard/SalesChart.jsx` | Daily sales bar chart |
 | `QuickActions` | `components/dashboard/QuickActions.jsx` | Common action shortcuts |
-| `RecentActivity` | `components/dashboard/RecentActivity.jsx` | Recent orders list |
+| `RecentActivity` | `components/dashboard/RecentActivity.jsx` | Recent bookings list |
 
 ## Data Flow
 

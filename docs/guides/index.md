@@ -8,10 +8,10 @@ description: Guides for local development, database setup, contributing, debuggi
 <div class="grid cards" markdown>
 
 -   :fontawesome-solid-laptop-code: [**Local Setup**](./setup-local.md)
-    Get Pharmanet running on your machine in minutes
+    Get ServiceBook running on your machine in minutes
 
 -   :fontawesome-solid-database: [**Database Setup**](./setup-database.md)
-    Initialize and configure Supabase locally or in production
+    Initialize and configure Supabase locally or in serviceion
 
 -   :fontawesome-solid-code-branch: [**Contributing**](./../contributing.md)
     PR workflow, commit conventions, and coding standards

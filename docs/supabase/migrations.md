@@ -11,30 +11,30 @@ Migration documentation is stored as markdown files in each web app's `migration
 
 ### Admin Web App
 
-Source: `pharmanet-admin/migrations/`
+Source: `servicebook-admin/migrations/`
 
 | File | Description |
 |------|-------------|
-| `01_create_pharmacy_subscriptions.md` | Pharmacy subscription tracking |
-| `02_create_featured_product_payments.md` | Paid featured product placements |
-| `03_visibility_filters.md` | Subscription-based pharmacy visibility |
+| `01_create_service provider_subscriptions.md` | Service Provider subscription tracking |
+| `02_create_featured_service_payments.md` | Paid featured service placements |
+| `03_visibility_filters.md` | Subscription-based service provider visibility |
 | `04_create_promotions_and_offers.md` | Campaigns + seller discount offers |
 
 ### Seller Web App
 
-Source: `pharmanet-web/migrations/`
+Source: `servicebook-web/migrations/`
 
 | File | Description |
 |------|-------------|
-| `01_create_pharmacy_subscriptions.md` | Pharmacy subscription tracking |
-| `02_create_featured_product_payments.md` | Paid featured product placements |
-| `03_visibility_filters.md` | Subscription-based pharmacy visibility |
+| `01_create_service provider_subscriptions.md` | Service Provider subscription tracking |
+| `02_create_featured_service_payments.md` | Paid featured service placements |
+| `03_visibility_filters.md` | Subscription-based service provider visibility |
 
 ## Master Migration SQL
 
 A complete SQL migration file exists at the project root:
 
-Source: `/home/blackginger/Git-projects/pharmanet/supabase_complete_migration.sql`
+Source: `/home/blackginger/Git-projects/servicebook/supabase_complete_migration.sql`
 
 This file contains:
 - All table definitions (CREATE TABLE)
@@ -51,7 +51,7 @@ This file contains:
 # Open SQL Editor → paste supabase_complete_migration.sql → Run
 
 # Option 2: Prisma (web apps)
-cd pharmanet-admin
+cd servicebook-admin
 npx prisma db push
 
 # Option 3: psql directly

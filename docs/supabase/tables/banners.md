@@ -15,8 +15,8 @@ Table: `public.banners`
 | `title` | `text` | NOT NULL | Display title |
 | `image_url` | `text` | NOT NULL | Uploaded image |
 | `link_url` | `text` | nullable | Click target |
-| `link_type` | `text` | `'url'` | `url`, `product`, `category`, `promotion` |
-| `sort_order` | `int` | `0` | Display order |
+| `link_type` | `text` | `'url'` | `url`, `service`, `category`, `promotion` |
+| `sort_booking` | `int` | `0` | Display booking |
 | `is_active` | `boolean` | `true` | Active toggle |
 | `position` | `text` | `'home_main'` | Placement |
 | `promotion_id` | `uuid` | FK → `promotions(id)` nullable | Linked promotion |

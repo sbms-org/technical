@@ -1,27 +1,27 @@
 ---
 icon: lucide/credit-card
-description: Chapa payment gateway integration for order checkout and featured product purchases.
+description: Chapa payment gateway integration for booking checkout and featured service purchases.
 ---
 
 # Payments
 
-Source: `pharmanet/lib/core/services/payment_service.dart`
+Source: `servicebook/lib/core/services/payment_service.dart`
 
 ## Integration
 
-PharmaNet uses **Chapa** as its primary payment gateway for Ethiopian Birr (ETB) transactions.
+ServiceBook uses **Chapa** as its primary payment gateway for Ethiopian Birr (ETB) transactions.
 
 ## Payment Use Cases
 
 | Use Case | Flow | Location |
 |----------|------|----------|
-| Order Payment | Hosted checkout → callback → confirm | `CheckoutPage` → `PaymentSuccessPage` |
-| Featured Product | Hosted checkout → callback → activate | `SellerProductSelection` (web) |
+| Booking Payment | Hosted checkout → callback → confirm | `CheckoutPage` → `PaymentSuccessPage` |
+| Featured Service | Hosted checkout → callback → activate | `SellerServiceSelection` (web) |
 | Subscription | Hosted checkout → callback → activate | `NewSubscription` (web) |
 
 ## ChapaService
 
-Source: `pharmanet/lib/core/services/payment_service.dart`
+Source: `servicebook/lib/core/services/payment_service.dart`
 
 | Method | Description |
 |--------|-------------|
@@ -36,15 +36,15 @@ sequenceDiagram
     participant CP as Chapa API
     participant S as Supabase
 
-    App->>S: Create order (status: pending)
-    S-->>App: Order ID
+    App->>S: Create booking (status: pending)
+    S-->>App: Booking ID
     App->>App: Generate tx_ref
     App->>CP: Initialize payment
     CP-->>App: Checkout URL
     App->>App: Open URL in WebView/browser
     User->>CP: Complete payment
     CP-->>App: Redirect to callback URL
-    App->>S: Update payment + order status
+    App->>S: Update payment + booking status
     App->>App: Navigate to success page
 ```
 
@@ -68,14 +68,14 @@ const txRef = `PHARMA_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
 
 ## API
 
-Source: `pharmanet/lib/core/api/order_api.dart`
+Source: `servicebook/lib/core/api/booking_api.dart`
 
 | Method | Description |
 |--------|-------------|
-| `updatePaymentStatus(orderId, status)` | Update after Chapa callback |
+| `updatePaymentStatus(bookingId, status)` | Update after Chapa callback |
 
 ## Related
 
 - [Cart & Checkout](./cart.md) — Checkout flow
-- [Orders](./orders.md) — Post-payment order management
+- [Bookings](./bookings.md) — Post-payment booking management
 - [Admin: Payments](../../admin-web/features/payments.md) — Admin transaction management

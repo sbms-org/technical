@@ -1,46 +1,46 @@
 ---
 icon: lucide/package
-description: Order providers — list, real-time stream, and detail.
+description: Booking providers — list, real-time stream, and detail.
 ---
 
-# Orders Providers
+# Bookings Providers
 
-Source: `pharmanet/lib/core/providers/order_provider.dart`
+Source: `servicebook/lib/core/providers/booking_provider.dart`
 
 ## Provider Reference
 
 | Provider | Type | Description |
 |----------|------|-------------|
-| `ordersProvider` | `StateNotifierProvider<AsyncValue<List<Order>>>` | Order list with CRUD actions |
-| `orderStreamProvider` | `StreamProvider<List<Map<String, dynamic>>>` | Real-time order updates |
-| `orderDetailsProvider` | `FutureProvider.family<Map<String, dynamic>, String>` | Single order detail |
+| `bookingsProvider` | `StateNotifierProvider<AsyncValue<List<Booking>>>` | Booking list with CRUD actions |
+| `bookingStreamProvider` | `StreamProvider<List<Map<String, dynamic>>>` | Real-time booking updates |
+| `bookingDetailsProvider` | `FutureProvider.family<Map<String, dynamic>, String>` | Single booking detail |
 
-## Order Stream (Real-time)
+## Booking Stream (Real-time)
 
 ```dart
-final orderStreamProvider = StreamProvider<List<Map<String, dynamic>>>((ref) {
+final bookingStreamProvider = StreamProvider<List<Map<String, dynamic>>>((ref) {
   final userId = ref.watch(currentUserProvider)?.id;
   if (userId == null) return Stream.value([]);
 
   return supabase
-    .from('orders')
+    .from('bookings')
     .stream(primaryKey: ['id'])
     .eq('user_id', userId)
-    .order('created_at', ascending: false);
+    .booking('created_at', ascending: false);
 });
 ```
 
-Orders update in real-time as sellers/admins change order statuses.
+Bookings update in real-time as sellers/admins change booking statuses.
 
 ## Usage
 
 ```dart
-final ordersAsync = ref.watch(ordersProvider);
-final orders = ref.watch(orderStreamProvider);
-final details = ref.watch(orderDetailsProvider(orderId));
+final bookingsAsync = ref.watch(bookingsProvider);
+final bookings = ref.watch(bookingStreamProvider);
+final details = ref.watch(bookingDetailsProvider(bookingId));
 ```
 
 ## Related
 
-- [Orders Feature](../features/orders.md) — UI and API
-- [Order Model](../models/order.md) — Data model fields
+- [Bookings Feature](../features/bookings.md) — UI and API
+- [Booking Model](../models/booking.md) — Data model fields

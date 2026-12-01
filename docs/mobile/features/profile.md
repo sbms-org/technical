@@ -5,7 +5,7 @@ description: User profile, account settings, security, addresses, and preference
 
 # Profile & Security
 
-Source: `pharmanet/lib/features/profile/`
+Source: `servicebook/lib/features/profile/`
 
 ## Pages
 
@@ -18,7 +18,7 @@ Source: `pharmanet/lib/features/profile/`
 | `ShippingAddressPage` | `features/profile/presentation/pages/shipping_address_page.dart` | Address list |
 | `AddAddressPage` | `features/profile/presentation/pages/add_address_page.dart` | New address form |
 | `BookmarksPage` | `features/profile/presentation/pages/bookmarks_page.dart` | Saved bookmarks |
-| `HistoryPage` | `features/profile/presentation/pages/history_page.dart` | Order/recent activity |
+| `HistoryPage` | `features/profile/presentation/pages/history_page.dart` | Booking/recent activity |
 | `PaymentMethodsPage` | `features/profile/presentation/pages/payment_methods_page.dart` | Saved payment methods |
 | `AboutUsPage` | `features/profile/presentation/pages/about_us_page.dart` | App info |
 | `HelpCenterPage` | `features/profile/presentation/pages/help_center_page.dart` | Support & FAQ |
@@ -56,14 +56,14 @@ Source: `pharmanet/lib/features/profile/`
 | Biometric auth | `securitySettingsProvider` | Toggle fingerprint/Face ID |
 | Two-factor auth | `securitySettingsProvider` | 2FA via email/SMS |
 | SMS verification | `securitySettingsProvider` | Verify actions via SMS |
-| Hide order history | `securitySettingsProvider` | Privacy toggle |
+| Hide booking history | `securitySettingsProvider` | Privacy toggle |
 | Data sharing | `securitySettingsProvider` | Analytics opt-out |
 
 ## Profile Model
 
-Source: `pharmanet/lib/core/models/profile_model.dart`
+Source: `servicebook/lib/core/models/profile_model.dart`
 
-Fields include: `id`, `email`, `firstName`, `lastName`, `phone`, `role`, `profilePictureUrl`, `fcmToken`, `biometricEnabled`, `appLockPin`, `twoFactorEnabled`, and pharmacy relationship `Seller?`.
+Fields include: `id`, `email`, `firstName`, `lastName`, `phone`, `role`, `profilePictureUrl`, `fcmToken`, `biometricEnabled`, `appLockPin`, `twoFactorEnabled`, and service provider relationship `Seller?`.
 
 ## Related
 

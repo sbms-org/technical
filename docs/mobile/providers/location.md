@@ -5,7 +5,7 @@ description: Location provider — GPS position and state management.
 
 # Location Provider
 
-Source: `pharmanet/lib/core/providers/location_provider.dart`
+Source: `servicebook/lib/core/providers/location_provider.dart`
 
 ## Provider Reference
 
@@ -43,11 +43,11 @@ class LocationState {
 final locationState = ref.watch(locationProvider);
 final currentPosition = locationState.position;
 
-// Nearby pharmacies use this location
-final nearby = ref.watch(nearbyPharmaciesProvider);
+// Nearby service providers use this location
+final nearby = ref.watch(nearbyService ProvidersProvider);
 ```
 
 ## Related
 
-- [Pharmacies Feature](../features/pharmacies.md) — Nearby pharmacy discovery
+- [Service Providers Feature](../features/service providers.md) — Nearby service provider discovery
 - [Location Service](../architecture.md) — Service layer

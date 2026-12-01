@@ -1,6 +1,6 @@
 ---
 icon: lucide/rocket
-description: Prerequisites and setup instructions for the PharmaNet Seller Web App.
+description: Prerequisites and setup instructions for the ServiceBook Seller Web App.
 ---
 
 # Getting Started
@@ -18,8 +18,8 @@ description: Prerequisites and setup instructions for the PharmaNet Seller Web A
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/anomalyco/pharmanet.git
-cd pharmanet/pharmanet-web
+git clone https://github.com/anomalyco/servicebook.git
+cd servicebook/servicebook-web
 npm install
 ```
 
@@ -51,15 +51,15 @@ npm run dev
 
 ### 5. Login
 
-Use seller credentials (email/password). The app validates the `seller` role and loads the associated pharmacy profile on login.
+Use seller credentials (email/password). The app validates the `seller` role and loads the associated service provider profile on login.
 
 ## Scripts
 
 | Script | Command |
 |--------|---------|
 | `npm run dev` | Development server |
-| `npm run build` | Production build |
-| `npm run preview` | Preview production build |
+| `npm run build` | Serviceion build |
+| `npm run preview` | Preview serviceion build |
 | `npm run lint` | ESLint check |
 | `npm test` | Vitest |
 | `npm run db:push` | Push Prisma schema |

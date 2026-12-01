@@ -26,7 +26,7 @@ Table: `public.profiles`
 | `two_factor_enabled` | `boolean` | `false` | 2FA |
 | `sms_verification_enabled` | `boolean` | `true` | SMS verify |
 | `email_verification_enabled` | `boolean` | `true` | Email verify |
-| `hide_order_history` | `boolean` | `false` | Privacy |
+| `hide_booking_history` | `boolean` | `false` | Privacy |
 | `data_sharing_enabled` | `boolean` | `true` | Analytics |
 | `location_services_enabled` | `boolean` | `true` | Location |
 | `app_lock_pin` | `text` | nullable | Hashed PIN |
@@ -47,5 +47,5 @@ Table: `public.profiles`
 
 ## Related
 
-- [Sellers](./sellers.md) — Pharmacy profile (1:1 with this table)
+- [Sellers](./sellers.md) — Service Provider profile (1:1 with this table)
 - [Mobile: Profile Model](../../mobile/models/user.md) — Flutter model 

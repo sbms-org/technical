@@ -5,23 +5,23 @@ description: Store profile management, payment/bank info, and notification prefe
 
 # Settings
 
-Source: `pharmanet-web/src/pages/Settings/Settings.jsx`
+Source: `servicebook-web/src/pages/Settings/Settings.jsx`
 
 ## Tabs
 
 | Tab | Component | Description |
 |-----|-----------|-------------|
-| Store Profile | `StoreProfile` | Pharmacy name, logo, description, contact |
+| Store Profile | `StoreProfile` | Service Provider name, logo, description, contact |
 | Payment Info | `PaymentInfo` | Bank account details for payouts |
 | Notifications | `NotificationPreferences` | Push notification toggles |
 
 ## Services
 
-Source: `pharmanet-web/src/services/sellerSettings.js`
+Source: `servicebook-web/src/services/sellerSettings.js`
 
 | Function | Description |
 |----------|-------------|
-| `getStoreProfile()` | Pharmacy profile with user info |
+| `getStoreProfile()` | Service Provider profile with user info |
 | `updateStoreProfile(data)` | Update store name, description, logo, contact, address |
 | `getPaymentInfo()` | Bank account info |
 | `updatePaymentInfo(data)` | Update bank details |
@@ -30,10 +30,10 @@ Source: `pharmanet-web/src/services/sellerSettings.js`
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `storeName` | String | Pharmacy name |
+| `storeName` | String | Service Provider name |
 | `storeLogo` | File/URL | Logo image |
 | `storeBanner` | File/URL | Banner image |
-| `storeDescription` | Text | About the pharmacy |
+| `storeDescription` | Text | About the service provider |
 | `operatingHours` | JSON | Daily hours |
 | `businessAddress` | Text | Physical address |
 | `businessPhone` | String | Contact number |

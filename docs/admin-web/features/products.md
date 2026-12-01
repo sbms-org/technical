@@ -1,75 +1,75 @@
 ---
 icon: lucide/pill
-description: Product management — CRUD, approval workflow, variants, brands, and attributes.
+description: Service management — CRUD, approval workflow, variants, brands, and attributes.
 ---
 
-# Products
+# Services
 
-Source: `pharmanet-admin/src/pages/Products/Products.jsx`
+Source: `servicebook-admin/src/pages/Services/Services.jsx`
 
 ## Tabs
 
 | Tab | Component | Description |
 |-----|-----------|-------------|
-| All Products | `ProductList` | Table with filters, search, pagination |
-| Pending Approval | `ProductApproval` | Approve/reject queue |
+| All Services | `ServiceList` | Table with filters, search, pagination |
+| Pending Approval | `ServiceApproval` | Approve/reject queue |
 | Brands | `Brands` | Manufacturer CRUD |
-| Attributes | `ProductAttributes` | Variant option management |
+| Attributes | `ServiceAttributes` | Variant option management |
 
 ## Redux Slice
 
-Source: `pharmanet-admin/src/store/productSlice.js`
+Source: `servicebook-admin/src/store/serviceSlice.js`
 
 | Action | Description |
 |--------|-------------|
-| `fetchProducts()` | Product list with filters |
-| `fetchPendingProducts()` | Approval queue |
-| `approveProduct(id)` | Set status to approved |
-| `rejectProduct(id, reason)` | Reject with reason |
-| `createProduct(payload)` | New product |
-| `updateProduct(id, payload)` | Edit product |
-| `deleteProduct(id)` | Delete product |
+| `fetchServices()` | Service list with filters |
+| `fetchPendingServices()` | Approval queue |
+| `approveService(id)` | Set status to approved |
+| `rejectService(id, reason)` | Reject with reason |
+| `createService(payload)` | New service |
+| `updateService(id, payload)` | Edit service |
+| `deleteService(id)` | Delete service |
 | `toggleFeatured(id)` | Toggle featured flag |
 
 ## Service
 
-Source: `pharmanet-admin/src/services/products.js`
+Source: `servicebook-admin/src/services/services.js`
 
 | Function | Description |
 |----------|-------------|
-| `getProducts(params)` | List with filters and subscription filter for mobile |
-| `uploadProductImages(files)` | Upload to Supabase Storage |
-| `createProduct(payload)` | Handles FormData with images |
-| `updateProduct(id, payload)` | Handles FormData with images |
-| `approveProduct(id)` | Approve + send notification to seller |
-| `rejectProduct(id, reason)` | Reject + send notification |
+| `getServices(params)` | List with filters and subscription filter for mobile |
+| `uploadServiceImages(files)` | Upload to Supabase Storage |
+| `createService(payload)` | Handles FormData with images |
+| `updateService(id, payload)` | Handles FormData with images |
+| `approveService(id)` | Approve + send notification to seller |
+| `rejectService(id, reason)` | Reject + send notification |
 
 ## Components
 
 | Component | File | Description |
 |-----------|------|-------------|
-| `ProductList` | `components/products/ProductList.jsx` | Table with filters, actions |
-| `ProductFormModal` | `components/products/ProductFormModal.jsx` | Create/edit form with image upload |
-| `ProductApproval` | `components/products/ProductApproval.jsx` | Review queue |
-| `Brands` | `components/products/Brands.jsx` | Brand CRUD |
-| `ProductAttributes` | `components/products/ProductAttributes.jsx` | Variant option CRUD |
-| `VariantManager` | `components/products/VariantManager.jsx` | Variant configuration |
-| `CombinationsTable` | `components/products/CombinationsTable.jsx` | SKU-level variant grid |
+| `ServiceList` | `components/services/ServiceList.jsx` | Table with filters, actions |
+| `ServiceFormModal` | `components/services/ServiceFormModal.jsx` | Create/edit form with image upload |
+| `ServiceApproval` | `components/services/ServiceApproval.jsx` | Review queue |
+| `Brands` | `components/services/Brands.jsx` | Brand CRUD |
+| `ServiceAttributes` | `components/services/ServiceAttributes.jsx` | Variant option CRUD |
+| `VariantManager` | `components/services/VariantManager.jsx` | Variant configuration |
+| `CombinationsTable` | `components/services/CombinationsTable.jsx` | SKU-level variant grid |
 
-## Product Analytics
+## Service Analytics
 
-Route: `/products/:id/analytics`
+Route: `/services/:id/analytics`
 
-Source: `pharmanet-admin/src/pages/Products/ProductAnalytics.jsx`
+Source: `servicebook-admin/src/pages/Services/ServiceAnalytics.jsx`
 
 Shows:
-- Product info card
-- Stats: Revenue, Units Sold, Orders, Avg Order Value
+- Service info card
+- Stats: Revenue, Units Sold, Bookings, Avg Booking Value
 - 30-day sales trend chart
-- Recent orders table for the product
+- Recent bookings table for the service
 
 ## Related
 
-- [Users](./users.md) — User management, pharmacy approval
+- [Users](./users.md) — User management, service provider approval
 - [Categories](./categories.md) — Category tree management
-- [DB: Products](../../supabase/tables/products.md) — Products table
+- [DB: Services](../../supabase/tables/services.md) — Services table

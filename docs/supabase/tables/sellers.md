@@ -1,9 +1,9 @@
 ---
 icon: lucide/store
-description: Sellers table — pharmacy registration, approval workflow, and business details.
+description: Sellers table — service provider registration, approval workflow, and business details.
 ---
 
-# Sellers (Pharmacies)
+# Sellers (Service Providers)
 
 Table: `public.sellers`
 
@@ -13,14 +13,14 @@ Table: `public.sellers`
 |--------|------|---------|-------------|
 | `id` | `uuid` | PK | UUID |
 | `user_id` | `uuid` | FK → `profiles(id)` | Owner |
-| `store_name` | `text` | NOT NULL | Pharmacy name |
+| `store_name` | `text` | NOT NULL | Service Provider name |
 | `store_slug` | `text` | NOT NULL | URL-friendly |
 | `store_logo` | `text` | nullable | Logo URL |
 | `store_banner` | `text` | nullable | Banner URL |
 | `store_description` | `text` | nullable | About |
-| `pharmacist_name` | `text` | nullable | Licensed pharmacist |
-| `pharmacist_license_number` | `text` | nullable | License ID |
-| `pharmacy_license_number` | `text` | nullable | Pharmacy license |
+| `service provider_name` | `text` | nullable | Licensed service provider |
+| `service provider_license_number` | `text` | nullable | License ID |
+| `service provider_license_number` | `text` | nullable | Service Provider license |
 | `business_registration` | `text` | nullable | Reg number |
 | `business_license_url` | `text` | nullable | Document |
 | `tax_id` | `text` | nullable | Tax ID |
@@ -38,7 +38,7 @@ Table: `public.sellers`
 | `is_featured` | `boolean` | `false` | Featured flag |
 | `rating` | `numeric` | `0` | Average rating |
 | `total_revenue` | `numeric` | `0` | Cumulative |
-| `total_orders` | `integer` | `0` | Order count |
+| `total_bookings` | `integer` | `0` | Booking count |
 | `created_at` | `timestamptz` | `now()` | |
 | `updated_at` | `timestamptz` | `now()` | |
 
@@ -58,4 +58,4 @@ Table: `public.sellers`
 ## Related
 
 - [Profiles](./profiles.md) — Owner profile
-- [Products](./products.md) — Pharmacy inventory
+- [Services](./services.md) — Service Provider inventory

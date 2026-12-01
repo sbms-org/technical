@@ -5,7 +5,7 @@ description: Deep dive into the admin web app's code structure, Redux store, and
 
 # Architecture
 
-Source: `pharmanet-admin/src/`
+Source: `servicebook-admin/src/`
 
 ## Project Structure
 
@@ -19,12 +19,12 @@ src/
 │   ├── common/                  # DataTable, ErrorBoundary, LoadingSpinner, etc.
 │   ├── layouts/                 # Header, Sidebar, MainLayout, AuthLayout
 │   ├── dashboard/               # Charts, StatsCards, QuickActions
-│   ├── products/                # ProductForm, ProductList, VariantManager
-│   ├── orders/                  # OrderList, OrderDetails, OrderTimeline
-│   ├── users/                   # UserList, ApprovePharmacies, DocumentViewer
+│   ├── services/                # ServiceForm, ServiceList, VariantManager
+│   ├── bookings/                  # BookingList, BookingDetails, BookingTimeline
+│   ├── users/                   # UserList, ApproveService Providers, DocumentViewer
 │   ├── payments/                # TransactionList, ChapaConfig, PaymentLogs
 │   ├── cms/                     # Banners, BannerForm, PageEditor
-│   ├── reports/                 # SalesReport, ProductPerformance
+│   ├── reports/                 # SalesReport, ServicePerformance
 │   ├── settings/                # GeneralSettings, EmailSettings
 │   └── categories/              # CategoryTree, CategoryForm
 ├── pages/                       # Lazy-loaded page components
@@ -46,15 +46,15 @@ const router = createBrowserRouter([
     children: [
       { index: true, element: <Dashboard /> },
       { path: 'users', element: <Users /> },
-      { path: 'products', element: <Products /> },
-      { path: 'orders', element: <Orders /> },
+      { path: 'services', element: <Services /> },
+      { path: 'bookings', element: <Bookings /> },
       { path: 'payments', element: <Payments /> },
       { path: 'cms', element: <CMS /> },
       { path: 'promotions', element: <Promotions /> },
       { path: 'reports', element: <Reports /> },
       { path: 'settings', element: <Settings /> },
-      { path: 'featured-products', element: <AdminFeaturedProducts /> },
-      { path: 'subscriptions', element: <AdminPharmacySubscriptions /> },
+      { path: 'featured-services', element: <AdminFeaturedServices /> },
+      { path: 'subscriptions', element: <AdminService ProviderSubscriptions /> },
     ],
   },
   {
@@ -80,13 +80,13 @@ const store = configureStore({
   reducer: {
     auth: authReducer,
     users: userReducer,
-    products: productReducer,
-    orders: orderReducer,
+    services: serviceReducer,
+    bookings: bookingReducer,
     ui: uiReducer,
     dashboard: dashboardReducer,
     categories: categoryReducer,
-    featureProduct: featureProductReducer,
-    pharmacySubscription: pharmacySubscriptionReducer,
+    featureService: featureServiceReducer,
+    service providerSubscription: service providerSubscriptionReducer,
   },
 });
 ```
@@ -98,14 +98,14 @@ const store = configureStore({
 | Dashboard | `DashboardIcon` | `/` |
 | Users | `PeopleIcon` | `/users` |
 | Categories | `CategoryIcon` | `/categories` |
-| Products | `InventoryIcon` | `/products` |
-| Orders | `ReceiptLongIcon` | `/orders` |
+| Services | `InventoryIcon` | `/services` |
+| Bookings | `ReceiptLongIcon` | `/bookings` |
 | Payments | `PaymentIcon` | `/payments` |
 | CMS | `ArticleIcon` | `/cms` |
 | Reports | `AssessmentIcon` | `/reports` |
 | Settings | `SettingsIcon` | `/settings` |
-| Featured Products | `StarIcon` | `/featured-products` |
-| Subscriptions | `LocalPharmacyIcon` | `/subscriptions` |
+| Featured Services | `StarIcon` | `/featured-services` |
+| Subscriptions | `LocalService ProviderIcon` | `/subscriptions` |
 | Promotions | `CampaignIcon` | `/promotions` |
 
 ## Data Flow

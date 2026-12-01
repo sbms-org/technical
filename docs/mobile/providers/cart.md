@@ -5,7 +5,7 @@ description: Cart provider — local state synced with Supabase.
 
 # Cart Provider
 
-Source: `pharmanet/lib/core/providers/cart_provider.dart`
+Source: `servicebook/lib/core/providers/cart_provider.dart`
 
 ## Provider Reference
 
@@ -17,9 +17,9 @@ Source: `pharmanet/lib/core/providers/cart_provider.dart`
 
 | Method | Description |
 |--------|-------------|
-| `addItem(product, quantity)` | Add or increment quantity |
-| `removeItem(productId)` | Remove from cart |
-| `updateQuantity(productId, quantity)` | Set quantity |
+| `addItem(service, quantity)` | Add or increment quantity |
+| `removeItem(serviceId)` | Remove from cart |
+| `updateQuantity(serviceId, quantity)` | Set quantity |
 | `clearCart()` | Empty cart |
 | `loadCart()` | Sync from Supabase on app start |
 
@@ -31,7 +31,7 @@ The notifier keeps the Supabase `cart_items` table in sync with every mutation.
 @freezed
 class CartItem with _$CartItem {
   const factory CartItem({
-    required Product product,
+    required Service service,
     @Default(1) int quantity,
   }) = _CartItem;
 }
@@ -44,7 +44,7 @@ final cart = ref.watch(cartProvider);
 final cartNotifier = ref.read(cartProvider.notifier);
 
 // Add to cart
-cartNotifier.addItem(product, 1);
+cartNotifier.addItem(service, 1);
 
 // Get total items
 final itemCount = cart.fold<int>(0, (sum, item) => sum + item.quantity);

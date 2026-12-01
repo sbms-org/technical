@@ -1,6 +1,6 @@
 ---
 icon: lucide/message-square
-description: Chats, chat_participants, and messages tables for real-time messaging between customers and pharmacies.
+description: Chats, chat_participants, and messages tables for real-time messaging between customers and service providers.
 ---
 
 # Chats & Messages
@@ -12,10 +12,10 @@ Table: `public.chats`
 | Column | Type | Default | Description |
 |--------|------|---------|-------------|
 | `id` | `uuid` | PK | UUID |
-| `product_id` | `uuid` | FK → `products(id)` nullable | |
-| `order_id` | `uuid` | FK → `orders(id)` nullable | |
+| `service_id` | `uuid` | FK → `services(id)` nullable | |
+| `booking_id` | `uuid` | FK → `bookings(id)` nullable | |
 | `customer_id` | `uuid` | FK → `profiles(id)` | Customer |
-| `pharmacy_id` | `uuid` | FK → `sellers(id)` | Pharmacy |
+| `service provider_id` | `uuid` | FK → `sellers(id)` | Service Provider |
 | `is_active` | `boolean` | `true` | |
 | `last_message` | `text` | nullable | Preview |
 | `last_message_time` | `timestamptz` | nullable | |
@@ -51,7 +51,7 @@ Table: `public.messages`
 ## Indexes
 
 - `idx_chats_customer` on `chats(customer_id)`
-- `idx_chats_pharmacy` on `chats(pharmacy_id)`
+- `idx_chats_service provider` on `chats(service provider_id)`
 - `idx_messages_chat` on `messages(chat_id)`
 - `idx_chat_participants_chat` on `chat_participants(chat_id)`
 

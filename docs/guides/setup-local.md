@@ -21,8 +21,8 @@ description: Complete local development setup for Flutter, admin-web, and seller
 
 ```bash
 # Clone
-git clone https://github.com/anomalyco/pharmanet.git
-cd pharmanet
+git clone https://github.com/anomalyco/servicebook.git
+cd servicebook
 
 # Install dependencies
 flutter pub get
@@ -39,7 +39,7 @@ flutter run
 ### Admin Web
 
 ```bash
-cd pharmanet-admin
+cd servicebook-admin
 npm install
 npx prisma generate
 npm run dev
@@ -48,7 +48,7 @@ npm run dev
 ### Seller Web
 
 ```bash
-cd pharmanet-web
+cd servicebook-web
 npm install
 npx prisma generate
 npm run dev
@@ -58,7 +58,7 @@ npm run dev
 
 ### Flutter
 
-Create `pharmanet/.env`:
+Create `servicebook/.env`:
 
 ```
 SUPABASE_URL=https://your-project.supabase.co

@@ -5,7 +5,7 @@ description: Payment management — transaction history, payment logs, and Chapa
 
 # Payments
 
-Source: `pharmanet-web/src/pages/Payments/Payments.jsx`
+Source: `servicebook-web/src/pages/Payments/Payments.jsx`
 
 ## Tabs
 
@@ -17,7 +17,7 @@ Source: `pharmanet-web/src/pages/Payments/Payments.jsx`
 
 ## Service
 
-Source: `pharmanet-web/src/services/payments.js`
+Source: `servicebook-web/src/services/payments.js`
 
 | Function | Description |
 |----------|-------------|
@@ -29,7 +29,7 @@ Source: `pharmanet-web/src/services/payments.js`
 ## Chapa Integration
 
 Chapa is used for seller-initiated payments:
-- Featured product boosts
+- Featured service boosts
 - Subscription purchases
 
 The `chapteraService` provides hosted checkout:
@@ -39,6 +39,6 @@ The `chapteraService` provides hosted checkout:
 
 ## Related
 
-- [Featured Products](./featured-products.md) — Boosts with Chapa payment
+- [Featured Services](./featured-services.md) — Boosts with Chapa payment
 - [Subscriptions](./subscriptions.md) — Subscription with Chapa payment
 - [Admin: Payments](../../admin-web/features/payments.md) — Admin payment view

@@ -1,6 +1,6 @@
 ---
 icon: lucide/list-tree
-description: Categories and brands tables for product taxonomy.
+description: Categories and brands tables for service taxonomy.
 ---
 
 # Categories & Brands
@@ -16,7 +16,7 @@ Table: `public.categories`
 | `description` | `text` | nullable | |
 | `image` | `text` | nullable | Icon URL |
 | `parent_id` | `uuid` | FK → `categories(id)` | Parent (for nesting) |
-| `sort_order` | `integer` | `0` | Display order |
+| `sort_booking` | `integer` | `0` | Display booking |
 | `status` | `text` | `'active'` | `active`, `inactive` |
 | `created_at` | `timestamptz` | `now()` | |
 | `updated_at` | `timestamptz` | `now()` | |
@@ -45,4 +45,4 @@ Table: `public.brands`
 
 ## Related
 
-- [Products](./products.md) — Products reference categories and brands
+- [Services](./services.md) — Services reference categories and brands

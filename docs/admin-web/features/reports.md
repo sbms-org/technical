@@ -1,29 +1,29 @@
 ---
 icon: lucide/bar-chart-big
-description: Reporting — sales reports, product performance, and seller performance analytics.
+description: Reporting — sales reports, service performance, and seller performance analytics.
 ---
 
 # Reports
 
-Source: `pharmanet-admin/src/pages/Reports/Reports.jsx`
+Source: `servicebook-admin/src/pages/Reports/Reports.jsx`
 
 ## Tabs
 
 | Tab | Component | Description |
 |-----|-----------|-------------|
 | Sales Report | `SalesReport` | Date-range sales with charts and totals |
-| Product Performance | `ProductPerformance` | Top selling, low stock, most viewed |
+| Service Performance | `ServicePerformance` | Top selling, low stock, most viewed |
 | Seller Performance | `SellerPerformance` | Top sellers, ratings, commissions |
 
 ## Service
 
-Source: `pharmanet-admin/src/services/reports.js`
+Source: `servicebook-admin/src/services/reports.js`
 
 | Function | Description |
 |----------|-------------|
 | `getSalesReport({startDate, endDate})` | Revenue totals, daily breakdown, chart data |
-| `getProductPerformance({limit, sortBy})` | Top/low/most-viewed products |
-| `getProductAnalytics(id)` | Single product: revenue, trend, recent orders |
+| `getServicePerformance({limit, sortBy})` | Top/low/most-viewed services |
+| `getServiceAnalytics(id)` | Single service: revenue, trend, recent bookings |
 | `getSellerPerformance()` | Seller rankings, ratings, global stats |
 | `exportReport(type, params)` | Delegate to specific reporter |
 
@@ -32,7 +32,7 @@ Source: `pharmanet-admin/src/services/reports.js`
 | Component | File | Description |
 |-----------|------|-------------|
 | `SalesReport` | `components/reports/SalesReport.jsx` | Date picker, chart, summary table |
-| `ProductPerformance` | `components/reports/ProductPerformance.jsx` | Top/Low product tables |
+| `ServicePerformance` | `components/reports/ServicePerformance.jsx` | Top/Low service tables |
 | `SellerPerformance` | `components/reports/SellerPerformance.jsx` | Seller ranking table |
 
 ## Export

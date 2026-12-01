@@ -1,6 +1,6 @@
 ---
 icon: lucide/rocket
-description: Prerequisites and setup instructions for the PharmaNet Admin Web App.
+description: Prerequisites and setup instructions for the ServiceBook Admin Web App.
 ---
 
 # Getting Started
@@ -18,8 +18,8 @@ description: Prerequisites and setup instructions for the PharmaNet Admin Web Ap
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/anomalyco/pharmanet.git
-cd pharmanet/pharmanet-admin
+git clone https://github.com/anomalyco/servicebook.git
+cd servicebook/servicebook-admin
 npm install
 ```
 
@@ -58,8 +58,8 @@ Use admin credentials (email/password) configured in Supabase Auth. The app vali
 | Script | Command |
 |--------|---------|
 | `npm run dev` | Development server |
-| `npm run build` | Production build |
-| `npm run preview` | Preview production build |
+| `npm run build` | Serviceion build |
+| `npm run preview` | Preview serviceion build |
 | `npm run lint` | ESLint check |
 | `npm test` | Vitest |
 | `npm run db:push` | Push Prisma schema |

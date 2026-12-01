@@ -5,7 +5,7 @@ description: Complete reference of all 25 Riverpod providers used in the Flutter
 
 # Providers (Flutter)
 
-Source: `pharmanet/lib/core/providers/`
+Source: `servicebook/lib/core/providers/`
 
 The app uses **Riverpod ^3.2.1** with 6 provider types covering all state management needs.
 
@@ -27,8 +27,8 @@ The app uses **Riverpod ^3.2.1** with 6 provider types covering all state manage
 |----------|------|------|-------------|
 | [Auth](./auth.md) | `auth_provider.dart` | `StreamProvider` | Auth state stream |
 | [Auth](./auth.md) | `user_provider.dart` | `NotifierProvider` | User role |
-| [Products](./products.md) | `product_provider.dart` | Mixed | Categories, products, search |
-| [Orders](./orders.md) | `order_provider.dart` | Mixed | Order list, stream, details |
+| [Services](./services.md) | `service_provider.dart` | Mixed | Categories, services, search |
+| [Bookings](./bookings.md) | `booking_provider.dart` | Mixed | Booking list, stream, details |
 | [Cart](./cart.md) | `cart_provider.dart` | `NotifierProvider` | Cart items |
 | [Notifications](./notifications.md) | `notification_provider.dart` | Mixed | List, unread count |
 | [Promotions](./promotions.md) | `promotion_provider.dart` | Mixed | Offers, active promotions |
@@ -39,13 +39,13 @@ The app uses **Riverpod ^3.2.1** with 6 provider types covering all state manage
 | [Settings](./settings.md) | `locale_provider.dart` | `NotifierProvider` | Language |
 | [Settings](./settings.md) | `privacy_conditions_provider.dart` | `StateNotifierProvider` | Privacy consent |
 | [Settings](./settings.md) | `ui_provider.dart` | `StateNotifierProvider` | View mode toggle |
-| Products | `address_provider.dart` | `AsyncNotifierProvider` | Addresses |
-| Products | `wishlist_provider.dart` | `AsyncNotifierProvider` | Wishlist items |
-| Products | `bookmark_provider.dart` | `AsyncNotifierProvider` | Bookmarks |
+| Services | `address_provider.dart` | `AsyncNotifierProvider` | Addresses |
+| Services | `wishlist_provider.dart` | `AsyncNotifierProvider` | Wishlist items |
+| Services | `bookmark_provider.dart` | `AsyncNotifierProvider` | Bookmarks |
 | Chat | `chat_provider.dart` | Multiple | Rooms, messages, unread |
-| Pharmacist | `pharmacist_provider.dart` | Multiple | Pharmacy state, orders |
+| Service Provider | `service provider_provider.dart` | Multiple | Service Provider state, bookings |
 | CMS | `cms_provider.dart` | Multiple | Banners, static pages |
-| Featured | `featured_product_provider.dart` | Multiple | Subscriptions, featured |
+| Featured | `featured_service_provider.dart` | Multiple | Subscriptions, featured |
 
 ## Related
 

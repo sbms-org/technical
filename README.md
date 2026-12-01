@@ -1,6 +1,6 @@
-# PharmaNet Technical Documentation
+# ServiceBook Technical Documentation
 
-Internal developer documentation for the PharmaNet platform — covering architecture, features, data models, and guides for the Flutter mobile app, React web portals, and Supabase backend.
+Internal developer documentation for the ServiceBook platform — covering architecture, features, data models, and guides for the Flutter mobile app, React web portals, and Supabase backend.
 
 Built with [Zensical](https://zensical.com) — a static site generator with Material for MkDocs–like theming.
 
@@ -19,7 +19,7 @@ Built with [Zensical](https://zensical.com) — a static site generator with Mat
 ```
 docs/
 ├── docs/                               # All documentation content
-│   ├── index.md                        # Landing page — About PharmaNet
+│   ├── index.md                        # Landing page — About ServiceBook
 │   │
 │   ├── overview/                       # Platform overview (5 pages)
 │   │   ├── index.md
@@ -37,10 +37,10 @@ docs/
 │   │   │   ├── auth.md
 │   │   │   ├── onboarding.md
 │   │   │   ├── home.md
-│   │   │   ├── products.md
-│   │   │   ├── pharmacies.md
+│   │   │   ├── services.md
+│   │   │   ├── service providers.md
 │   │   │   ├── cart.md
-│   │   │   ├── orders.md
+│   │   │   ├── bookings.md
 │   │   │   ├── payments.md
 │   │   │   ├── promotions-offers.md
 │   │   │   ├── notifications.md
@@ -48,14 +48,14 @@ docs/
 │   │   │   ├── wishlist.md
 │   │   │   ├── chat.md
 │   │   │   ├── reviews.md
-│   │   │   ├── pharmacist.md
+│   │   │   ├── service provider.md
 │   │   │   └── featured-subscriptions.md
 │   │   │
 │   │   ├── models/                     # 9 data model pages
 │   │   │   ├── index.md
 │   │   │   ├── user.md
-│   │   │   ├── product.md
-│   │   │   ├── order.md
+│   │   │   ├── service.md
+│   │   │   ├── booking.md
 │   │   │   ├── promotion.md
 │   │   │   ├── notification.md
 │   │   │   ├── cart.md
@@ -66,8 +66,8 @@ docs/
 │   │   └── providers/                  # 8 Riverpod provider pages
 │   │       ├── index.md
 │   │       ├── auth.md
-│   │       ├── products.md
-│   │       ├── orders.md
+│   │       ├── services.md
+│   │       ├── bookings.md
 │   │       ├── cart.md
 │   │       ├── notifications.md
 │   │       ├── promotions.md
@@ -82,15 +82,15 @@ docs/
 │   │   │   ├── index.md
 │   │   │   ├── dashboard.md
 │   │   │   ├── users.md
-│   │   │   ├── products.md
+│   │   │   ├── services.md
 │   │   │   ├── categories.md
-│   │   │   ├── orders.md
+│   │   │   ├── bookings.md
 │   │   │   ├── payments.md
 │   │   │   ├── cms.md
 │   │   │   ├── promotions.md
 │   │   │   ├── reports.md
 │   │   │   ├── settings.md
-│   │   │   ├── featured-products.md
+│   │   │   ├── featured-services.md
 │   │   │   └── subscriptions.md
 │   │   └── services.md
 │   │
@@ -101,12 +101,12 @@ docs/
 │   │   ├── features/                   # 10 feature pages
 │   │   │   ├── index.md
 │   │   │   ├── dashboard.md
-│   │   │   ├── products.md
-│   │   │   ├── orders.md
+│   │   │   ├── services.md
+│   │   │   ├── bookings.md
 │   │   │   ├── payments.md
 │   │   │   ├── promotions-offers.md
 │   │   │   ├── settings.md
-│   │   │   ├── featured-products.md
+│   │   │   ├── featured-services.md
 │   │   │   ├── subscriptions.md
 │   │   │   └── reports.md
 │   │   └── services.md
@@ -121,14 +121,14 @@ docs/
 │   │   └── tables/                     # 14 table documentation pages
 │   │       ├── profiles.md
 │   │       ├── sellers.md
-│   │       ├── products.md
+│   │       ├── services.md
 │   │       ├── categories.md
-│   │       ├── orders.md
+│   │       ├── bookings.md
 │   │       ├── notifications.md
 │   │       ├── promotions.md
 │   │       ├── banners.md
 │   │       ├── subscriptions.md
-│   │       ├── featured-products.md
+│   │       ├── featured-services.md
 │   │       ├── addresses.md
 │   │       ├── reviews.md
 │   │       ├── chats.md
@@ -216,11 +216,11 @@ Preview at the URL shown by Zensical (typically `http://localhost:8000`).
 Key configuration in `zensical.toml`:
 
 ```toml
-site_name = "PharmaNet Technical Docs"
-site_description = "Complete technical documentation for PharmaNet..."
-site_author = "PharmaNet Team"
+site_name = "ServiceBook Technical Docs"
+site_description = "Complete technical documentation for ServiceBook..."
+site_author = "ServiceBook Team"
 ```
   
 ## License
 
-Proprietary — PharmaNet, Alyah Software © 2026
+Proprietary — ServiceBook, Alyah Software © 2026

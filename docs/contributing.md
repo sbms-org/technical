@@ -1,6 +1,6 @@
 ---
 icon: lucide/git-branch
-description: Contributing guidelines — commit conventions, coding standards, and PR workflow for Pharmanet.
+description: Contributing guidelines — commit conventions, coding standards, and PR workflow for ServiceBook.
 ---
 
 # Contributing
@@ -41,7 +41,7 @@ We follow [Conventional Commits](https://www.conventionalcommits.org/):
 ### Examples
 
 ```
-feat(mobile): add order cancellation flow
+feat(mobile): add booking cancellation flow
 fix(admin): correct commission calculation on reports
 docs(supabase): add RLS policy documentation
 ```

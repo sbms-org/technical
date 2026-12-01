@@ -1,11 +1,11 @@
 ---
 icon: lucide/building
-description: Pharmacy subscription plans — purchase, renew, and manage visibility.
+description: Service Provider subscription plans — purchase, renew, and manage visibility.
 ---
 
 # Subscriptions
 
-Source: `pharmanet-web/src/pages/Dashboard/`
+Source: `servicebook-web/src/pages/Dashboard/`
 
 ## Pages
 
@@ -19,10 +19,10 @@ Source: `pharmanet-web/src/pages/Dashboard/`
 
 | Plan | Price (ETB) | Benefits |
 |------|-------------|----------|
-| Monthly | 500 | Full visibility in nearby pharmacy search |
+| Monthly | 500 | Full visibility in nearby service provider search |
 | Yearly | 5,000 | Full visibility + priority placement |
 
-Without an active subscription, the pharmacy is **hidden** from customer discovery.
+Without an active subscription, the service provider is **hidden** from customer discovery.
 
 ## Flow
 
@@ -48,17 +48,17 @@ sequenceDiagram
 
 ## Services
 
-Source: `pharmanet-web/src/services/pharmacySubscription.js`
+Source: `servicebook-web/src/services/service providerSubscription.js`
 
 | Function | Description |
 |----------|-------------|
-| `getActiveSubscription(pharmacyId)` | Current active sub |
-| `getMySubscription(pharmacyId)` | Most recent sub |
+| `getActiveSubscription(service providerId)` | Current active sub |
+| `getMySubscription(service providerId)` | Most recent sub |
 | `createSubscription(payload)` | Create pending |
 | `activateSubscription(id, start, end)` | Activate after payment |
-| `renewSubscription(pharmacyId)` | Renew |
-| `cancelSubscription(pharmacyId)` | Cancel auto-renew |
-| `updateAutoRenew(pharmacyId, autoRenew)` | Toggle auto-renew |
+| `renewSubscription(service providerId)` | Renew |
+| `cancelSubscription(service providerId)` | Cancel auto-renew |
+| `updateAutoRenew(service providerId, autoRenew)` | Toggle auto-renew |
 
 ## Auto-Renew
 
@@ -66,7 +66,7 @@ Subscriptions support auto-renew toggle. When enabled, the system attempts to re
 
 ## Related
 
-- [Featured Products](./featured-products.md) — Product-level boosts
+- [Featured Services](./featured-services.md) — Service-level boosts
 - [Payments](./payments.md) — Chapa integration
 - [Admin: Subscriptions](../../admin-web/features/subscriptions.md) — Admin oversight
 - [Mobile: Subscriptions](../../mobile/features/featured-subscriptions.md) — Mobile subscription view

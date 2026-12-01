@@ -5,7 +5,7 @@ description: Promotion campaign management — create, activate, end, and view s
 
 # Promotions
 
-Source: `pharmanet-admin/src/pages/Promotions/Promotions.jsx`
+Source: `servicebook-admin/src/pages/Promotions/Promotions.jsx`
 
 ## Overview
 
@@ -22,7 +22,7 @@ Admins create promotion campaigns with timelines. Sellers submit discount offers
 
 ## Service
 
-Source: `pharmanet-admin/src/services/promotions.js`
+Source: `servicebook-admin/src/services/promotions.js`
 
 | Function | Description |
 |----------|-------------|

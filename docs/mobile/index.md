@@ -1,11 +1,11 @@
 ---
 icon: lucide/smartphone
-description: Complete documentation for the PharmaNet Flutter mobile app — customer and pharmacist features.
+description: Complete documentation for the ServiceBook Flutter mobile app — customer and service provider features.
 ---
 
 # Flutter Mobile App
 
-The PharmaNet mobile app is a cross-platform application built with **Flutter 3.x** and **Dart**. It serves two user roles: **customers** browsing and ordering medications, and **pharmacists** managing their pharmacy operations on the go.
+The ServiceBook mobile app is a cross-platform application built with **Flutter 3.x** and **Dart**. It serves two user roles: **customers** browsing and bookinging services, and **service providers** managing their service provider operations on the go.
 
 ---
 
@@ -13,7 +13,7 @@ The PharmaNet mobile app is a cross-platform application built with **Flutter 3.
 
 | Property | Value |
 |----------|-------|
-| Package | `pharmanet` |
+| Package | `servicebook` |
 | Version | `1.9.5+31` |
 | SDK Constraint | `Dart ^3.9.2`, `Flutter >3.41.0` |
 | State Management | Riverpod ^3.2.1 |
@@ -24,19 +24,19 @@ The PharmaNet mobile app is a cross-platform application built with **Flutter 3.
 
 ## Key Features
 
-| Feature | Customer | Pharmacist |
+| Feature | Customer | Service Provider |
 |---------|----------|------------|
-| Browse & Search Products | ✓ | — |
-| Nearby Pharmacy Map | ✓ | — |
-| Place & Track Orders | ✓ | ✓ (process) |
+| Browse & Search Services | ✓ | — |
+| Nearby Service Provider Map | ✓ | — |
+| Place & Track Bookings | ✓ | ✓ (process) |
 | In-App Chat | ✓ | ✓ |
-| Product Reviews | ✓ | — |
+| Service Reviews | ✓ | — |
 | Wishlist | ✓ | — |
 | Promotion Discounts | ✓ | ✓ (create offers) |
 | Push Notifications | ✓ | ✓ |
 | Dashboard & Analytics | — | ✓ |
 | Inventory Management | — | ✓ |
-| Featured Products | — | ✓ (pay to boost) |
+| Featured Services | — | ✓ (pay to boost) |
 | Subscription Management | — | ✓ |
 
 ---
@@ -62,9 +62,9 @@ lib/
 │   ├── auth/                    # Auth pages & widgets
 │   ├── cart/                    # Cart & checkout
 │   ├── onboarding/              # Onboarding flow
-│   ├── orders/                  # Order management
-│   ├── pharmacist/              # Seller dashboard
-│   ├── pharmacy/                # Catalog & detail
+│   ├── bookings/                  # Booking management
+│   ├── service provider/              # Seller dashboard
+│   ├── service provider/                # Catalog & detail
 │   ├── profile/                 # User profile & settings
 │   └── public/                  # Home, notifications
 ├── widgets/                     # Shared widgets
@@ -87,4 +87,4 @@ lib/
 
 ## Source Code
 
-Source: `pharmanet/lib/`
+Source: `servicebook/lib/`

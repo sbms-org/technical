@@ -1,30 +1,30 @@
 ---
 icon: lucide/building
-description: Admin oversight of pharmacy subscription plans.
+description: Admin oversight of service provider subscription plans.
 ---
 
-# Pharmacy Subscriptions
+# Service Provider Subscriptions
 
-Source: `pharmanet-admin/src/pages/Dashboard/AdminPharmacySubscriptions.jsx`
+Source: `servicebook-admin/src/pages/Dashboard/AdminService ProviderSubscriptions.jsx`
 
 ## Overview
 
-Admins manage the subscription system that controls pharmacy visibility in the mobile app's nearby pharmacy discovery.
+Admins manage the subscription system that controls service provider visibility in the mobile app's nearby service provider discovery.
 
 ## Features
 
 - **Stat cards**: Active, Pending, Expiring counts + revenue
 - **Filterable table**: Status, type (monthly/yearly), sort, search
 - **Expiry alerts**: Subscriptions expiring within 7 days
-- **Detail dialog**: Pharmacy info, payment history, dates
+- **Detail dialog**: Service Provider info, payment history, dates
 
 ## Redux Slice
 
-Source: `pharmanet-admin/src/store/pharmacySubscriptionSlice.js`
+Source: `servicebook-admin/src/store/service providerSubscriptionSlice.js`
 
 | Action | Description |
 |--------|-------------|
-| `fetchPharmacySubscriptions(filters)` | List all subscriptions with pharmacy data |
+| `fetchService ProviderSubscriptions(filters)` | List all subscriptions with service provider data |
 | `createSubscription(payload)` | Create new subscription |
 | `fetchSubscriptionAnalytics()` | Aggregate metrics |
 
@@ -37,6 +37,6 @@ Source: `pharmanet-admin/src/store/pharmacySubscriptionSlice.js`
 
 ## Related
 
-- [Featured Products](./featured-products.md) — Product-level boosting
+- [Featured Services](./featured-services.md) — Service-level boosting
 - [Seller: Subscriptions](../../seller-web/features/subscriptions.md) — Seller purchase flow
 - [DB: Subscriptions](../../supabase/tables/subscriptions.md) — Subscriptions table

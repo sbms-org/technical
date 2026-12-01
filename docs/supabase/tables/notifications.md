@@ -13,7 +13,7 @@ Table: `public.notifications`
 |--------|------|---------|-------------|
 | `id` | `bigint` | PK auto-increment | Notification ID |
 | `user_id` | `uuid` | FK → `profiles(id)` | Recipient |
-| `type` | `text` | `'system'` | `order_created`, `order_status`, `promotion_activated`, `system`, etc. |
+| `type` | `text` | `'system'` | `booking_created`, `booking_status`, `promotion_activated`, `system`, etc. |
 | `title` | `text` | NOT NULL | Notification title |
 | `message` | `text` | NOT NULL | Notification body |
 | `related_id` | `text` | nullable | FK reference |
@@ -32,12 +32,12 @@ Table: `public.notifications`
 
 | Type | Trigger | Recipients |
 |------|---------|------------|
-| `order_created` | New order placed | Sellers + Admins |
-| `order_status` | Status changed | Customer |
-| `product_approved` | Admin approves product | Seller |
-| `product_rejected` | Admin rejects product | Seller |
-| `pharmacy_approved` | Admin approves pharmacy | Applicant |
-| `pharmacy_rejected` | Admin rejects pharmacy | Applicant |
+| `booking_created` | New booking placed | Sellers + Admins |
+| `booking_status` | Status changed | Customer |
+| `service_approved` | Admin approves service | Seller |
+| `service_rejected` | Admin rejects service | Seller |
+| `service provider_approved` | Admin approves service provider | Applicant |
+| `service provider_rejected` | Admin rejects service provider | Applicant |
 | `promotion_activated` | Admin starts promotion | All customers |
 | `offer_created` | Seller creates offer | Admins |
 | `system` | General | Targeted |

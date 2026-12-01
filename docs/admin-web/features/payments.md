@@ -5,7 +5,7 @@ description: Payment management — transactions, logs, and Chapa gateway config
 
 # Payments
 
-Source: `pharmanet-admin/src/pages/Payments/Payments.jsx`
+Source: `servicebook-admin/src/pages/Payments/Payments.jsx`
 
 ## Tabs
 
@@ -17,18 +17,18 @@ Source: `pharmanet-admin/src/pages/Payments/Payments.jsx`
 
 ## Service
 
-Source: `pharmanet-admin/src/services/payments.js`
+Source: `servicebook-admin/src/services/payments.js`
 
 | Function | Description |
 |----------|-------------|
-| `getTransactions({page, limit, search, status})` | Payment list with order/customer info |
-| `getTransactionById(id)` | Single payment with order |
+| `getTransactions({page, limit, search, status})` | Payment list with booking/customer info |
+| `getTransactionById(id)` | Single payment with booking |
 | `getPaymentLogs({page, limit})` | Payment log entries |
 | `updateChapaSettings(settings)` | Save Chapa keys to settings table |
 
 ## Chapa Configuration
 
-Source: `pharmanet-admin/src/components/payments/ChapaConfig.jsx`
+Source: `servicebook-admin/src/components/payments/ChapaConfig.jsx`
 
 | Setting | Description |
 |---------|-------------|
@@ -38,6 +38,6 @@ Source: `pharmanet-admin/src/components/payments/ChapaConfig.jsx`
 
 ## Related
 
-- [Orders](./orders.md) — Order-payment relationship
+- [Bookings](./bookings.md) — Booking-payment relationship
 - [Mobile: Payments](../../mobile/features/payments.md) — Customer payment flow
 - [Seller Web: Payments](../../seller-web/features/payments.md) — Seller payment view
