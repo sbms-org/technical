@@ -5,7 +5,7 @@ description: View active/upcoming promotions, create discount offers, and manage
 
 # Promotions & Offers
 
-Source: `pharmanet-web/src/pages/Promotions/`
+Source: `servicebook-web/src/pages/Promotions/`
 
 ## Pages
 
@@ -27,7 +27,7 @@ Source: `pharmanet-web/src/pages/Promotions/`
 ### Create Offer (`CreateOffer.jsx`)
 
 - Promotion info alert
-- Product selector (dropdown, excludes already-offered products)
+- Service selector (dropdown, excludes already-offered services)
 - Discount type selector: Percentage / Fixed Amount
 - Discount value input
 - Max quantity per customer input
@@ -42,13 +42,13 @@ Source: `pharmanet-web/src/pages/Promotions/`
 
 ### My Offers (`MyOffers.jsx`)
 
-- Table: Promotion, Product, Original Price, Offer Price, Discount, Status, Active toggle
+- Table: Promotion, Service, Original Price, Offer Price, Discount, Status, Active toggle
 - Delete with confirmation modal
 - "Join a Promotion" button
 
 ## Services
 
-Source: `pharmanet-web/src/services/promotions.js`
+Source: `servicebook-web/src/services/promotions.js`
 
 | Function | Description |
 |----------|-------------|
@@ -56,12 +56,12 @@ Source: `pharmanet-web/src/services/promotions.js`
 | `getUpcomingPromotions()` | Future promotions |
 | `getPromotionById(id)` | Single promotion |
 
-Source: `pharmanet-web/src/services/offers.js`
+Source: `servicebook-web/src/services/offers.js`
 
 | Function | Description |
 |----------|-------------|
-| `getMyOffers(pharmacyId)` | Seller's offers |
-| `getOffersByPromotion(promotionId, pharmacyId)` | Offers for a promotion |
+| `getMyOffers(service providerId)` | Seller's offers |
+| `getOffersByPromotion(promotionId, service providerId)` | Offers for a promotion |
 | `createOffer(payload)` | Create + notify admins |
 | `updateOffer(id, payload)` | Edit offer |
 | `deleteOffer(id)` | Delete offer |

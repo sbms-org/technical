@@ -5,7 +5,7 @@ description: Onboarding flow shown to first-time users.
 
 # Onboarding
 
-Source: `pharmanet/lib/features/onboarding/`
+Source: `servicebook/lib/features/onboarding/`
 
 ## Pages
 

@@ -5,7 +5,7 @@ description: Address data model for user shipping addresses.
 
 # Address Model
 
-Source: `pharmanet/lib/core/models/address_model.dart`
+Source: `servicebook/lib/core/models/address_model.dart`
 
 ## Address — `@freezed`
 

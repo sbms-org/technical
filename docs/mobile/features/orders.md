@@ -1,37 +1,37 @@
 ---
 icon: lucide/package
-description: Order lifecycle — creation, listing, detail view, tracking, and status history.
+description: Booking lifecycle — creation, listing, detail view, tracking, and status history.
 ---
 
-# Orders
+# Bookings
 
-Source: `pharmanet/lib/features/orders/` + `public/`
+Source: `servicebook/lib/features/bookings/` + `public/`
 
 ## Pages
 
 | Page | File | Description |
 |------|------|-------------|
-| `CustomerOrderListPage` | `features/orders/presentation/pages/customer_order_list_page.dart` | Customer order history |
-| `OrderDetailsPage` | `features/orders/presentation/pages/order_details_page.dart` | Full order detail |
-| `TrackOrderPage` | `features/orders/presentation/pages/track_order_page.dart` | Real-time order tracking |
-| `PaymentSuccessPage` | `features/orders/presentation/pages/payment_success_page.dart` | Post-payment confirmation |
-| `OrdersPage` | `features/public/presentation/pages/orders_page.dart` | Alternative order list |
+| `CustomerBookingListPage` | `features/bookings/presentation/pages/customer_booking_list_page.dart` | Customer booking history |
+| `BookingDetailsPage` | `features/bookings/presentation/pages/booking_details_page.dart` | Full booking detail |
+| `TrackBookingPage` | `features/bookings/presentation/pages/track_booking_page.dart` | Real-time booking tracking |
+| `PaymentSuccessPage` | `features/bookings/presentation/pages/payment_success_page.dart` | Post-payment confirmation |
+| `BookingsPage` | `features/public/presentation/pages/bookings_page.dart` | Alternative booking list |
 
 ## API
 
-Source: `pharmanet/lib/core/api/order_api.dart`
+Source: `servicebook/lib/core/api/booking_api.dart`
 
 | Method | Description |
 |--------|-------------|
-| `createOrder(items, shippingAddress, paymentMethod, notes)` | Place order (also triggers notifications) |
-| `fetchOrders()` | Get current user's orders |
-| `fetchUserOrders()` | Orders with items and status |
-| `getOrderById(orderId)` | Full order details |
-| `updatePaymentStatus(orderId, status)` | Update after Chapa callback |
-| `cancelOrder(orderId, reason)` | Cancel with reason |
-| `fetchOrderStatusHistory(orderId)` | Status change timeline |
+| `createBooking(items, shippingAddress, paymentMethod, notes)` | Place booking (also triggers notifications) |
+| `fetchBookings()` | Get current user's bookings |
+| `fetchUserBookings()` | Bookings with items and status |
+| `getBookingById(bookingId)` | Full booking details |
+| `updatePaymentStatus(bookingId, status)` | Update after Chapa callback |
+| `cancelBooking(bookingId, reason)` | Cancel with reason |
+| `fetchBookingStatusHistory(bookingId)` | Status change timeline |
 
-## Order States
+## Booking States
 
 ```
 pending → confirmed → processing → shipped → delivered
@@ -39,7 +39,7 @@ pending → confirmed → processing → shipped → delivered
 cancelled  cancelled
 ```
 
-Each status transition is logged in `order_status_history` with:
+Each status transition is logged in `booking_status_history` with:
 - Old status, new status
 - Updated by (user/admin/system)
 - Optional notes
@@ -49,29 +49,29 @@ Each status transition is logged in `order_status_history` with:
 
 | Provider | Type | Description |
 |----------|------|-------------|
-| `ordersProvider` | `StateNotifierProvider<AsyncValue<List<Order>>>` | Order list |
-| `orderStreamProvider` | `StreamProvider<List<Map<String, dynamic>>>` | Real-time order updates |
-| `orderDetailsProvider` | `FutureProvider.family<String>` | Single order detail |
+| `bookingsProvider` | `StateNotifierProvider<AsyncValue<List<Booking>>>` | Booking list |
+| `bookingStreamProvider` | `StreamProvider<List<Map<String, dynamic>>>` | Real-time booking updates |
+| `bookingDetailsProvider` | `FutureProvider.family<String>` | Single booking detail |
 
 ## Real-Time Updates
 
-Orders use Supabase Realtime subscriptions:
+Bookings use Supabase Realtime subscriptions:
 
 ```dart
-final orderStreamProvider = StreamProvider<List<Map<String, dynamic>>>((ref) {
-  final api = ref.read(orderApiProvider);
+final bookingStreamProvider = StreamProvider<List<Map<String, dynamic>>>((ref) {
+  final api = ref.read(bookingApiProvider);
   return api.supabase
-    .from('orders')
+    .from('bookings')
     .stream(primaryKey: ['id'])
     .eq('user_id', userId);
 });
 ```
 
-This means the order list and tracking page update automatically when the seller or admin changes the status.
+This means the booking list and tracking page update automatically when the seller or admin changes the status.
 
 ## Related
 
-- [Cart & Checkout](./cart.md) — Order creation flow
+- [Cart & Checkout](./cart.md) — Booking creation flow
 - [Payments](./payments.md) — Payment processing
-- [Notifications](./notifications.md) — Order status notifications
-- [DB: Orders](../../supabase/tables/orders.md) — Orders table schema
+- [Notifications](./notifications.md) — Booking status notifications
+- [DB: Bookings](../../supabase/tables/bookings.md) — Bookings table schema

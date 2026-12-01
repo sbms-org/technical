@@ -1,18 +1,18 @@
 ---
 icon: lucide/receipt
-description: Orders, order items, payments, order status history, carts, and wishlists tables.
+description: Bookings, booking items, payments, booking status history, carts, and wishlists tables.
 ---
 
-# Orders
+# Bookings
 
-## orders
+## bookings
 
-Table: `public.orders`
+Table: `public.bookings`
 
 | Column | Type | Default | Description |
 |--------|------|---------|-------------|
 | `id` | `uuid` | PK | UUID |
-| `order_number` | `text` | NOT NULL | Human-readable |
+| `booking_number` | `text` | NOT NULL | Human-readable |
 | `user_id` | `uuid` | FK → `profiles(id)` | Customer |
 | `address_id` | `uuid` | FK → `addresses(id)` | Shipping |
 | `shipping_address` | `jsonb` | nullable | Address snapshot |
@@ -23,23 +23,23 @@ Table: `public.orders`
 | `total_amount` | `numeric` | NOT NULL | |
 | `payment_method` | `text` | nullable | |
 | `payment_status` | `text` | `'pending'` | |
-| `order_status` | `text` | `'pending'` | Lifecycle status |
+| `booking_status` | `text` | `'pending'` | Lifecycle status |
 | `notes` | `text` | nullable | |
 | `admin_notes` | `text` | nullable | |
 | `tracking_number` | `text` | nullable | |
 | `carrier` | `text` | nullable | |
-| `prescription_url` | `text` | nullable | Rx image |
-| `prescription_status` | `text` | `'pending'` | |
+| `booking request_url` | `text` | nullable | Rx image |
+| `booking request_status` | `text` | `'pending'` | |
 | `created_at` | `timestamptz` | `now()` | |
 | `updated_at` | `timestamptz` | `now()` | |
 
-## order_items
+## booking_items
 
 | Column | Type | Description |
 |--------|------|-------------|
 | `id` | `uuid` PK | |
-| `order_id` | `uuid` FK → `orders(id)` | |
-| `product_id` | `uuid` FK → `products(id)` | |
+| `booking_id` | `uuid` FK → `bookings(id)` | |
+| `service_id` | `uuid` FK → `services(id)` | |
 | `seller_id` | `uuid` FK → `sellers(id)` | |
 | `variant_combination_id` | `uuid` nullable | |
 | `quantity` | `int` | |
@@ -51,7 +51,7 @@ Table: `public.orders`
 | Column | Type | Description |
 |--------|------|-------------|
 | `id` | `uuid` PK | |
-| `order_id` | `uuid` FK → `orders(id)` | |
+| `booking_id` | `uuid` FK → `bookings(id)` | |
 | `transaction_id` | `text` nullable | Chapa ID |
 | `payment_method` | `text` nullable | |
 | `amount` | `numeric` | |
@@ -62,12 +62,12 @@ Table: `public.orders`
 | `paid_at` | `timestamptz` nullable | |
 | `created_at` | `timestamptz` | |
 
-## order_status_history
+## booking_status_history
 
 | Column | Type | Description |
 |--------|------|-------------|
 | `id` | `uuid` PK | |
-| `order_id` | `uuid` FK → `orders(id)` | |
+| `booking_id` | `uuid` FK → `bookings(id)` | |
 | `old_status` | `text` nullable | |
 | `new_status` | `text` | |
 | `updated_by` | `text` nullable | |
@@ -89,7 +89,7 @@ Table: `public.orders`
 |--------|------|-------------|
 | `id` | `uuid` PK | |
 | `cart_id` | `uuid` FK → `carts(id)` | |
-| `product_id` | `uuid` FK → `products(id)` | |
+| `service_id` | `uuid` FK → `services(id)` | |
 | `quantity` | `int` | |
 
 ### wishlists
@@ -105,8 +105,8 @@ Table: `public.orders`
 |--------|------|-------------|
 | `id` | `uuid` PK | |
 | `wishlist_id` | `uuid` FK → `wishlists(id)` | |
-| `product_id` | `uuid` FK → `products(id)` | |
+| `service_id` | `uuid` FK → `services(id)` | |
 
 ## Related
 
-- [Notifications](./notifications.md) — Order status notifications
+- [Notifications](./notifications.md) — Booking status notifications

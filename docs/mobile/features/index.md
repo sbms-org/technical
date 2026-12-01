@@ -1,6 +1,6 @@
 ---
 icon: lucide/list
-description: Complete feature index for the PharmaNet Flutter mobile app.
+description: Complete feature index for the ServiceBook Flutter mobile app.
 ---
 
 # Features
@@ -11,19 +11,19 @@ The mobile app is organized into feature modules under `lib/features/`. Each mod
 |--------|-------|-----------------|---------------|
 | [Authentication](./auth.md) | 2 | `features/auth/` | `authStateProvider`, `currentUserProvider` |
 | [Onboarding](./onboarding.md) | 1 | `features/onboarding/` | `onboardingService` |
-| [Home](./home.md) | 3 | `features/public/` | `cmsProvider`, `featuredProductsProvider` |
-| [Products](./products.md) | 3 | `features/pharmacy/` + `public/` | `productsProvider`, `categoriesProvider` |
-| [Pharmacies](./pharmacies.md) | 3 | `features/pharmacy/` | `pharmaciesProvider`, `nearbyPharmaciesProvider` |
+| [Home](./home.md) | 3 | `features/public/` | `cmsProvider`, `featuredServicesProvider` |
+| [Services](./services.md) | 3 | `features/service provider/` + `public/` | `servicesProvider`, `categoriesProvider` |
+| [Service Providers](./service providers.md) | 3 | `features/service provider/` | `service providersProvider`, `nearbyService ProvidersProvider` |
 | [Cart & Checkout](./cart.md) | 2 | `features/cart/` | `cartProvider`, `addressProvider` |
-| [Orders](./orders.md) | 5 | `features/orders/` + `public/` | `ordersProvider`, `orderDetailsProvider` |
-| [Payments](./payments.md) | 4 | `features/cart/` + `orders/` | `paymentService` |
+| [Bookings](./bookings.md) | 5 | `features/bookings/` + `public/` | `bookingsProvider`, `bookingDetailsProvider` |
+| [Payments](./payments.md) | 4 | `features/cart/` + `bookings/` | `paymentService` |
 | [Promotions & Offers](./promotions-offers.md) | — | Shared widgets | `activeOffersMapProvider` |
 | [Notifications](./notifications.md) | 2 | `features/public/` | `notificationsProvider`, `unreadCountProvider` |
 | [Profile & Security](./profile.md) | 17 | `features/profile/` | `profileProvider`, `securitySettingsProvider` |
 | [Wishlist](./wishlist.md) | 1 | `features/public/` | `wishlistProvider` |
-| [Chat & Messenger](./chat.md) | 3 | `features/pharmacist/` | `chatRoomsStreamProvider` |
-| [Reviews](./reviews.md) | — | Shared widgets | `productReviewsProvider` |
-| [Pharmacist Dashboard](./pharmacist.md) | 16 | `features/pharmacist/` | `pharmacistProvider` |
+| [Chat & Messenger](./chat.md) | 3 | `features/service provider/` | `chatRoomsStreamProvider` |
+| [Reviews](./reviews.md) | — | Shared widgets | `serviceReviewsProvider` |
+| [Service Provider Dashboard](./service provider.md) | 16 | `features/service provider/` | `service providerProvider` |
 | [Featured & Subscriptions](./featured-subscriptions.md) | — | `core/providers/` | `subscriptionServiceProvider` |
 
 ## Shared Widgets
@@ -38,7 +38,7 @@ The mobile app is organized into feature modules under `lib/features/`. Each mod
 | `CurvedHeader` | `curved_header.dart` | Decorative headers |
 | `EmptyState` | `empty_state.dart` | Empty state placeholders |
 | `LoadingIndicator` | `loading_indicator.dart` | Loading spinners |
-| `ProductCard` | `product_card.dart` | Product grid items |
+| `ServiceCard` | `service_card.dart` | Service grid items |
 | `QuickActionItem` | `quick_action_item.dart` | Home quick action buttons |
 | `ResponsiveLayout` | `responsive_layout.dart` | Adaptive layouts |
 | `SplashPage` | `splash_page.dart` | App splash screen |

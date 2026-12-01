@@ -5,7 +5,7 @@ description: Complete service layer reference for the Seller Web App.
 
 # Services
 
-Source: `pharmanet-web/src/services/`
+Source: `servicebook-web/src/services/`
 
 ## Auth Service
 
@@ -13,36 +13,36 @@ Source: `services/auth.js`
 
 | Function | Description |
 |----------|-------------|
-| `login(credentials)` | Sign in, validate seller role, fetch pharmacy ID |
+| `login(credentials)` | Sign in, validate seller role, fetch service provider ID |
 | `logout()` | Sign out |
 | `forgotPassword(email)` | Send reset email |
 | `resetPassword(token, password)` | Update password |
 | `verifyToken()` | Get session, validate seller role |
 
-## Product Service
+## Service Service
 
-Source: `services/products.js`
+Source: `services/services.js`
 
 | Function | Description |
 |----------|-------------|
-| `getProducts(params)` | List with subscription filter for mobile mode |
-| `createProduct(payload)` | Create with images |
-| `updateProduct(id, payload)` | Update with images |
-| `deleteProduct(id)` | Delete |
-| `uploadProductImages(files)` | Upload to Storage |
+| `getServices(params)` | List with subscription filter for mobile mode |
+| `createService(payload)` | Create with images |
+| `updateService(id, payload)` | Update with images |
+| `deleteService(id)` | Delete |
+| `uploadServiceImages(files)` | Upload to Storage |
 | `getBrands()` / CRUD | Brand management |
 | `getAttributes()` / CRUD | Variant option management |
 
-## Order Service
+## Booking Service
 
-Source: `services/orders.js`
+Source: `services/bookings.js`
 
 | Function | Description |
 |----------|-------------|
-| `getOrders({page, limit, search, status})` | Seller's incoming orders |
-| `getOrderById(id)` | Full detail |
-| `updateOrderStatus(id, status, trackingData)` | Change status + log + notify |
-| `updatePrescriptionStatus(id, status)` | Verify Rx |
+| `getBookings({page, limit, search, status})` | Seller's incoming bookings |
+| `getBookingById(id)` | Full detail |
+| `updateBookingStatus(id, status, trackingData)` | Change status + log + notify |
+| `updateBooking RequestStatus(id, status)` | Verify Rx |
 
 ## Dashboard Service
 
@@ -51,7 +51,7 @@ Source: `services/dashboard.js`
 | Function | Description |
 |----------|-------------|
 | `getStats()` | Seller KPI data |
-| `getOverview()` | Recent orders, latest products |
+| `getOverview()` | Recent bookings, latest services |
 
 ## Category Service
 
@@ -63,7 +63,7 @@ Source: `services/categories.js`
 | `createCategory(payload)` | Create with image |
 | `updateCategory(id, payload)` | Update with image |
 | `deleteCategory(id)` | Delete |
-| `reorderCategories(order)` | Bulk sort order |
+| `rebookingCategories(booking)` | Bulk sort booking |
 
 ## Notification Service
 
@@ -104,8 +104,8 @@ Source: `services/offers.js`
 
 | Function | Description |
 |----------|-------------|
-| `getMyOffers(pharmacyId)` | Seller's offers |
-| `getOffersByPromotion(promotionId, pharmacyId)` | Offers for a promo |
+| `getMyOffers(service providerId)` | Seller's offers |
+| `getOffersByPromotion(promotionId, service providerId)` | Offers for a promo |
 | `createOffer(payload)` | Create + notify admins |
 | `updateOffer(id, payload)` | Edit |
 | `deleteOffer(id)` | Delete |
@@ -117,37 +117,37 @@ Source: `services/sellerSettings.js`
 
 | Function | Description |
 |----------|-------------|
-| `getStoreProfile()` | Pharmacy + user info |
+| `getStoreProfile()` | Service Provider + user info |
 | `updateStoreProfile(data)` | Update store details |
 | `getPaymentInfo()` | Bank account info |
 | `updatePaymentInfo(data)` | Update bank details |
 
-## Featured Products Service
+## Featured Services Service
 
-Source: `services/featuredProducts.js`
+Source: `services/featuredServices.js`
 
 | Function | Description |
 |----------|-------------|
-| `getSellerFeaturedProducts(sellerId)` | Seller's boosts |
-| `createFeaturedProduct(payload)` | Create pending |
-| `activateFeaturedProduct(id, start, end)` | Activate |
-| `deleteFeaturedProduct(id)` | Remove |
-| `extendFeaturedProduct(id, days)` | Extend |
-| `initializeFeaturedProductPayment(fp, ...)` | Chapa init |
+| `getSellerFeaturedServices(sellerId)` | Seller's boosts |
+| `createFeaturedService(payload)` | Create pending |
+| `activateFeaturedService(id, start, end)` | Activate |
+| `deleteFeaturedService(id)` | Remove |
+| `extendFeaturedService(id, days)` | Extend |
+| `initializeFeaturedServicePayment(fp, ...)` | Chapa init |
 
 ## Subscription Service
 
-Source: `services/pharmacySubscription.js`
+Source: `services/service providerSubscription.js`
 
 | Function | Description |
 |----------|-------------|
-| `getActiveSubscription(pharmacyId)` | Current active |
-| `getMySubscription(pharmacyId)` | Most recent |
+| `getActiveSubscription(service providerId)` | Current active |
+| `getMySubscription(service providerId)` | Most recent |
 | `createSubscription(payload)` | Create pending |
 | `activateSubscription(id, start, end)` | Activate |
-| `renewSubscription(pharmacyId)` | Renew |
-| `cancelSubscription(pharmacyId)` | Cancel auto-renew |
-| `updateAutoRenew(pharmacyId, autoRenew)` | Toggle |
+| `renewSubscription(service providerId)` | Renew |
+| `cancelSubscription(service providerId)` | Cancel auto-renew |
+| `updateAutoRenew(service providerId, autoRenew)` | Toggle |
 
 ## Report Service
 
@@ -156,8 +156,8 @@ Source: `services/reports.js`
 | Function | Description |
 |----------|-------------|
 | `getSalesReport({startDate, endDate})` | Sales analytics |
-| `getProductPerformance({limit, sortBy})` | Product metrics |
-| `getProductAnalytics(id)` | Single product |
+| `getServicePerformance({limit, sortBy})` | Service metrics |
+| `getServiceAnalytics(id)` | Single service |
 | `exportReport(type, params)` | Export |
 
 ## Chapa Service

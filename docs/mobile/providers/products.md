@@ -1,22 +1,22 @@
 ---
 icon: lucide/pill
-description: Product-related providers — categories, product list, details, search, and featured.
+description: Service-related providers — categories, service list, details, search, and featured.
 ---
 
-# Products Providers
+# Services Providers
 
-Source: `pharmanet/lib/core/providers/product_provider.dart`
+Source: `servicebook/lib/core/providers/service_provider.dart`
 
 ## Provider Reference
 
 | Provider | Type | Description |
 |----------|------|-------------|
 | `categoriesProvider` | `FutureProvider<List<Category>>` | All categories |
-| `productsProvider` | `FutureProvider.family<Map<String, dynamic>, ProductParams>` | Filtered product list |
-| `productDetailsProvider` | `FutureProvider.family<Product, String>` | Single product with full data |
-| `featuredProductsProvider` | `FutureProvider<List<Product>>` | Featured products |
-| `combinedProductsProvider` | `FutureProvider.family<List<ProductWithFlag>, ProductParams>` | Featured-first product list |
-| `searchProductsProvider` | `FutureProvider.family<List<Product>, String>` | Search results |
+| `servicesProvider` | `FutureProvider.family<Map<String, dynamic>, ServiceParams>` | Filtered service list |
+| `serviceDetailsProvider` | `FutureProvider.family<Service, String>` | Single service with full data |
+| `featuredServicesProvider` | `FutureProvider<List<Service>>` | Featured services |
+| `combinedServicesProvider` | `FutureProvider.family<List<ServiceWithFlag>, ServiceParams>` | Featured-first service list |
+| `searchServicesProvider` | `FutureProvider.family<List<Service>, String>` | Search results |
 
 ## Usage Examples
 
@@ -24,21 +24,21 @@ Source: `pharmanet/lib/core/providers/product_provider.dart`
 // Fetch categories
 final categories = ref.watch(categoriesProvider);
 
-// Fetch products with filters
-final params = ProductParams(categoryId: catId, page: 1, limit: 20);
-final products = ref.watch(productsProvider(params));
+// Fetch services with filters
+final params = ServiceParams(categoryId: catId, page: 1, limit: 20);
+final services = ref.watch(servicesProvider(params));
 
-// Get product details
-final product = ref.watch(productDetailsProvider(productId));
+// Get service details
+final service = ref.watch(serviceDetailsProvider(serviceId));
 
 // Search
-final results = ref.watch(searchProductsProvider('aspirin'));
+final results = ref.watch(searchServicesProvider('aspirin'));
 
 // Combined (featured first)
-final combined = ref.watch(combinedProductsProvider(ProductParams(limit: 10)));
+final combined = ref.watch(combinedServicesProvider(ServiceParams(limit: 10)));
 ```
 
 ## Related
 
-- [Products Feature](../features/products.md) — UI and API
-- [Product Model](../models/product.md) — Data model fields
+- [Services Feature](../features/services.md) — UI and API
+- [Service Model](../models/service.md) — Data model fields

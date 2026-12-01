@@ -7,7 +7,7 @@ description: User, Profile, Seller, and SecuritySettings data models.
 
 ## User (`api_models.dart`)
 
-Source: `pharmanet/lib/core/models/api_models.dart`
+Source: `servicebook/lib/core/models/api_models.dart`
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -21,7 +21,7 @@ Source: `pharmanet/lib/core/models/api_models.dart`
 
 ## Profile (`profile_model.dart`) — `@freezed`
 
-Source: `pharmanet/lib/core/models/profile_model.dart`
+Source: `servicebook/lib/core/models/profile_model.dart`
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -40,13 +40,13 @@ Source: `pharmanet/lib/core/models/profile_model.dart`
 | `twoFactorEnabled` | `bool` | 2FA toggle |
 | `smsVerificationEnabled` | `bool` | Default: `true` |
 | `emailVerificationEnabled` | `bool` | Default: `true` |
-| `hideOrderHistory` | `bool` | Privacy toggle |
+| `hideBookingHistory` | `bool` | Privacy toggle |
 | `dataSharingEnabled` | `bool` | Analytics opt-out |
 | `locationServicesEnabled` | `bool` | Location toggle |
 | `appLockPin` | `String?` | Hashed PIN |
 | `appLockEnabled` | `bool` | PIN lock toggle |
 | `appLockSetAt` | `DateTime?` | When PIN was set |
-| `pharmacy` | `Seller?` | Related pharmacy profile |
+| `service provider` | `Seller?` | Related service provider profile |
 
 ## Seller (`profile_model.dart`) — `@freezed`
 
@@ -54,27 +54,27 @@ Source: `pharmanet/lib/core/models/profile_model.dart`
 |-------|------|-------------|
 | `id` | `String` | UUID |
 | `userId` | `String` | FK to profiles |
-| `storeName` | `String` | Pharmacy name |
+| `storeName` | `String` | Service Provider name |
 | `storeSlug` | `String` | URL-friendly name |
 | `storeLogo` | `String?` | Logo image URL |
 | `storeBanner` | `String?` | Banner image URL |
-| `storeDescription` | `String?` | About the pharmacy |
+| `storeDescription` | `String?` | About the service provider |
 | `businessRegistration` | `String?` | Reg number |
 | `businessLicenseUrl` | `String?` | License document |
-| `pharmacistName` | `String?` | Licensed pharmacist |
-| `pharmacistLicenseNumber` | `String?` | License ID |
+| `service providerName` | `String?` | Licensed service provider |
+| `service providerLicenseNumber` | `String?` | License ID |
 | `approvalStatus` | `String` | `pending`, `approved`, `rejected` |
-| `isFeatured` | `bool` | Featured pharmacy flag |
+| `isFeatured` | `bool` | Featured service provider flag |
 | `rating` | `double` | Average rating |
 | `totalRevenue` | `double` | Cumulative revenue |
-| `totalOrders` | `int` | Order count |
+| `totalBookings` | `int` | Booking count |
 | `latitude` / `longitude` | `double?` | Store location |
 | `operatingHours` | `Map?` | Store hours |
 | `bankName` / `bankAccount*` | `String?` | Payout info |
 
 ## SecuritySettings (`security_settings_model.dart`) — `@freezed`
 
-Source: `pharmanet/lib/core/models/security_settings_model.dart`
+Source: `servicebook/lib/core/models/security_settings_model.dart`
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -82,7 +82,7 @@ Source: `pharmanet/lib/core/models/security_settings_model.dart`
 | `twoFactorEnabled` | `bool` | 2FA |
 | `smsVerificationEnabled` | `bool` | SMS verify |
 | `emailVerificationEnabled` | `bool` | Email verify |
-| `hideOrderHistory` | `bool` | Privacy |
+| `hideBookingHistory` | `bool` | Privacy |
 | `dataSharingEnabled` | `bool` | Analytics |
 | `locationServicesEnabled` | `bool` | Location |
 | `appLockPin` | `String?` | PIN hash |

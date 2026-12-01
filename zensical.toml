@@ -1,13 +1,13 @@
 [project]
 
-site_name = "PharmaNet Technical Docs"
-site_description = "Complete technical documentation for PharmaNet — a verified pharmacies network and search Technical built with Flutter, React, Supabase, and PostgreSQL."
-site_author = "PharmaNet Team"
-site_url = "https://github.com/pharmanet-org/techical"
+site_name = "ServiceBook Technical Docs"
+site_description = "Complete technical documentation for ServiceBook — a verified service providers network and search Technical built with Flutter, React, Supabase, and PostgreSQL."
+site_author = "ServiceBook Team"
+site_url = "https://github.com/servicebook-org/techical"
 
 nav = [
   { "Overview" = [
-    { "About PharmaNet" = "index.md" },
+    { "About ServiceBook" = "index.md" },
     { "Platform Overview" = "overview/index.md" },
     { "Architecture" = "overview/architecture.md" },
     { "Tech Stack" = "overview/tech-stack.md" },
@@ -22,10 +22,10 @@ nav = [
       { "Authentication" = "mobile/features/auth.md" },
       { "Onboarding" = "mobile/features/onboarding.md" },
       { "Home" = "mobile/features/home.md" },
-      { "Products" = "mobile/features/products.md" },
-      { "Pharmacies" = "mobile/features/pharmacies.md" },
+      { "Services" = "mobile/features/services.md" },
+      { "Service Providers" = "mobile/features/service providers.md" },
       { "Cart & Checkout" = "mobile/features/cart.md" },
-      { "Orders" = "mobile/features/orders.md" },
+      { "Bookings" = "mobile/features/bookings.md" },
       { "Payments" = "mobile/features/payments.md" },
       { "Promotions & Offers" = "mobile/features/promotions-offers.md" },
       { "Notifications" = "mobile/features/notifications.md" },
@@ -33,14 +33,14 @@ nav = [
       { "Wishlist" = "mobile/features/wishlist.md" },
       { "Chat & Messenger" = "mobile/features/chat.md" },
       { "Reviews" = "mobile/features/reviews.md" },
-      { "Pharmacist Dashboard" = "mobile/features/pharmacist.md" },
+      { "Service Provider Dashboard" = "mobile/features/service provider.md" },
       { "Featured & Subscriptions" = "mobile/features/featured-subscriptions.md" },
     ]},
     { "Models" = [
       { "Overview" = "mobile/models/index.md" },
       { "User & Profile" = "mobile/models/user.md" },
-      { "Product" = "mobile/models/product.md" },
-      { "Order" = "mobile/models/order.md" },
+      { "Service" = "mobile/models/service.md" },
+      { "Booking" = "mobile/models/booking.md" },
       { "Promotion" = "mobile/models/promotion.md" },
       { "Notification" = "mobile/models/notification.md" },
       { "Cart" = "mobile/models/cart.md" },
@@ -51,8 +51,8 @@ nav = [
     { "Providers" = [
       { "Overview" = "mobile/providers/index.md" },
       { "Auth" = "mobile/providers/auth.md" },
-      { "Products" = "mobile/providers/products.md" },
-      { "Orders" = "mobile/providers/orders.md" },
+      { "Services" = "mobile/providers/services.md" },
+      { "Bookings" = "mobile/providers/bookings.md" },
       { "Cart" = "mobile/providers/cart.md" },
       { "Notifications" = "mobile/providers/notifications.md" },
       { "Promotions" = "mobile/providers/promotions.md" },
@@ -68,16 +68,16 @@ nav = [
       { "Overview" = "admin-web/features/index.md" },
       { "Dashboard" = "admin-web/features/dashboard.md" },
       { "Users" = "admin-web/features/users.md" },
-      { "Products" = "admin-web/features/products.md" },
+      { "Services" = "admin-web/features/services.md" },
       { "Categories" = "admin-web/features/categories.md" },
-      { "Orders" = "admin-web/features/orders.md" },
+      { "Bookings" = "admin-web/features/bookings.md" },
       { "Payments" = "admin-web/features/payments.md" },
       { "CMS: Banners & Pages" = "admin-web/features/cms.md" },
       { "Promotions" = "admin-web/features/promotions.md" },
       { "Reports" = "admin-web/features/reports.md" },
       { "Settings" = "admin-web/features/settings.md" },
-      { "Featured Products" = "admin-web/features/featured-products.md" },
-      { "Pharmacy Subscriptions" = "admin-web/features/subscriptions.md" },
+      { "Featured Services" = "admin-web/features/featured-services.md" },
+      { "Service Provider Subscriptions" = "admin-web/features/subscriptions.md" },
     ]},
     { "Services" = "admin-web/services.md" },
   ]},
@@ -88,12 +88,12 @@ nav = [
     { "Features" = [
       { "Overview" = "seller-web/features/index.md" },
       { "Dashboard" = "seller-web/features/dashboard.md" },
-      { "Products" = "seller-web/features/products.md" },
-      { "Orders" = "seller-web/features/orders.md" },
+      { "Services" = "seller-web/features/services.md" },
+      { "Bookings" = "seller-web/features/bookings.md" },
       { "Payments" = "seller-web/features/payments.md" },
       { "Promotions & Offers" = "seller-web/features/promotions-offers.md" },
       { "Settings" = "seller-web/features/settings.md" },
-      { "Featured Products" = "seller-web/features/featured-products.md" },
+      { "Featured Services" = "seller-web/features/featured-services.md" },
       { "Subscriptions" = "seller-web/features/subscriptions.md" },
       { "Reports" = "seller-web/features/reports.md" },
     ]},
@@ -104,15 +104,15 @@ nav = [
     { "Schema" = "supabase/schema.md" },
     { "Tables" = [
       { "Profiles" = "supabase/tables/profiles.md" },
-      { "Sellers (Pharmacies)" = "supabase/tables/sellers.md" },
-      { "Products" = "supabase/tables/products.md" },
+      { "Sellers (Service Providers)" = "supabase/tables/sellers.md" },
+      { "Services" = "supabase/tables/services.md" },
       { "Categories & Brands" = "supabase/tables/categories.md" },
-      { "Orders" = "supabase/tables/orders.md" },
+      { "Bookings" = "supabase/tables/bookings.md" },
       { "Notifications" = "supabase/tables/notifications.md" },
       { "Promotions & Offers" = "supabase/tables/promotions.md" },
       { "Banners" = "supabase/tables/banners.md" },
       { "Subscriptions" = "supabase/tables/subscriptions.md" },
-      { "Featured Products" = "supabase/tables/featured-products.md" },
+      { "Featured Services" = "supabase/tables/featured-services.md" },
       { "Addresses" = "supabase/tables/addresses.md" },
       { "Reviews" = "supabase/tables/reviews.md" },
       { "Chats & Messages" = "supabase/tables/chats.md" },
@@ -174,11 +174,11 @@ toggle.name = "Switch to light mode"
 
 [[project.extra.social]]
 icon = "fontawesome/brands/github"
-link = "https://github.com/pharmanet-org"
+link = "https://github.com/servicebook-org"
 
 [[project.extra.social]]
 icon = "fontawesome/brands/github"
-link = "https://github.com/pharmanet-org/pharmanet-guide-docs/issues"
+link = "https://github.com/servicebook-org/servicebook-guide-docs/issues"
 name = "Report an issue"
 
 [project.markdown_extensions.abbr]

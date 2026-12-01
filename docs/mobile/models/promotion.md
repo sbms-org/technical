@@ -1,11 +1,11 @@
 ---
 icon: lucide/tag
-description: Promotion and OfferProduct data models for the campaign and discount system.
+description: Promotion and OfferService data models for the campaign and discount system.
 ---
 
 # Promotion Models
 
-Source: `pharmanet/lib/core/models/promotion_model.dart`
+Source: `servicebook/lib/core/models/promotion_model.dart`
 
 ## Promotion — `@freezed`
 
@@ -22,17 +22,17 @@ Source: `pharmanet/lib/core/models/promotion_model.dart`
 | `createdAt` | `DateTime?` | Creation timestamp |
 | `updatedAt` | `DateTime?` | Last update |
 
-## OfferProduct — `@freezed`
+## OfferService — `@freezed`
 
 | Field | Type | Description |
 |-------|------|-------------|
 | `id` | `String` | UUID |
-| `productId` | `String` | FK to products |
+| `serviceId` | `String` | FK to services |
 | `promotionId` | `String` | FK to promotions |
-| `pharmacyId` | `String` | FK to sellers |
+| `service providerId` | `String` | FK to sellers |
 | `discountType` | `String` | `percentage` or `fixed` |
 | `discountValue` | `double` | Discount amount |
-| `originalPrice` | `double` | Product price when offer created |
+| `originalPrice` | `double` | Service price when offer created |
 | `offerPrice` | `double` | Computed discounted price |
 | `maxQuantity` | `int?` | Max units per customer |
 | `isActive` | `bool` | Toggle active/inactive |

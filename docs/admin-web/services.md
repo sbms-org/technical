@@ -5,7 +5,7 @@ description: Complete service layer reference for the Admin Web App.
 
 # Services
 
-Source: `pharmanet-admin/src/services/`
+Source: `servicebook-admin/src/services/`
 
 All services use `@supabase/supabase-js` for database operations. The shared `supabase.js` exports the client and an error-handling wrapper.
 
@@ -32,38 +32,38 @@ Source: `services/users.js`
 | `updateUser(id, data)` | Edit user |
 | `updateUserStatus(id, status)` | Activate/deactivate |
 | `deleteUser(id)` | Delete |
-| `getPendingPharmacies()` | Pending pharmacy registrations |
-| `approvePharmacy(id, data)` | Approve + send notification |
-| `rejectPharmacy(id, reason)` | Reject + send notification |
+| `getPendingService Providers()` | Pending service provider registrations |
+| `approveService Provider(id, data)` | Approve + send notification |
+| `rejectService Provider(id, reason)` | Reject + send notification |
 
-## Product Service
+## Service Service
 
-Source: `services/products.js`
+Source: `services/services.js`
 
 | Function | Description |
 |----------|-------------|
-| `getProducts(params)` | List with filters |
-| `uploadProductImages(files)` | Upload to Storage |
-| `createProduct(payload)` | Create with images |
-| `updateProduct(id, payload)` | Update with images |
-| `getPendingProducts()` | Awaiting approval |
-| `approveProduct(id)` | Approve + notify seller |
-| `rejectProduct(id, reason)` | Reject + notify seller |
+| `getServices(params)` | List with filters |
+| `uploadServiceImages(files)` | Upload to Storage |
+| `createService(payload)` | Create with images |
+| `updateService(id, payload)` | Update with images |
+| `getPendingServices()` | Awaiting approval |
+| `approveService(id)` | Approve + notify seller |
+| `rejectService(id, reason)` | Reject + notify seller |
 | `toggleFeatured(id, featured)` | Toggle flag |
-| `deleteProduct(id)` | Delete |
+| `deleteService(id)` | Delete |
 | `getBrands()` / CRUD | Brand management |
 | `getAttributes()` / CRUD | Variant option management |
 
-## Order Service
+## Booking Service
 
-Source: `services/orders.js`
+Source: `services/bookings.js`
 
 | Function | Description |
 |----------|-------------|
-| `getOrders({page, limit, search, status})` | List with customer info |
-| `getOrderById(id)` | Full detail |
-| `updateOrderStatus(id, status, trackingData)` | Change status + log + notify |
-| `updatePrescriptionStatus(id, status)` | Verify prescription |
+| `getBookings({page, limit, search, status})` | List with customer info |
+| `getBookingById(id)` | Full detail |
+| `updateBookingStatus(id, status, trackingData)` | Change status + log + notify |
+| `updateBooking RequestStatus(id, status)` | Verify booking request |
 
 ## Payment Service
 
@@ -83,7 +83,7 @@ Source: `services/dashboard.js`
 | Function | Description |
 |----------|-------------|
 | `getStats()` | System-wide KPI data |
-| `getOverview()` | Recent orders, latest products |
+| `getOverview()` | Recent bookings, latest services |
 
 ## Category Service
 
@@ -95,7 +95,7 @@ Source: `services/categories.js`
 | `createCategory(payload)` | Create with image |
 | `updateCategory(id, payload)` | Update with image |
 | `deleteCategory(id)` | Delete |
-| `reorderCategories(order)` | Bulk sort order |
+| `rebookingCategories(booking)` | Bulk sort booking |
 
 ## CMS Service
 
@@ -107,7 +107,7 @@ Source: `services/cms.js`
 | `createBanner(payload)` | Create with image |
 | `updateBanner(id, payload)` | Update with image |
 | `deleteBanner(id)` | Delete |
-| `reorderBanners(order)` | Bulk sort order |
+| `rebookingBanners(booking)` | Bulk sort booking |
 | `getPages()` | Static pages |
 | `getPageById(id)` / `updatePage(id, data)` | Page management |
 
@@ -148,8 +148,8 @@ Source: `services/reports.js`
 | Function | Description |
 |----------|-------------|
 | `getSalesReport({startDate, endDate})` | Sales analytics |
-| `getProductPerformance({limit, sortBy})` | Product metrics |
-| `getProductAnalytics(id)` | Single product analytics |
+| `getServicePerformance({limit, sortBy})` | Service metrics |
+| `getServiceAnalytics(id)` | Single service analytics |
 | `getSellerPerformance()` | Seller rankings |
 | `exportReport(type, params)` | Export to CSV/PDF |
 
@@ -173,26 +173,26 @@ Source: `services/chapa.js`
 | `verifyPayment(txRef)` | Verify payment |
 | `initializeChapaKeys()` | Load from localStorage |
 
-## Featured Products Service
+## Featured Services Service
 
-Source: `services/featuredProducts.js`
+Source: `services/featuredServices.js`
 
 | Function | Description |
 |----------|-------------|
-| `getFeaturedProducts(filters)` | List all |
-| `getFeaturedProductById(id)` | Single |
-| `createFeaturedProduct(payload)` | Create |
-| `deleteFeaturedProduct(id)` | Remove |
-| `activateFeaturedProduct(id, startDate, endDate)` | Activate |
+| `getFeaturedServices(filters)` | List all |
+| `getFeaturedServiceById(id)` | Single |
+| `createFeaturedService(payload)` | Create |
+| `deleteFeaturedService(id)` | Remove |
+| `activateFeaturedService(id, startDate, endDate)` | Activate |
 
 ## Subscription Service
 
-Source: `services/pharmacySubscription.js`
+Source: `services/service providerSubscription.js`
 
 | Function | Description |
 |----------|-------------|
-| `getPharmacySubscriptions(filters)` | List all |
+| `getService ProviderSubscriptions(filters)` | List all |
 | `createSubscription(payload)` | Create |
 | `getSubscriptionAnalytics()` | Aggregate metrics |
-| `getActiveSubscription(pharmacyId)` | Active for pharmacy |
+| `getActiveSubscription(service providerId)` | Active for service provider |
 | `activateSubscription(id, startDate, endDate)` | Activate |

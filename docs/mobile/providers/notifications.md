@@ -5,7 +5,7 @@ description: Notification providers — list, unread count, and service.
 
 # Notifications Providers
 
-Source: `pharmanet/lib/core/providers/notification_provider.dart`
+Source: `servicebook/lib/core/providers/notification_provider.dart`
 
 ## Provider Reference
 
@@ -29,23 +29,23 @@ if (unread > 0) Badge(child: Icon(Icons.notifications), label: Text('$unread'));
 final notificationService = ref.read(notificationServiceProvider);
 await notificationService.createNotification(
   userId: userId,
-  type: 'order_status',
-  title: 'Order Shipped',
-  message: 'Your order #123 is on its way!',
-  relatedId: orderId,
-  relatedType: 'order',
+  type: 'booking_status',
+  title: 'Booking Shipped',
+  message: 'Your booking #123 is on its way!',
+  relatedId: bookingId,
+  relatedType: 'booking',
 );
 ```
 
 ## Service Methods
 
-Source: `pharmanet/lib/core/services/notification_service.dart`
+Source: `servicebook/lib/core/services/notification_service.dart`
 
 | Method | Description |
 |--------|-------------|
 | `createNotification(...)` | Insert single notification |
 | `createBulkNotifications(userIds, ...)` | Insert for multiple users |
-| `notifySellers(orderId, sellerIds)` | Notify sellers of new order |
+| `notifySellers(bookingId, sellerIds)` | Notify sellers of new booking |
 | `notifyAdmins(title, message, ...)` | Notify all admin users |
 
 ## Related

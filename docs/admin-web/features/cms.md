@@ -5,7 +5,7 @@ description: CMS — banner management with promotion linking, and static page e
 
 # CMS: Banners & Pages
 
-Source: `pharmanet-admin/src/pages/CMS/CMS.jsx`
+Source: `servicebook-admin/src/pages/CMS/CMS.jsx`
 
 ## Tabs
 
@@ -31,8 +31,8 @@ Source: `pharmanet-admin/src/pages/CMS/CMS.jsx`
 | `title` | `String` | Display title |
 | `imageUrl` | `String` | Uploaded image |
 | `linkUrl` | `String?` | Click-through URL |
-| `linkType` | `String` | `url`, `product`, `category`, `promotion` |
-| `sortOrder` | `Int` | Display order |
+| `linkType` | `String` | `url`, `service`, `category`, `promotion` |
+| `sortBooking` | `Int` | Display booking |
 | `isActive` | `Bool` | Active toggle |
 | `position` | `String` | `home_main`, `home_sidebar` |
 | `promotionId` | `String?` | FK to promotions |
@@ -57,7 +57,7 @@ Source: `pharmanet-admin/src/pages/CMS/CMS.jsx`
 
 ## Service
 
-Source: `pharmanet-admin/src/services/cms.js`
+Source: `servicebook-admin/src/services/cms.js`
 
 | Function | Description |
 |----------|-------------|
@@ -65,7 +65,7 @@ Source: `pharmanet-admin/src/services/cms.js`
 | `createBanner(payload)` | Create with image upload |
 | `updateBanner(id, payload)` | Update with image upload |
 | `deleteBanner(id)` | Delete banner |
-| `reorderBanners(order)` | Bulk sort order update |
+| `rebookingBanners(booking)` | Bulk sort booking update |
 | `getPages()` | List static pages |
 | `getPageById(id)` | Single page |
 | `updatePage(id, data)` | Edit page content |

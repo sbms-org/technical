@@ -1,46 +1,46 @@
 ---
 icon: lucide/receipt
-description: Order management — listing, detail view, status timeline, and updates.
+description: Booking management — listing, detail view, status timeline, and updates.
 ---
 
-# Orders
+# Bookings
 
-Source: `pharmanet-admin/src/pages/Orders/Orders.jsx`
+Source: `servicebook-admin/src/pages/Bookings/Bookings.jsx`
 
 ## Overview
 
-Full order lifecycle management with real-time updates via Supabase Realtime.
+Full booking lifecycle management with real-time updates via Supabase Realtime.
 
 ## Components
 
 | Component | File | Description |
 |-----------|------|-------------|
-| `OrderFilters` | `components/orders/OrderFilters.jsx` | Status filter controls |
-| `OrderList` | `components/orders/OrderList.jsx` | Paginated order table |
-| `OrderDetailsModal` | `components/orders/OrderDetailsModal.jsx` | Full order details |
-| `OrderTimeline` | `components/orders/OrderTimeline.jsx` | Status history timeline |
-| `OrderStatusUpdate` | `components/orders/OrderStatusUpdate.jsx` | Status change form |
+| `BookingFilters` | `components/bookings/BookingFilters.jsx` | Status filter controls |
+| `BookingList` | `components/bookings/BookingList.jsx` | Paginated booking table |
+| `BookingDetailsModal` | `components/bookings/BookingDetailsModal.jsx` | Full booking details |
+| `BookingTimeline` | `components/bookings/BookingTimeline.jsx` | Status history timeline |
+| `BookingStatusUpdate` | `components/bookings/BookingStatusUpdate.jsx` | Status change form |
 
 ## Service
 
-Source: `pharmanet-admin/src/services/orders.js`
+Source: `servicebook-admin/src/services/bookings.js`
 
 | Function | Description |
 |----------|-------------|
-| `getOrders({page, limit, search, status})` | List with customer info |
-| `getOrderById(id)` | Full detail with items, products, payments |
-| `updateOrderStatus(id, status, trackingData)` | Change status + log history + notify customer |
-| `updatePrescriptionStatus(id, status)` | Verify/reject prescription |
+| `getBookings({page, limit, search, status})` | List with customer info |
+| `getBookingById(id)` | Full detail with items, services, payments |
+| `updateBookingStatus(id, status, trackingData)` | Change status + log history + notify customer |
+| `updateBooking RequestStatus(id, status)` | Verify/reject booking request |
 
 ## Real-Time Updates
 
 ```js
-// orderSlice.js — subscribeToOrders middleware
+// bookingSlice.js — subscribeToBookings middleware
 const subscription = supabase
-  .channel('orders-channel')
+  .channel('bookings-channel')
   .on('postgres_changes',
-    { event: '*', schema: 'public', table: 'orders' },
-    (payload) => { dispatch(fetchOrders()); }
+    { event: '*', schema: 'public', table: 'bookings' },
+    (payload) => { dispatch(fetchBookings()); }
   )
   .subscribe();
 ```
@@ -48,5 +48,5 @@ const subscription = supabase
 ## Related
 
 - [Payments](./payments.md) — Payment transactions
-- [Mobile: Orders](../../mobile/features/orders.md) — Customer order view
-- [DB: Orders](../../supabase/tables/orders.md) — Orders table schema
+- [Mobile: Bookings](../../mobile/features/bookings.md) — Customer booking view
+- [DB: Bookings](../../supabase/tables/bookings.md) — Bookings table schema

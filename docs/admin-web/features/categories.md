@@ -1,15 +1,15 @@
 ---
 icon: lucide/list-tree
-description: Category management with hierarchical tree and drag-and-drop reordering.
+description: Category management with hierarchical tree and drag-and-drop rebookinging.
 ---
 
 # Categories
 
-Source: `pharmanet-admin/src/pages/Categories/Categories.jsx`
+Source: `servicebook-admin/src/pages/Categories/Categories.jsx`
 
 ## Overview
 
-The categories page manages the product taxonomy with a hierarchical tree structure supporting infinite nesting.
+The categories page manages the service taxonomy with a hierarchical tree structure supporting infinite nesting.
 
 ## Components
 
@@ -17,18 +17,18 @@ The categories page manages the product taxonomy with a hierarchical tree struct
 |-----------|------|-------------|
 | `CategoryTree` | `components/categories/CategoryTree.jsx` | Drag-and-drop sortable tree |
 | `CategoryForm` | `components/categories/CategoryForm.jsx` | Add/edit form with image upload |
-| `CategoryProductList` | `components/categories/CategoryProductList.jsx` | Products in selected category |
+| `CategoryServiceList` | `components/categories/CategoryServiceList.jsx` | Services in selected category |
 
 ## Features
 
-- **Drag-and-drop** reordering (uses `react-beautiful-dnd`)
+- **Drag-and-drop** rebookinging (uses `react-beautiful-dnd`)
 - **Infinite nesting** via `parent_id` self-reference
 - **Image upload** for category icons
-- **Delete with dependency checking** — warns if subcategories or products exist
+- **Delete with dependency checking** — warns if subcategories or services exist
 
 ## Redux Slice
 
-Source: `pharmanet-admin/src/store/categorySlice.js`
+Source: `servicebook-admin/src/store/categorySlice.js`
 
 | Action | Description |
 |--------|-------------|
@@ -36,8 +36,8 @@ Source: `pharmanet-admin/src/store/categorySlice.js`
 | `createCategory(data)` | Add new category |
 | `updateCategory(id, data)` | Edit category |
 | `deleteCategory(id)` | Remove (with checks) |
-| `reorderCategories(order)` | Bulk upsert sort_order |
+| `rebookingCategories(booking)` | Bulk upsert sort_booking |
 
 ## Related
 
-- [Products](./products.md) — Product categories
+- [Services](./services.md) — Service categories

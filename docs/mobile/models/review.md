@@ -1,18 +1,18 @@
 ---
 icon: lucide/star
-description: Review and ReviewUser data models for the product review system.
+description: Review and ReviewUser data models for the service review system.
 ---
 
 # Review Models
 
-Source: `pharmanet/lib/core/models/review_model.dart`
+Source: `servicebook/lib/core/models/review_model.dart`
 
 ## Review — `@freezed`
 
 | Field | Type | Description |
 |-------|------|-------------|
 | `id` | `String` | UUID |
-| `productId` | `String` | FK to products |
+| `serviceId` | `String` | FK to services |
 | `userId` | `String` | FK to profiles |
 | `rating` | `int` | 1-5 star rating |
 | `comment` | `String?` | Review text |

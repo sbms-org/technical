@@ -48,7 +48,7 @@ CREATE POLICY "Public read" ON table_name
 | Owner update | UPDATE | `auth.uid() = user_id` |
 | Public read approved | SELECT | `approval_status = 'approved'` |
 
-## Products
+## Services
 
 | Policy | Operation | Scope |
 |--------|-----------|-------|
@@ -56,13 +56,13 @@ CREATE POLICY "Public read" ON table_name
 | Seller write | INSERT/UPDATE/DELETE | `auth.uid()` owns the seller record |
 | Public read published | SELECT | `is_published = true AND approval_status = 'approved'` |
 
-## Orders
+## Bookings
 
 | Policy | Operation | Scope |
 |--------|-----------|-------|
 | Admin full access | ALL | `role = 'admin'` |
 | Customer own | ALL | `auth.uid() = user_id` |
-| Seller involved | SELECT | `auth.uid()` is seller for any item in order |
+| Seller involved | SELECT | `auth.uid()` is seller for any item in booking |
 
 ## Notifications
 
@@ -79,7 +79,7 @@ CREATE POLICY "Public read" ON table_name
 | Participant write | INSERT | `auth.uid()` is participant |
 | Owner messages | ALL | `auth.uid() = sender_id` |
 
-## Promotions & OfferProducts
+## Promotions & OfferServices
 
 | Policy | Operation | Scope |
 |--------|-----------|-------|
@@ -89,20 +89,20 @@ CREATE POLICY "Public read" ON table_name
 | Seller create offers | INSERT | `auth.uid()` owns the seller |
 | Seller update own offers | UPDATE | Owner of offer |
 
-## Featured Product Payments
+## Featured Service Payments
 
 | Policy | Operation | Scope |
 |--------|-----------|-------|
 | Admin full access | ALL | `role = 'admin'` |
-| Seller own | ALL | `auth.uid()` owns the pharmacy |
+| Seller own | ALL | `auth.uid()` owns the service provider |
 | Public read active | SELECT | `status = 'active'` |
 
-## Pharmacy Subscriptions
+## Service Provider Subscriptions
 
 | Policy | Operation | Scope |
 |--------|-----------|-------|
 | Admin full access | ALL | `role = 'admin'` |
-| Seller own | ALL | `auth.uid()` owns the pharmacy |
+| Seller own | ALL | `auth.uid()` owns the service provider |
 
 ## Related
 

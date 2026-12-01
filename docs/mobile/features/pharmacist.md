@@ -1,75 +1,75 @@
 ---
 icon: lucide/bar-chart-3
-description: Pharmacist (seller) dashboard — medication management, order processing, analytics, and earnings.
+description: Service Provider (seller) dashboard — service management, booking processing, analytics, and earnings.
 ---
 
-# Pharmacist Dashboard
+# Service Provider Dashboard
 
-Source: `pharmanet/lib/features/pharmacist/`
+Source: `servicebook/lib/features/service provider/`
 
 ## Pages
 
 | Page | File | Description |
 |------|------|-------------|
-| `DashboardPage` | `features/pharmacist/presentation/pages/dashboard_page.dart` | KPI cards, charts, recent activity |
-| `MedicationListPage` | `features/pharmacist/presentation/pages/medication_list_page.dart` | Product inventory |
-| `AddEditMedicationPage` | `features/pharmacist/presentation/pages/add_edit_medication_page.dart` | Create/edit product |
-| `OrderListPage` | `features/pharmacist/presentation/pages/order_list_page.dart` | Incoming orders |
-| `OrderDetailPage` | `features/pharmacist/presentation/pages/order_detail_page.dart` | Order processing |
-| `RegistrationPage` | `features/pharmacist/presentation/pages/registration_page.dart` | Apply as pharmacy |
-| `PharmacistProfilePage` | `features/pharmacist/presentation/pages/pharmacist_profile_page.dart` | Store profile |
-| `EditPharmacyProfilePage` | `features/pharmacist/presentation/pages/edit_pharmacy_profile_page.dart` | Edit store info |
-| `AnalyticsPage` | `features/pharmacist/presentation/pages/analytics_page.dart` | Sales analytics |
-| `TransactionsPage` | `features/pharmacist/presentation/pages/transactions_page.dart` | Earnings & payouts |
-| `BoostProductPage` | `features/pharmacist/presentation/pages/boost_product_page.dart` | Feature a product |
-| `ChatsPage` | `features/pharmacist/presentation/pages/chats_page.dart` | Customer messages |
-| `ChatDetailPage` | `features/pharmacist/presentation/pages/chat_detail_page.dart` | Individual chat |
-| `ChatbotPage` | `features/pharmacist/presentation/pages/chatbot_page.dart` | AI assistant |
-| `PendingPage` | `features/pharmacist/presentation/pages/pending_page.dart` | Awaiting approval |
-| `ChatSettingsPage` | `features/pharmacist/presentation/pages/chat_settings_page.dart` | Chat preferences |
+| `DashboardPage` | `features/service provider/presentation/pages/dashboard_page.dart` | KPI cards, charts, recent activity |
+| `ServiceListPage` | `features/service provider/presentation/pages/service_list_page.dart` | Service inventory |
+| `AddEditServicePage` | `features/service provider/presentation/pages/add_edit_service_page.dart` | Create/edit service |
+| `BookingListPage` | `features/service provider/presentation/pages/booking_list_page.dart` | Incoming bookings |
+| `BookingDetailPage` | `features/service provider/presentation/pages/booking_detail_page.dart` | Booking processing |
+| `RegistrationPage` | `features/service provider/presentation/pages/registration_page.dart` | Apply as service provider |
+| `Service ProviderProfilePage` | `features/service provider/presentation/pages/service provider_profile_page.dart` | Store profile |
+| `EditService ProviderProfilePage` | `features/service provider/presentation/pages/edit_service provider_profile_page.dart` | Edit store info |
+| `AnalyticsPage` | `features/service provider/presentation/pages/analytics_page.dart` | Sales analytics |
+| `TransactionsPage` | `features/service provider/presentation/pages/transactions_page.dart` | Earnings & payouts |
+| `BoostServicePage` | `features/service provider/presentation/pages/boost_service_page.dart` | Feature a service |
+| `ChatsPage` | `features/service provider/presentation/pages/chats_page.dart` | Customer messages |
+| `ChatDetailPage` | `features/service provider/presentation/pages/chat_detail_page.dart` | Individual chat |
+| `ChatbotPage` | `features/service provider/presentation/pages/chatbot_page.dart` | AI assistant |
+| `PendingPage` | `features/service provider/presentation/pages/pending_page.dart` | Awaiting approval |
+| `ChatSettingsPage` | `features/service provider/presentation/pages/chat_settings_page.dart` | Chat preferences |
 
 ## Providers
 
-Source: `pharmanet/lib/core/providers/pharmacist_provider.dart`
+Source: `servicebook/lib/core/providers/service provider_provider.dart`
 
 | Provider | Type | Description |
 |----------|------|-------------|
-| `pharmacistServiceProvider` | `Provider<PharmacistService>` | Singleton service |
-| `pharmacistProvider` | `NotifierProvider<PharmacistState>` | Pharmacy profile state |
-| `pharmacistOrdersStreamProvider` | `StreamProvider<List<Order>>` | Real-time order updates |
+| `service providerServiceProvider` | `Provider<Service ProviderService>` | Singleton service |
+| `service providerProvider` | `NotifierProvider<Service ProviderState>` | Service Provider profile state |
+| `service providerBookingsStreamProvider` | `StreamProvider<List<Booking>>` | Real-time booking updates |
 
 ## Service
 
-Source: `pharmanet/lib/core/services/pharmacist_service.dart`
+Source: `servicebook/lib/core/services/service provider_service.dart`
 
 | Method | Description |
 |--------|-------------|
-| `getPharmacyProfile()` | Current pharmacy profile |
-| `updatePharmacyProfile(data)` | Update store info |
+| `getService ProviderProfile()` | Current service provider profile |
+| `updateService ProviderProfile(data)` | Update store info |
 | `uploadLogo(file)` | Upload store logo |
 | `getDashboardStats()` | Dashboard KPI data |
-| `getPharmacyMedications(page, limit, search, category, status)` | Product list with filters |
-| `createMedication(data, images)` | Create product |
-| `updateMedication(id, data, images)` | Update product |
-| `deleteMedication(id)` | Delete product |
-| `getPharmacyOrders(page, limit, status)` | Order list |
-| `updateOrder(orderId, updates)` | Update order (status, etc.) |
-| `updateOrderStatus(orderId, status, notes)` | Change status with history |
+| `getService ProviderServices(page, limit, search, category, status)` | Service list with filters |
+| `createService(data, images)` | Create service |
+| `updateService(id, data, images)` | Update service |
+| `deleteService(id)` | Delete service |
+| `getService ProviderBookings(page, limit, status)` | Booking list |
+| `updateBooking(bookingId, updates)` | Update booking (status, etc.) |
+| `updateBookingStatus(bookingId, status, notes)` | Change status with history |
 | `getEarnings()` | Calculate total earnings |
 
 ## Dashboard KPIs
 
-The pharmacist dashboard shows:
-- **Total Products** — Inventory count
-- **Total Orders** — Incoming order count
+The service provider dashboard shows:
+- **Total Services** — Inventory count
+- **Total Bookings** — Incoming booking count
 - **Total Revenue** — Cumulative earnings
-- **Pending Prescriptions** — Awaiting verification
+- **Pending Booking Requests** — Awaiting verification
 
 Each KPI has a trend indicator (up/down percentage).
 
 ## Related
 
-- [Products](./products.md) — Product management
-- [Orders](./orders.md) — Order processing
+- [Services](./services.md) — Service management
+- [Bookings](./bookings.md) — Booking processing
 - [Chat](./chat.md) — Customer messaging
-- [Featured & Subscriptions](./featured-subscriptions.md) — Boost products, subscriptions
+- [Featured & Subscriptions](./featured-subscriptions.md) — Boost services, subscriptions

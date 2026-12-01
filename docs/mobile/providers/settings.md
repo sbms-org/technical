@@ -5,7 +5,7 @@ description: Profile, security, locale, privacy, and UI settings providers.
 
 # Settings Providers
 
-Source: Various files in `pharmanet/lib/core/providers/`
+Source: Various files in `servicebook/lib/core/providers/`
 
 ## Profile Provider
 

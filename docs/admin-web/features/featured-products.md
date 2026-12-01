@@ -1,35 +1,35 @@
 ---
 icon: lucide/star
-description: Admin management of pharmacy featured product placements.
+description: Admin management of service provider featured service placements.
 ---
 
-# Featured Products
+# Featured Services
 
-Source: `pharmanet-admin/src/pages/Dashboard/AdminFeaturedProducts.jsx`
+Source: `servicebook-admin/src/pages/Dashboard/AdminFeaturedServices.jsx`
 
 ## Overview
 
-Admins oversee all pharmacy-purchased featured product placements. Pharmacies pay to boost product visibility in search results and category listings.
+Admins oversee all service provider-purchased featured service placements. Service Providers pay to boost service visibility in search results and category listings.
 
 ## Features
 
 - **Stat cards**: Total, Active, Pending, Expiring counts
 - **Filterable table**: Status, sort, duration, search
-- **Expiry alerts**: Products expiring within 7 days
-- **Detail dialog**: Payment info, dates, pharmacy details
+- **Expiry alerts**: Services expiring within 7 days
+- **Detail dialog**: Payment info, dates, service provider details
 
 ## Redux Slice
 
-Source: `pharmanet-admin/src/store/featureProductSlice.js`
+Source: `servicebook-admin/src/store/featureServiceSlice.js`
 
 | Action | Description |
 |--------|-------------|
-| `fetchFeaturedProducts(filters)` | List all featured product payments |
-| `fetchFeaturedProductById(id)` | Single payment detail |
-| `createFeaturedProduct(payload)` | Create new featured placement |
-| `removeFeaturedProduct(id)` | Remove featured status |
+| `fetchFeaturedServices(filters)` | List all featured service payments |
+| `fetchFeaturedServiceById(id)` | Single payment detail |
+| `createFeaturedService(payload)` | Create new featured placement |
+| `removeFeaturedService(id)` | Remove featured status |
 
 ## Related
 
-- [Subscriptions](./subscriptions.md) — Pharmacy subscription management
-- [Seller: Featured Products](../../seller-web/features/featured-products.md) — Seller purchase flow
+- [Subscriptions](./subscriptions.md) — Service Provider subscription management
+- [Seller: Featured Services](../../seller-web/features/featured-services.md) — Seller purchase flow

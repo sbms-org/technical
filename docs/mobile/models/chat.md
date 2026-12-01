@@ -5,7 +5,7 @@ description: ChatRoom and ChatMessage data models for the real-time messaging sy
 
 # Chat Models
 
-Source: `pharmanet/lib/core/models/chat_model.dart`
+Source: `servicebook/lib/core/models/chat_model.dart`
 
 ## ChatRoom — `@freezed`
 
@@ -18,13 +18,13 @@ Source: `pharmanet/lib/core/models/chat_model.dart`
 | `lastMessageType` | `String` | `text`, `image`, `file` |
 | `lastMessageAttachmentUrl` | `String?` | Latest attachment |
 | `lastMessageAt` | `DateTime?` | Last activity time |
-| `productId` | `String?` | Context: product inquiry |
+| `serviceId` | `String?` | Context: service inquiry |
 | `unreadCount` | `int` | Unread messages count |
 | `participantIds` | `List<String>?` | (ignored in JSON) Joined at runtime |
 | `otherParticipantName` | `String?` | (ignored in JSON) Computed display name |
 | `otherParticipantPhoto` | `String?` | (ignored in JSON) Computed photo |
-| `productName` | `String?` | (ignored in JSON) Context product |
-| `productPhoto` | `String?` | (ignored in JSON) Context product image |
+| `serviceName` | `String?` | (ignored in JSON) Context service |
+| `servicePhoto` | `String?` | (ignored in JSON) Context service image |
 | `isOnline` | `bool` | (ignored in JSON) Real-time online status |
 
 ## ChatMessage — `@freezed`

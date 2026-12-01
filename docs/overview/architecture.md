@@ -43,7 +43,7 @@ graph TB
 ## Flutter App Architecture
 
 ```
-pharmanet/
+servicebook/
 ├── lib/
 │   ├── main.dart                    # App entry, providers, routing
 │   ├── firebase_options.dart        # Firebase config
@@ -62,14 +62,14 @@ pharmanet/
 │   │   ├── auth/                    # Login, register, OTP
 │   │   ├── cart/                    # Cart, checkout
 │   │   ├── onboarding/              # Welcome screens
-│   │   ├── orders/                  # Order list, detail, tracking
-│   │   ├── pharmacist/              # Seller dashboard, products, orders
-│   │   ├── pharmacy/                # Catalog, detail, map
+│   │   ├── bookings/                  # Booking list, detail, tracking
+│   │   ├── service provider/              # Seller dashboard, services, bookings
+│   │   ├── service provider/                # Catalog, detail, map
 │   │   ├── profile/                 # Profile, settings, addresses, security
 │   │   └── public/                  # Home, notifications, wishlist
 │   ├── widgets/                     # Reusable widgets
 │   │   ├── cart/                    # Cart summary
-│   │   ├── home/                    # Nearby pharmacies
+│   │   ├── home/                    # Nearby service providers
 │   │   └── shared/                  # 18 shared widgets
 │   └── l10n/                        # English + Amharic locales
 ```
@@ -77,7 +77,7 @@ pharmanet/
 ## React Web App Architecture
 
 ```
-pharmanet-{admin,web}/
+servicebook-{admin,web}/
 ├── src/
 │   ├── main.jsx                     # Entry point
 │   ├── App.jsx                      # Root with providers
@@ -87,9 +87,9 @@ pharmanet-{admin,web}/
 │   │   ├── common/                  # DataTable, modals, spinners
 │   │   ├── layouts/                 # Header, Sidebar, MainLayout
 │   │   ├── dashboard/               # Charts, stats cards
-│   │   ├── products/                # Product form, list, variants
-│   │   ├── orders/                  # Order list, timeline, status
-│   │   ├── users/                   # User/pharmacy management
+│   │   ├── services/                # Service form, list, variants
+│   │   ├── bookings/                  # Booking list, timeline, status
+│   │   ├── users/                   # User/service provider management
 │   │   ├── payments/                # Transactions, Chapa config
 │   │   ├── cms/                     # Banners, pages
 │   │   ├── reports/                 # Sales, performance
@@ -109,12 +109,12 @@ pharmanet-{admin,web}/
 | Domain | Tables |
 |--------|--------|
 | Users | `profiles`, `sellers`, `addresses` |
-| Catalog | `categories`, `brands`, `products`, `variant_options`, `variant_values`, `variant_combinations` |
-| Commerce | `carts`, `cart_items`, `orders`, `order_items`, `payments`, `order_status_history` |
+| Catalog | `categories`, `brands`, `services`, `variant_options`, `variant_values`, `variant_combinations` |
+| Commerce | `carts`, `cart_items`, `bookings`, `booking_items`, `payments`, `booking_status_history` |
 | Engagement | `reviews`, `wishlists`, `chats`, `messages`, `notifications` |
 | CMS | `banners`, `static_pages`, `settings` |
-| Promotions | `promotions`, `offer_products` |
-| Monetization | `featured_product_payments`, `pharmacy_subscriptions`, `featured_product_access` |
+| Promotions | `promotions`, `offer_services` |
+| Monetization | `featured_service_payments`, `service provider_subscriptions`, `featured_service_access` |
 | Analytics | `analytics` |
 
 ## Key Design Decisions

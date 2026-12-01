@@ -1,21 +1,21 @@
 ---
 icon: lucide/pill
-description: Products table with variants — the core catalog entity.
+description: Services table with variants — the core catalog entity.
 ---
 
-# Products
+# Services
 
-Table: `public.products`
+Table: `public.services`
 
 ## Columns
 
 | Column | Type | Default | Description |
 |--------|------|---------|-------------|
 | `id` | `uuid` | PK | UUID |
-| `seller_id` | `uuid` | FK → `sellers(id)` | Pharmacy |
+| `seller_id` | `uuid` | FK → `sellers(id)` | Service Provider |
 | `category_id` | `uuid` | FK → `categories(id)` | Category |
 | `brand_id` | `uuid` | FK → `brands(id)` | Brand |
-| `name` | `text` | NOT NULL | Product name |
+| `name` | `text` | NOT NULL | Service name |
 | `slug` | `text` | nullable | URL-friendly |
 | `sku` | `text` | nullable | Stock code |
 | `description` | `text` | nullable | Full description |
@@ -26,10 +26,10 @@ Table: `public.products`
 | `quantity` | `integer` | `0` | Stock count |
 | `low_stock_threshold` | `integer` | nullable | Alert |
 | `weight` | `numeric` | nullable | |
-| `dosage` | `text` | nullable | Medication dosage |
+| `dosage` | `text` | nullable | Service dosage |
 | `expiry_date` | `date` | nullable | |
 | `manufacturer` | `text` | nullable | |
-| `prescription_required` | `boolean` | `false` | Rx required |
+| `booking request_required` | `boolean` | `false` | Rx required |
 | `is_featured` | `boolean` | `false` | Boosted |
 | `is_published` | `boolean` | `true` | Published |
 | `is_boosted` | `boolean` | `false` | Active boost |
@@ -49,9 +49,9 @@ Table: `public.products`
 | Column | Type | Description |
 |--------|------|-------------|
 | `id` | `uuid` PK | |
-| `product_id` | `uuid` FK | |
+| `service_id` | `uuid` FK | |
 | `option_name` | `text` | e.g. "Size" |
-| `option_position` | `int` | Sort order |
+| `option_position` | `int` | Sort booking |
 
 ### variant_values
 
@@ -67,7 +67,7 @@ Table: `public.products`
 | Column | Type | Description |
 |--------|------|-------------|
 | `id` | `uuid` PK | |
-| `product_id` | `uuid` FK | |
+| `service_id` | `uuid` FK | |
 | `sku` | `text` | Unique SKU |
 | `price` | `numeric` | Variant price |
 | `stock_quantity` | `int` | Variant stock |
@@ -76,12 +76,12 @@ Table: `public.products`
 
 ## Indexes
 
-- `idx_products_seller_id`
-- `idx_products_category_id`
-- `idx_products_approval_status`
-- `idx_products_published`
+- `idx_services_seller_id`
+- `idx_services_category_id`
+- `idx_services_approval_status`
+- `idx_services_published`
 
 ## Related
 
-- [Categories](./categories.md) — Product categories
-- [Orders](./orders.md) — Order items reference products
+- [Categories](./categories.md) — Service categories
+- [Bookings](./bookings.md) — Booking items reference services

@@ -1,20 +1,20 @@
 ---
 icon: lucide/star
-description: Boost products with paid featured placements via Chapa payment.
+description: Boost services with paid featured placements via Chapa payment.
 ---
 
-# Featured Products
+# Featured Services
 
-Source: `pharmanet-web/src/pages/Dashboard/`
+Source: `servicebook-web/src/pages/Dashboard/`
 
 ## Pages
 
 | Page | Route | Description |
 |------|-------|-------------|
-| `SellerFeaturedProducts` | `/featured-products` | Current boosted products |
-| `SellerProductSelection` | `/products/feature` | Select products to boost |
-| `FeatureProductPayment` | `/products/feature/payment` | Chapa checkout |
-| `FeaturedProductCallback` | `/products/feature/payment-callback` | Payment verification |
+| `SellerFeaturedServices` | `/featured-services` | Current boosted services |
+| `SellerServiceSelection` | `/services/feature` | Select services to boost |
+| `FeatureServicePayment` | `/services/feature/payment` | Chapa checkout |
+| `FeaturedServiceCallback` | `/services/feature/payment-callback` | Payment verification |
 
 ## Flow
 
@@ -25,7 +25,7 @@ sequenceDiagram
     participant CP as Chapa
     participant DB as Supabase
 
-    S->>FP: Browse products, select
+    S->>FP: Browse services, select
     FP->>S: Show duration & pricing
     S->>FP: Choose 30/90/180/365 days
     FP->>DB: Create pending payment record
@@ -49,29 +49,29 @@ sequenceDiagram
 
 ## Services
 
-Source: `pharmanet-web/src/services/featuredProducts.js`
+Source: `servicebook-web/src/services/featuredServices.js`
 
 | Function | Description |
 |----------|-------------|
-| `getSellerFeaturedProducts(sellerId)` | Current boosts |
-| `createFeaturedProduct(payload)` | Create pending record |
-| `activateFeaturedProduct(id, start, end)` | Activate after payment |
-| `deleteFeaturedProduct(id)` | Remove boost |
-| `extendFeaturedProduct(id, days)` | Extend duration |
+| `getSellerFeaturedServices(sellerId)` | Current boosts |
+| `createFeaturedService(payload)` | Create pending record |
+| `activateFeaturedService(id, start, end)` | Activate after payment |
+| `deleteFeaturedService(id)` | Remove boost |
+| `extendFeaturedService(id, days)` | Extend duration |
 
 ## Redux Slice
 
-Source: `pharmanet-web/src/store/featureProductSlice.js`
+Source: `servicebook-web/src/store/featureServiceSlice.js`
 
 | Action | Description |
 |--------|-------------|
-| `fetchSellerFeaturedProducts(sellerId)` | List seller's boosts |
-| `createFeaturedProduct(payload)` | Create with Chapa init |
-| `removeFeaturedProduct(id)` | Remove boost |
-| `extendFeaturedProduct(id, days)` | Extend |
+| `fetchSellerFeaturedServices(sellerId)` | List seller's boosts |
+| `createFeaturedService(payload)` | Create with Chapa init |
+| `removeFeaturedService(id)` | Remove boost |
+| `extendFeaturedService(id, days)` | Extend |
 
 ## Related
 
 - [Payments](./payments.md) — Chapa payment integration
-- [Subscriptions](./subscriptions.md) — Pharmacy subscription
-- [Admin: Featured Products](../../admin-web/features/featured-products.md) — Admin oversight
+- [Subscriptions](./subscriptions.md) — Service Provider subscription
+- [Admin: Featured Services](../../admin-web/features/featured-services.md) — Admin oversight

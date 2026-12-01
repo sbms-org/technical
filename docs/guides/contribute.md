@@ -1,6 +1,6 @@
 ---
 icon: lucide/git-branch
-description: Guidelines for contributing to Pharmanet — PR workflow, commit conventions, and coding standards.
+description: Guidelines for contributing to ServiceBook — PR workflow, commit conventions, and coding standards.
 ---
 
 # Contribute

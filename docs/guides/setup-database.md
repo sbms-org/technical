@@ -1,11 +1,11 @@
 ---
 icon: lucide/database
-description: Setting up and configuring Supabase for local and production environments.
+description: Setting up and configuring Supabase for local and serviceion environments.
 ---
 
 # Database Setup
 
-## Supabase Cloud (Production)
+## Supabase Cloud (Serviceion)
 
 1. Create a Supabase project at [supabase.com](https://supabase.com)
 2. Run the migration SQL:
@@ -20,16 +20,16 @@ psql "$SUPABASE_DB_URL" -f supabase_complete_migration.sql
 
 3. Enable Realtime for required tables:
    - Go to Database → Replication
-   - Ensure `orders`, `notifications`, `messages` are in the publication
+   - Ensure `bookings`, `notifications`, `messages` are in the publication
 
 4. Run Prisma migrations for web apps:
 
 ```bash
-cd pharmanet-admin
+cd servicebook-admin
 npx prisma generate
 npx prisma db push
 
-cd pharmanet-web
+cd servicebook-web
 npx prisma generate
 npx prisma db push
 ```
@@ -52,8 +52,8 @@ psql "postgresql://postgres:postgres@localhost:54322/postgres" \
 
 Both web apps maintain their Prisma schema at:
 
-- `pharmanet-admin/prisma/schema.prisma`
-- `pharmanet-web/prisma/schema.prisma`
+- `servicebook-admin/prisma/schema.prisma`
+- `servicebook-web/prisma/schema.prisma`
 
 Changes should be made in both schemas and the migration SQL to stay in sync.
 

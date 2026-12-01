@@ -1,6 +1,6 @@
 ---
 icon: lucide/megaphone
-description: Promotions and offer_products tables for campaign and discount management.
+description: Promotions and offer_services tables for campaign and discount management.
 ---
 
 # Promotions & Offers
@@ -22,16 +22,16 @@ Table: `public.promotions`
 | `created_at` | `timestamptz` | `now()` | |
 | `updated_at` | `timestamptz` | `now()` | |
 
-## offer_products
+## offer_services
 
-Table: `public.offer_products`
+Table: `public.offer_services`
 
 | Column | Type | Default | Description |
 |--------|------|---------|-------------|
 | `id` | `uuid` | PK | UUID |
-| `product_id` | `uuid` | FK → `products(id)` | Offered product |
+| `service_id` | `uuid` | FK → `services(id)` | Offered service |
 | `promotion_id` | `uuid` | FK → `promotions(id)` | Campaign |
-| `pharmacy_id` | `uuid` | FK → `sellers(id)` | Offering seller |
+| `service provider_id` | `uuid` | FK → `sellers(id)` | Offering seller |
 | `discount_type` | `text` | `'percentage'` | `percentage`, `fixed` |
 | `discount_value` | `numeric` | NOT NULL | Discount amount |
 | `original_price` | `numeric` | NOT NULL | Price at offer creation |
@@ -43,9 +43,9 @@ Table: `public.offer_products`
 
 ## Indexes
 
-- `idx_offer_products_product_id` on `offer_products(product_id)`
-- `idx_offer_products_promotion_id` on `offer_products(promotion_id)`
-- `idx_offer_products_active` on `offer_products(is_active)`
+- `idx_offer_services_service_id` on `offer_services(service_id)`
+- `idx_offer_services_promotion_id` on `offer_services(promotion_id)`
+- `idx_offer_services_active` on `offer_services(is_active)`
 - `idx_promotions_status` on `promotions(status)`
 
 ## Related

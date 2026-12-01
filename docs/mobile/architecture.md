@@ -25,25 +25,25 @@ The app uses **Riverpod ^3.2.1** with the following provider types:
 |--------------|-------|-------|
 | `Provider` | Singleton services, computed state | ~8 |
 | `FutureProvider` | One-shot data fetches (categories, promotions) | ~14 |
-| `FutureProvider.family` | Parameterized fetches (product by ID, offers by product) | ~6 |
-| `StreamProvider` | Real-time streams (orders, chat rooms, messages) | ~5 |
+| `FutureProvider.family` | Parameterized fetches (service by ID, offers by service) | ~6 |
+| `StreamProvider` | Real-time streams (bookings, chat rooms, messages) | ~5 |
 | `NotifierProvider` | Mutable state (cart, locale, user role) | ~5 |
-| `StateNotifierProvider` | Complex state with async operations (profile, orders) | ~8 |
+| `StateNotifierProvider` | Complex state with async operations (profile, bookings) | ~8 |
 | `AsyncNotifierProvider` | Async mutable state (addresses, wishlist) | ~3 |
 
 ### Provider pattern
 
 ```dart
 // 1. Create API class
-final productApiProvider = Provider<ProductApi>((ref) {
-  return ProductApi(Supabase.instance.client);
+final serviceApiProvider = Provider<ServiceApi>((ref) {
+  return ServiceApi(Supabase.instance.client);
 });
 
 // 2. Create provider using API
-final productsProvider = FutureProvider.family<Map<String, dynamic>, ProductParams>(
+final servicesProvider = FutureProvider.family<Map<String, dynamic>, ServiceParams>(
   (ref, params) async {
-    final api = ref.read(productApiProvider);
-    return api.fetchProducts(
+    final api = ref.read(serviceApiProvider);
+    return api.fetchServices(
       page: params.page,
       limit: params.limit,
       categoryId: params.categoryId,
@@ -54,9 +54,9 @@ final productsProvider = FutureProvider.family<Map<String, dynamic>, ProductPara
 // 3. Consume in widget
 @override
 Widget build(BuildContext context, WidgetRef ref) {
-  final productsAsync = ref.watch(productsProvider(defaultParams));
-  return productsAsync.when(
-    data: (data) => ProductGrid(products: data['products']),
+  final servicesAsync = ref.watch(servicesProvider(defaultParams));
+  return servicesAsync.when(
+    data: (data) => ServiceGrid(services: data['services']),
     loading: () => const SkeletonLoader(),
     error: (e, _) => ErrorWidget(e.toString()),
   );
@@ -70,8 +70,8 @@ File: `lib/core/routes/app_routes.dart`
 | Route Group | Path Prefix | Pages |
 |-------------|-------------|-------|
 | Auth | `/login`, `/register`, `/otp-verification` | 4 |
-| Customer | `/customer/home`, `/customer/products`, etc. | 10 |
-| Seller | `/seller/dashboard`, `/seller/products`, etc. | 7 |
+| Customer | `/customer/home`, `/customer/services`, etc. | 10 |
+| Seller | `/seller/dashboard`, `/seller/services`, etc. | 7 |
 | Payment | `/payment/` | 4 |
 | Shared | `/profile`, `/settings`, `/notifications`, etc. | 17 |
 
@@ -84,24 +84,24 @@ Total: **42 named routes**
 ```
 lib/core/api/
 ├── auth_api.dart              # Auth, OTP, OAuth
-├── product_api.dart           # Products, search, featured
+├── service_api.dart           # Services, search, featured
 ├── category_api.dart          # Categories, tree
 ├── brand_api.dart             # Brands
-├── pharmacy_api.dart          # Pharmacies, nearby, registration
-├── order_api.dart             # Orders, status
+├── service provider_api.dart          # Service Providers, nearby, registration
+├── booking_api.dart             # Bookings, status
 ├── cart_api.dart              # Cart CRUD
 ├── address_api.dart           # Address CRUD
 ├── notification_api.dart      # Notifications, unread count
 ├── promotion_api.dart         # Active promotions
 ├── offer_api.dart             # Active offers
-├── review_api.dart            # Product reviews
+├── review_api.dart            # Service reviews
 ├── wishlist_api.dart          # Wishlist CRUD
 ├── chat_api.dart              # Real-time chat, messages
 ├── chatbot_api.dart           # AI chatbot
 ├── cms_api.dart               # Banners, static pages, settings
 ├── profile_api.dart           # User profile, FCM token
 ├── security_settings_api.dart # Security preferences
-├── featured_product_api.dart  # Featured product placements
+├── featured_service_api.dart  # Featured service placements
 ├── public_user_api.dart       # (unused/commented)
 ```
 
@@ -117,9 +117,9 @@ lib/core/services/
 ├── notification_service.dart  # Notification creation + notifySellers/Admins
 ├── onboarding_service.dart    # Onboarding seen state
 ├── payment_service.dart       # Chapa payment
-├── pharmacist_service.dart    # Seller dashboard ops
+├── service provider_service.dart    # Seller dashboard ops
 ├── secure_storage_service.dart# Token/session persistence
-├── subscription_service.dart  # Pharmacy subscription CRUD
+├── subscription_service.dart  # Service Provider subscription CRUD
 ```
 
 ## Error Handling

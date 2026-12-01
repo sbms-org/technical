@@ -1,6 +1,6 @@
 ---
 icon: lucide/crown
-description: Subscriptions table — pharmacy subscription plans for visibility and featured product slots.
+description: Subscriptions table — service provider subscription plans for visibility and featured service slots.
 ---
 
 # Subscriptions
@@ -16,8 +16,8 @@ Table: `public.subscription_plans`
 | `description` | `text` | nullable | |
 | `price` | `numeric` | NOT NULL | Monthly fee |
 | `duration_days` | `int` | `30` | Billing period |
-| `max_products` | `int` | `0` | Product limit (0 = unlimited) |
-| `max_featured_products` | `int` | `0` | Featured slots |
+| `max_services` | `int` | `0` | Service limit (0 = unlimited) |
+| `max_featured_services` | `int` | `0` | Featured slots |
 | `has_delivery` | `boolean` | `false` | Delivery feature |
 | `has_analytics` | `boolean` | `false` | Reports access |
 | `has_promotions` | `boolean` | `false` | Offer creation |
@@ -25,14 +25,14 @@ Table: `public.subscription_plans`
 | `is_active` | `boolean` | `true` | |
 | `created_at` | `timestamptz` | `now()` | |
 
-## pharmacy_subscriptions
+## service provider_subscriptions
 
-Table: `public.pharmacy_subscriptions`
+Table: `public.service provider_subscriptions`
 
 | Column | Type | Default | Description |
 |--------|------|---------|-------------|
 | `id` | `uuid` | PK | UUID |
-| `seller_id` | `uuid` | FK → `sellers(id)` | Pharmacy |
+| `seller_id` | `uuid` | FK → `sellers(id)` | Service Provider |
 | `plan_id` | `uuid` | FK → `subscription_plans(id)` | Plan |
 | `status` | `text` | `'active'` | `active`, `expired`, `cancelled`, `pending` |
 | `start_date` | `timestamptz` | NOT NULL | |
@@ -44,8 +44,8 @@ Table: `public.pharmacy_subscriptions`
 
 ## Indexes
 
-- `idx_subscriptions_seller` on `pharmacy_subscriptions(seller_id)`
-- `idx_subscriptions_status` on `pharmacy_subscriptions(status)`
+- `idx_subscriptions_seller` on `service provider_subscriptions(seller_id)`
+- `idx_subscriptions_status` on `service provider_subscriptions(status)`
 
 ## Related
 

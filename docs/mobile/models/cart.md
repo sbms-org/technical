@@ -5,24 +5,24 @@ description: CartItem data model for the shopping cart system.
 
 # Cart Model
 
-Source: `pharmanet/lib/core/models/cart_model.dart`
+Source: `servicebook/lib/core/models/cart_model.dart`
 
 ## CartItem — `@freezed`
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `product` | `Product` | Full product data (not just ID) |
+| `service` | `Service` | Full service data (not just ID) |
 | `quantity` | `int` | Item count (default: 1) |
 
-The cart stores the complete `Product` object inline to avoid extra API calls when rendering the cart page.
+The cart stores the complete `Service` object inline to avoid extra API calls when rendering the cart page.
 
 ## Cart API (Supabase tables)
 
-Source: `pharmanet/lib/core/api/cart_api.dart`
+Source: `servicebook/lib/core/api/cart_api.dart`
 
 | API Method | Supabase Table Used |
 |------------|-------------------|
-| `fetchCart()` | `carts` + `cart_items` JOIN `products` |
+| `fetchCart()` | `carts` + `cart_items` JOIN `services` |
 | `addToCart(...)` | `cart_items` (upsert) |
 | `updateCartItemQuantity(...)` | `cart_items` |
 | `removeFromCart(...)` | `cart_items` |
@@ -30,7 +30,7 @@ Source: `pharmanet/lib/core/api/cart_api.dart`
 
 ## Cart Provider
 
-Source: `pharmanet/lib/core/providers/cart_provider.dart`
+Source: `servicebook/lib/core/providers/cart_provider.dart`
 
 ```dart
 final cartProvider = NotifierProvider<CartNotifier, List<CartItem>>(CartNotifier.new);

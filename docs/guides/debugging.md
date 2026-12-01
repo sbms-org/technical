@@ -1,6 +1,6 @@
 ---
 icon: lucide/bug
-description: Common issues, logging, and debugging techniques across all Pharmanet apps.
+description: Common issues, logging, and debugging techniques across all ServiceBook apps.
 ---
 
 # Debugging
@@ -21,7 +21,7 @@ description: Common issues, logging, and debugging techniques across all Pharman
 | Issue | Solution |
 |-------|----------|
 | Prisma client not found | `npx prisma generate` |
-| API returns 500 | Check `pharmanet-admin/app/api/` logs in terminal |
+| API returns 500 | Check `servicebook-admin/app/api/` logs in terminal |
 | RLS policy error | Grant proper Supabase service role key in `.env.local` |
 | Chapa payment fails | Check `chapa_tx_ref` is unique; verify webhook endpoint |
 
@@ -34,7 +34,7 @@ description: Common issues, logging, and debugging techniques across all Pharman
 debugPrint('Cart updated: ${items.length} items');
 
 // Or use the logger if available in the codebase
-Logger.log('Order placed: $orderId');
+Logger.log('Booking placed: $bookingId');
 ```
 
 ### Web Apps

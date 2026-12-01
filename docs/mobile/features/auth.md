@@ -5,7 +5,7 @@ description: Authentication flows — email/password, OTP verification, Google O
 
 # Authentication
 
-Source: `pharmanet/lib/features/auth/`
+Source: `servicebook/lib/features/auth/`
 
 ## Pages
 
@@ -25,7 +25,7 @@ Source: `pharmanet/lib/features/auth/`
 
 ## API Methods
 
-Source: `pharmanet/lib/core/api/auth_api.dart`
+Source: `servicebook/lib/core/api/auth_api.dart`
 
 | Method | Description |
 |--------|-------------|
@@ -68,7 +68,7 @@ On login, `RootPage` determines the view:
 | Role | View |
 |------|------|
 | `customer` | Customer home (PublicHomePage) |
-| `seller` | Pharmacist dashboard (PharmacistDashboard) |
+| `seller` | Service Provider dashboard (Service ProviderDashboard) |
 | `admin` | (Web only — mobile blocks admin login) |
 
 ## Security

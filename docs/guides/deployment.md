@@ -10,7 +10,7 @@ description: Build and deployment guides for Flutter mobile app and React web ap
 ### Android
 
 ```bash
-cd pharmanet
+cd servicebook
 
 # Build APK
 flutter build apk --release
@@ -22,7 +22,7 @@ flutter build appbundle --release
 ### iOS
 
 ```bash
-cd pharmanet
+cd servicebook
 
 # Build iOS
 flutter build ios --release
@@ -36,7 +36,7 @@ open ios/Runner.xcworkspace
 ### Admin Web
 
 ```bash
-cd pharmanet-admin
+cd servicebook-admin
 
 # Build
 npm run build
@@ -48,7 +48,7 @@ npx vercel --prod
 ### Seller Web
 
 ```bash
-cd pharmanet-web
+cd servicebook-web
 
 # Build
 npm run build
@@ -59,7 +59,7 @@ npx vercel --prod
 
 ## Environment Configuration
 
-Ensure production environment variables are set in your hosting platform:
+Ensure serviceion environment variables are set in your hosting platform:
 
 | Variable | Apps | Source |
 |----------|------|--------|
@@ -76,4 +76,4 @@ The project uses GitHub Actions. Pipeline configuration is at `.github/workflows
 ## Related
 
 - [Local Setup](./setup-local.md) — Development environment
-- [Database Setup](./setup-database.md) — Production database
+- [Database Setup](./setup-database.md) — Serviceion database

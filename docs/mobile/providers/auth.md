@@ -5,7 +5,7 @@ description: Auth providers — authentication state, current user, and role man
 
 # Auth Providers
 
-Source: `pharmanet/lib/core/providers/auth_provider.dart`
+Source: `servicebook/lib/core/providers/auth_provider.dart`
 
 ## authStateProvider
 
@@ -30,7 +30,7 @@ Derives the current Supabase `User` from the auth state stream.
 
 ## userRoleProvider
 
-Source: `pharmanet/lib/core/providers/user_provider.dart`
+Source: `servicebook/lib/core/providers/user_provider.dart`
 
 ```dart
 final userRoleProvider = NotifierProvider<UserRoleNotifier, UserRole>(UserRoleNotifier.new);
@@ -47,7 +47,7 @@ enum UserRole { public, seller }
 
 The role determines which `RootPage` view is shown:
 - `UserRole.public` → Customer home
-- `UserRole.seller` → Pharmacist dashboard
+- `UserRole.seller` → Service Provider dashboard
 
 ## Usage
 

@@ -39,4 +39,4 @@ Table: `public.addresses`
 ## Related
 
 - [Mobile: Address Model](../../mobile/models/address.md) — Flutter model
-- [Orders](./orders.md) — Orders reference addresses
+- [Bookings](./bookings.md) — Bookings reference addresses

@@ -5,7 +5,7 @@ description: Push notification system — FCM integration, notification list, an
 
 # Notifications
 
-Source: `pharmanet/lib/features/public/` + `core/services/`
+Source: `servicebook/lib/features/public/` + `core/services/`
 
 ## Pages
 
@@ -16,7 +16,7 @@ Source: `pharmanet/lib/features/public/` + `core/services/`
 
 ## Providers
 
-Source: `pharmanet/lib/core/providers/notification_provider.dart`
+Source: `servicebook/lib/core/providers/notification_provider.dart`
 
 | Provider | Type | Description |
 |----------|------|-------------|
@@ -26,18 +26,18 @@ Source: `pharmanet/lib/core/providers/notification_provider.dart`
 
 ## Notification Service (Flutter)
 
-Source: `pharmanet/lib/core/services/notification_service.dart`
+Source: `servicebook/lib/core/services/notification_service.dart`
 
 | Method | Description |
 |--------|-------------|
 | `createNotification(userId, type, title, message, relatedId, relatedType, data)` | Insert a notification |
 | `createBulkNotifications(userIds, type, title, message)` | Insert for multiple users |
-| `notifySellers(orderId, sellerIds)` | Notify sellers of new order |
+| `notifySellers(bookingId, sellerIds)` | Notify sellers of new booking |
 | `notifyAdmins(title, message, type, relatedId, relatedType)` | Notify admin users |
 
 ## FCM Integration
 
-Source: `pharmanet/lib/core/services/firebase_notification_service.dart`
+Source: `servicebook/lib/core/services/firebase_notification_service.dart`
 
 | Method | Description |
 |--------|-------------|
@@ -78,12 +78,12 @@ class FirebaseNotificationService {
 
 | Type | Trigger | Recipients |
 |------|---------|------------|
-| `order_created` | Customer places order | Sellers + Admins |
-| `order_status` | Seller/admin updates status | Customer |
-| `product_approved` | Admin approves product | Seller |
-| `product_rejected` | Admin rejects product | Seller |
-| `pharmacy_approved` | Admin approves pharmacy | Applicant |
-| `pharmacy_rejected` | Admin rejects pharmacy | Applicant |
+| `booking_created` | Customer places booking | Sellers + Admins |
+| `booking_status` | Seller/admin updates status | Customer |
+| `service_approved` | Admin approves service | Seller |
+| `service_rejected` | Admin rejects service | Seller |
+| `service provider_approved` | Admin approves service provider | Applicant |
+| `service provider_rejected` | Admin rejects service provider | Applicant |
 | `promotion_activated` | Admin activates promotion | All customers |
 | `offer_created` | Seller creates offer | Admins |
 | `system` | General system notification | Targeted user |
@@ -92,13 +92,13 @@ class FirebaseNotificationService {
 
 The `NotificationsPage` shows:
 - Unread items with bold title + colored indicator
-- Tap → navigate to related entity (order detail, product detail, etc.)
+- Tap → navigate to related entity (booking detail, service detail, etc.)
 - "Mark all as read" button
 - Timestamp display
 - Empty state when no notifications
 
 ## Related
 
-- [Orders](./orders.md) — Order status notifications
+- [Bookings](./bookings.md) — Booking status notifications
 - [Admin: Notifications](../../admin-web/features/cms.md) — Admin notification triggers
 - [DB: Notifications](../../supabase/tables/notifications.md) — Notifications table schema

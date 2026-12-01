@@ -5,7 +5,7 @@ description: Supabase project overview — PostgreSQL database, auth, realtime, 
 
 # Supabase Backend
 
-PharmaNet uses **Supabase** as its backend platform, providing PostgreSQL database, authentication, real-time subscriptions, file storage, and edge functions.
+ServiceBook uses **Supabase** as its backend platform, providing PostgreSQL database, authentication, real-time subscriptions, file storage, and edge functions.
 
 ## Services
 
@@ -13,8 +13,8 @@ PharmaNet uses **Supabase** as its backend platform, providing PostgreSQL databa
 |---------|-------|---------|
 | **PostgreSQL** | Primary database | 32 tables, 10+ views, 15+ RLS policies |
 | **Auth** | User authentication | Email/password, OTP, Google OAuth, role-based access |
-| **Realtime** | Live updates | Order status, chat messages, notifications |
-| **Storage** | File hosting | Product images, pharmacy documents, banner images |
+| **Realtime** | Live updates | Booking status, chat messages, notifications |
+| **Storage** | File hosting | Service images, service provider documents, banner images |
 | **Edge Functions** | Serverless Deno | (Coming: push notifications, payment webhooks) |
 
 ## Database Configuration
@@ -46,8 +46,8 @@ $$ LANGUAGE plpgsql SECURITY DEFINER;
 
 | Bucket | Usage | Access |
 |--------|-------|--------|
-| `products` | Product images | Public read, authenticated write |
-| `pharmacy-docs` | License/ID documents | Admin only |
+| `services` | Service images | Public read, authenticated write |
+| `service provider-docs` | License/ID documents | Admin only |
 | `banners` | CMS banner images | Public read, admin write |
 | `avatars` | Profile pictures | Public read, owner write |
 

@@ -1,6 +1,6 @@
 ---
 icon: lucide/rocket
-description: Prerequisites and setup instructions for the PharmaNet Flutter mobile app.
+description: Prerequisites and setup instructions for the ServiceBook Flutter mobile app.
 ---
 
 # Getting Started
@@ -20,8 +20,8 @@ description: Prerequisites and setup instructions for the PharmaNet Flutter mobi
 ### 1. Clone and install dependencies
 
 ```bash
-git clone https://github.com/anomalyco/pharmanet.git
-cd pharmanet/pharmanet
+git clone https://github.com/anomalyco/servicebook.git
+cd servicebook/servicebook
 flutter pub get
 ```
 

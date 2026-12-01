@@ -10,8 +10,8 @@ description: Supabase Realtime configuration — which tables are published and 
 The `supabase_realtime` publication includes the following tables for real-time subscriptions:
 
 ```sql
-ALTER PUBLICATION supabase_realtime ADD TABLE orders;
-ALTER PUBLICATION supabase_realtime ADD TABLE order_status_history;
+ALTER PUBLICATION supabase_realtime ADD TABLE bookings;
+ALTER PUBLICATION supabase_realtime ADD TABLE booking_status_history;
 ALTER PUBLICATION supabase_realtime ADD TABLE notifications;
 ALTER PUBLICATION supabase_realtime ADD TABLE messages;
 ALTER PUBLICATION supabase_realtime ADD TABLE chats;
@@ -24,12 +24,12 @@ ALTER PUBLICATION supabase_realtime ADD TABLE promotions;
 ### Flutter (Mobile)
 
 ```dart
-// Orders real-time stream
+// Bookings real-time stream
 supabase
-  .from('orders')
+  .from('bookings')
   .stream(primaryKey: ['id'])
   .eq('user_id', userId)
-  .order('created_at', ascending: false);
+  .booking('created_at', ascending: false);
 
 // Chat rooms stream
 supabase
@@ -60,12 +60,12 @@ const subscription = supabase
   )
   .subscribe();
 
-// Order changes subscription
+// Booking changes subscription
 supabase
-  .channel('orders')
+  .channel('bookings')
   .on('postgres_changes',
-    { event: '*', schema: 'public', table: 'orders' },
-    () => { dispatch(fetchOrders()); }
+    { event: '*', schema: 'public', table: 'bookings' },
+    () => { dispatch(fetchBookings()); }
   )
   .subscribe();
 ```
@@ -74,7 +74,7 @@ supabase
 
 | Channel | Table | Events | Purpose |
 |---------|-------|--------|---------|
-| `orders-channel` | orders | `*` | Real-time order list updates |
+| `bookings-channel` | bookings | `*` | Real-time booking list updates |
 | `notifications` | notifications | INSERT | New notification alerts |
 | `chat-{chatId}` | messages | INSERT | Live chat messages |
 | N/A | chats | UPDATE | Last message preview update |

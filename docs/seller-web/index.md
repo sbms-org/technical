@@ -1,19 +1,19 @@
 ---
 icon: lucide/store
-description: Complete documentation for the PharmaNet Seller Web App — pharmacy operations dashboard.
+description: Complete documentation for the ServiceBook Seller Web App — service provider operations dashboard.
 ---
 
 # Seller Web App
 
-The **PharmaNet Seller Web App** is a React SPA for pharmacy owners to manage their store, products, orders, promotions, featured products, and subscriptions.
+The **ServiceBook Seller Web App** is a React SPA for service provider owners to manage their store, services, bookings, promotions, featured services, and subscriptions.
 
-Source: `pharmanet-web/`
+Source: `servicebook-web/`
 
 ## App Identity
 
 | Property | Value |
 |----------|-------|
-| Name | PharmaNet |
+| Name | ServiceBook |
 | Version | 1.1.0 |
 | Stack | React 18 + Vite + MUI 5 + Redux Toolkit + Supabase |
 | Port | 5173 (dev) |
@@ -22,15 +22,15 @@ Source: `pharmanet-web/`
 
 | Feature | Route | Description |
 |---------|-------|-------------|
-| [Dashboard](./features/dashboard.md) | `/` | KPI cards, charts, recent orders |
-| [Products](./features/products.md) | `/products` | Medication CRUD, inventory |
-| [Orders](./features/orders.md) | `/orders` | Incoming order management |
+| [Dashboard](./features/dashboard.md) | `/` | KPI cards, charts, recent bookings |
+| [Services](./features/services.md) | `/services` | Service CRUD, inventory |
+| [Bookings](./features/bookings.md) | `/bookings` | Incoming booking management |
 | [Payments](./features/payments.md) | `/payments` | Payouts, transaction history |
 | [Promotions & Offers](./features/promotions-offers.md) | `/promotions` | View promos, create offers, manage offers |
 | [Settings](./features/settings.md) | `/settings` | Store profile, payment info, preferences |
-| [Featured Products](./features/featured-products.md) | `/featured-products` | Boost products with Chapa payment |
+| [Featured Services](./features/featured-services.md) | `/featured-services` | Boost services with Chapa payment |
 | [Subscriptions](./features/subscriptions.md) | `/subscription` | Subscription plans and management |
-| [Reports](./features/reports.md) | `/reports` | Sales and product performance |
+| [Reports](./features/reports.md) | `/reports` | Sales and service performance |
 
 ## Sections
 
@@ -43,4 +43,4 @@ Source: `pharmanet-web/`
 
 ## Source Code
 
-Source: `pharmanet-web/src/`
+Source: `servicebook-web/src/`

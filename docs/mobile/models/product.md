@@ -1,13 +1,13 @@
 ---
 icon: lucide/package-plus
-description: Product, Category, Brand, VariantOption, VariantCombination, and ProductParams models.
+description: Service, Category, Brand, VariantOption, VariantCombination, and ServiceParams models.
 ---
 
-# Product Models
+# Service Models
 
-Source: `pharmanet/lib/core/models/product_model.dart`
+Source: `servicebook/lib/core/models/service_model.dart`
 
-## Product — `@freezed`
+## Service — `@freezed`
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -15,7 +15,7 @@ Source: `pharmanet/lib/core/models/product_model.dart`
 | `sellerId` | `String` | FK to sellers |
 | `categoryId` | `String?` | FK to categories |
 | `brandId` | `String?` | FK to brands |
-| `name` | `String` | Product name |
+| `name` | `String` | Service name |
 | `slug` | `String?` | URL-friendly name |
 | `sku` | `String?` | Stock keeping unit |
 | `description` | `String?` | Full description |
@@ -27,10 +27,10 @@ Source: `pharmanet/lib/core/models/product_model.dart`
 | `costPrice` | `double?` | Wholesale cost |
 | `quantity` | `int` | Stock count |
 | `lowStockThreshold` | `int?` | Low stock alert |
-| `dosage` | `String?` | Medication dosage |
+| `dosage` | `String?` | Service dosage |
 | `expiryDate` | `DateTime?` | Expiry date |
 | `manufacturer` | `String?` | Manufacturer name |
-| `prescriptionRequired` | `bool` | Rx required flag |
+| `booking requestRequired` | `bool` | Rx required flag |
 | `isFeatured` | `bool` | Featured (boosted) flag |
 | `isPublished` | `bool` | Published status |
 | `isBoosted` | `bool` | Boost active |
@@ -38,7 +38,7 @@ Source: `pharmanet/lib/core/models/product_model.dart`
 | `views` | `int` | View count |
 | `rating` | `double` | Average rating |
 | `reviewCount` | `int` | Review count |
-| `images` | `List<String>` | Product image URLs |
+| `images` | `List<String>` | Service image URLs |
 | `soldCount` | `int` | Units sold |
 | `categories` | `Category?` | Included category data |
 | `sellers` | `Seller?` | Included seller data |
@@ -54,7 +54,7 @@ Source: `pharmanet/lib/core/models/product_model.dart`
 | `description` | `String?` | Category description |
 | `image` | `String?` | Category image URL |
 | `parentId` | `String?` | Parent category (self-ref) |
-| `sortOrder` | `int` | Display order |
+| `sortBooking` | `int` | Display booking |
 | `status` | `String` | `active`, `inactive` |
 
 ## Brand — `@freezed`
@@ -73,9 +73,9 @@ Source: `pharmanet/lib/core/models/product_model.dart`
 | Field | Type | Description |
 |-------|------|-------------|
 | `id` | `String` | UUID |
-| `productId` | `String` | FK to products |
+| `serviceId` | `String` | FK to services |
 | `optionName` | `String` | e.g., "Size", "Color" |
-| `optionPosition` | `int` | Sort order |
+| `optionPosition` | `int` | Sort booking |
 
 ## VariantValue — `@freezed`
 
@@ -84,21 +84,21 @@ Source: `pharmanet/lib/core/models/product_model.dart`
 | `id` | `String` | UUID |
 | `variantOptionId` | `String` | FK to variant_options |
 | `valueName` | `String` | e.g., "Small", "Red" |
-| `valuePosition` | `int` | Sort order |
+| `valuePosition` | `int` | Sort booking |
 
 ## VariantCombination — `@freezed`
 
 | Field | Type | Description |
 |-------|------|-------------|
 | `id` | `String` | UUID |
-| `productId` | `String` | FK to products |
+| `serviceId` | `String` | FK to services |
 | `sku` | `String` | Unique SKU |
 | `price` | `double` | Variant-specific price |
 | `stockQuantity` | `int` | Variant-specific stock |
 | `imageUrl` | `String?` | Variant-specific image |
 | `isActive` | `bool` | Active flag |
 
-## ProductParams — `@freezed`
+## ServiceParams — `@freezed`
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -107,12 +107,12 @@ Source: `pharmanet/lib/core/models/product_model.dart`
 | `search` | `String?` | Search query |
 | `minPrice` / `maxPrice` | `double?` | Price range |
 | `minRating` | `double?` | Minimum rating |
-| `prescriptionRequired` | `bool?` | Rx filter |
+| `booking requestRequired` | `bool?` | Rx filter |
 | `inStock` | `bool?` | Stock filter |
 | `page` / `limit` | `int` | Pagination (default: 1/20) |
 | `isPublished` | `bool` | Published filter |
 
 ## Related
 
-- [Products Feature](../features/products.md) — Product catalog
-- [DB: Products](../../supabase/tables/products.md) — Products table
+- [Services Feature](../features/services.md) — Service catalog
+- [DB: Services](../../supabase/tables/services.md) — Services table

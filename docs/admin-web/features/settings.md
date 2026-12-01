@@ -5,7 +5,7 @@ description: System settings — general configuration, payment settings, and em
 
 # Settings
 
-Source: `pharmanet-admin/src/pages/Settings/Settings.jsx`
+Source: `servicebook-admin/src/pages/Settings/Settings.jsx`
 
 ## Tabs
 
@@ -17,7 +17,7 @@ Source: `pharmanet-admin/src/pages/Settings/Settings.jsx`
 
 ## Service
 
-Source: `pharmanet-admin/src/services/settings.js`
+Source: `servicebook-admin/src/services/settings.js`
 
 | Function | Description |
 |----------|-------------|

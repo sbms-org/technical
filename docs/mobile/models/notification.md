@@ -5,7 +5,7 @@ description: AppNotification data model for the push notification system.
 
 # Notification Model
 
-Source: `pharmanet/lib/core/models/notification_model.dart`
+Source: `servicebook/lib/core/models/notification_model.dart`
 
 ## AppNotification — `@freezed`
 
@@ -13,11 +13,11 @@ Source: `pharmanet/lib/core/models/notification_model.dart`
 |-------|------|-------------|
 | `id` | `int` | Auto-increment ID |
 | `userId` | `String` | FK to profiles |
-| `type` | `String` | `order_created`, `order_status`, `promotion_activated`, `system`, etc. |
+| `type` | `String` | `booking_created`, `booking_status`, `promotion_activated`, `system`, etc. |
 | `title` | `String?` | Notification title |
 | `message` | `String?` | Notification body |
 | `relatedId` | `String?` | FK to related entity |
-| `relatedType` | `String?` | `order`, `product`, `promotion` |
+| `relatedType` | `String?` | `booking`, `service`, `promotion` |
 | `isRead` | `bool` | Read status |
 | `readAt` | `DateTime?` | When it was read |
 | `data` | `Map<String, dynamic>?` | Arbitrary JSON payload |

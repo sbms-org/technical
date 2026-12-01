@@ -17,13 +17,13 @@ src/
 │   ├── common/                  # DataTable, ErrorBoundary, etc.
 │   ├── layouts/                 # Header, Sidebar, MainLayout
 │   ├── dashboard/               # Charts, StatsCards
-│   ├── products/                # ProductForm, ProductList
-│   ├── orders/                  # OrderList, OrderDetails
+│   ├── services/                # ServiceForm, ServiceList
+│   ├── bookings/                  # BookingList, BookingDetails
 │   ├── payments/                # TransactionList, ChapaConfig
 │   ├── settings/                # StoreProfile, PaymentInfo
-│   └── reports/                 # SalesReport, ProductPerformance
+│   └── reports/                 # SalesReport, ServicePerformance
 ├── pages/                       # Lazy-loaded page components
-│   ├── Dashboard/               # Dashboard, SellerFeaturedProducts, etc.
+│   ├── Dashboard/               # Dashboard, SellerFeaturedServices, etc.
 │   ├── Promotions/              # PromotionsList, CreateOffer, MyOffers
 │   └── ...                      # Other feature pages
 ├── services/                    # 19 service modules
@@ -43,15 +43,15 @@ const router = createBrowserRouter([
     element: <ProtectedRoute><MainLayout /></ProtectedRoute>,
     children: [
       { index: true, element: <Dashboard /> },
-      { path: 'products', element: <Products /> },
-      { path: 'orders', element: <Orders /> },
+      { path: 'services', element: <Services /> },
+      { path: 'bookings', element: <Bookings /> },
       { path: 'payments', element: <Payments /> },
       { path: 'reports', element: <Reports /> },
       { path: 'settings', element: <Settings /> },
-      { path: 'featured-products', element: <SellerFeaturedProducts /> },
+      { path: 'featured-services', element: <SellerFeaturedServices /> },
       { path: 'subscription', element: <SellerSubscription /> },
       { path: 'subscription/new', element: <NewSubscription /> },
-      { path: 'products/feature', element: <SellerProductSelection /> },
+      { path: 'services/feature', element: <SellerServiceSelection /> },
       { path: 'promotions', element: <PromotionsList /> },
       { path: 'promotions/create-offer/:promotionId', element: <CreateOffer /> },
       { path: 'promotions/my-offers', element: <MyOffers /> },
@@ -74,13 +74,13 @@ const router = createBrowserRouter([
 | Item | Icon | Path |
 |------|------|------|
 | Dashboard | `DashboardIcon` | `/` |
-| Products | `InventoryIcon` | `/products` |
-| Orders | `ReceiptLongIcon` | `/orders` |
+| Services | `InventoryIcon` | `/services` |
+| Bookings | `ReceiptLongIcon` | `/bookings` |
 | Payments | `PaymentIcon` | `/payments` |
 | Reports | `AssessmentIcon` | `/reports` |
 | Settings | `SettingsIcon` | `/settings` |
-| My Featured Products | `StarIcon` | `/featured-products` |
-| My Subscription | `LocalPharmacyIcon` | `/subscription` |
+| My Featured Services | `StarIcon` | `/featured-services` |
+| My Subscription | `LocalService ProviderIcon` | `/subscription` |
 | Promotions & Offers | `CampaignIcon` (Offer) | `/promotions` |
 
 ## Payment Callback Routes
@@ -88,7 +88,7 @@ const router = createBrowserRouter([
 | Route | Component | Purpose |
 |-------|-----------|---------|
 | `/subscription/payment-callback` | `SubscriptionCallback` | Verify Chapa payment, activate subscription |
-| `/products/feature/payment-callback` | `FeaturedProductCallback` | Verify Chapa payment, activate featured product |
+| `/services/feature/payment-callback` | `FeaturedServiceCallback` | Verify Chapa payment, activate featured service |
 
 ## Related
 

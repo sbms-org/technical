@@ -5,14 +5,14 @@ description: Database views used in the platform.
 
 # Views
 
-## pharmacy_subscription_status
+## service provider_subscription_status
 
-Created in migration `03_visibility_filters.md`, this view computes whether a pharmacy is visible to customers.
+Created in migration `03_visibility_filters.md`, this view computes whether a service provider is visible to customers.
 
 ```sql
-CREATE OR REPLACE VIEW public.pharmacy_subscription_status AS
+CREATE OR REPLACE VIEW public.service provider_subscription_status AS
 SELECT
-  s.id AS pharmacy_id,
+  s.id AS service provider_id,
   s.store_name,
   s.approval_status,
   ps.id AS subscription_id,
@@ -26,12 +26,12 @@ SELECT
   END AS is_visible
 FROM sellers s
 LEFT JOIN LATERAL (
-  SELECT * FROM pharmacy_subscriptions
-  WHERE pharmacy_id = s.id
+  SELECT * FROM service provider_subscriptions
+  WHERE service provider_id = s.id
   ORDER BY created_at DESC
   LIMIT 1
 ) ps ON true
 WHERE s.approval_status = 'approved';
 ```
 
-This view is consumed by the Flutter app's `fetchNearbyPharmacies` and `fetchAllPharmacies` to filter out non-subscribed pharmacies.
+This view is consumed by the Flutter app's `fetchNearbyService Providers` and `fetchAllService Providers` to filter out non-subscribed service providers.

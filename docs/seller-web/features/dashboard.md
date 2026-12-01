@@ -1,24 +1,24 @@
 ---
 icon: lucide/bar-chart-4
-description: Seller dashboard with KPI cards, revenue charts, and order activity.
+description: Seller dashboard with KPI cards, revenue charts, and booking activity.
 ---
 
 # Dashboard
 
-Source: `pharmanet-web/src/pages/Dashboard/Dashboard.jsx`
+Source: `servicebook-web/src/pages/Dashboard/Dashboard.jsx`
 
 ## Overview
 
-Pharmacy-level KPIs and analytics for the seller.
+Service Provider-level KPIs and analytics for the seller.
 
 ## KPIs
 
 | Metric | Source |
 |--------|--------|
-| Total Products | `dashboardService.getStats()` |
-| Total Orders | `dashboardService.getStats()` |
+| Total Services | `dashboardService.getStats()` |
+| Total Bookings | `dashboardService.getStats()` |
 | Total Revenue (ETB) | `dashboardService.getStats()` |
-| Pending Prescriptions | `dashboardService.getStats()` |
+| Pending Booking Requests | `dashboardService.getStats()` |
 
 Each KPI shows: current value, trend arrow, and percentage change.
 
@@ -26,8 +26,8 @@ Each KPI shows: current value, trend arrow, and percentage change.
 
 | Chart | Type | Data Source |
 |-------|------|-------------|
-| Revenue Overview | AreaChart + LineChart | Recent orders |
-| Sales by Category | PieChart | Order items |
+| Revenue Overview | AreaChart + LineChart | Recent bookings |
+| Sales by Category | PieChart | Booking items |
 | Daily Sales Volume | BarChart | Daily totals |
 
 ## Components
@@ -38,7 +38,7 @@ Each KPI shows: current value, trend arrow, and percentage change.
 | `RevenueChart` | `components/dashboard/RevenueChart.jsx` | Revenue area chart |
 | `SalesChart` | `components/dashboard/SalesChart.jsx` | Sales bar chart |
 | `QuickActions` | `components/dashboard/QuickActions.jsx` | Common tasks |
-| `RecentActivity` | `components/dashboard/RecentActivity.jsx` | Recent orders |
+| `RecentActivity` | `components/dashboard/RecentActivity.jsx` | Recent bookings |
 
 ## Data Flow
 
@@ -51,6 +51,6 @@ useEffect(() => {
 
 ## Related
 
-- [Products](./products.md) — Inventory management
-- [Orders](./orders.md) — Order processing
+- [Services](./services.md) — Inventory management
+- [Bookings](./bookings.md) — Booking processing
 - [Reports](./reports.md) — Detailed analytics

@@ -1,13 +1,13 @@
 ---
 icon: lucide/shield
-description: Complete documentation for the PharmaNet Admin Web App — platform management dashboard.
+description: Complete documentation for the ServiceBook Admin Web App — platform management dashboard.
 ---
 
 # Admin Web App
 
-The **PharmaNet Admin Web App** is a React SPA for platform administrators to manage users, products, orders, payments, CMS content, promotions, and system settings.
+The **ServiceBook Admin Web App** is a React SPA for platform administrators to manage users, services, bookings, payments, CMS content, promotions, and system settings.
 
-Source: `pharmanet-admin/`
+Source: `servicebook-admin/`
 
 ---
 
@@ -15,7 +15,7 @@ Source: `pharmanet-admin/`
 
 | Property | Value |
 |----------|-------|
-| Name | PharmaNet |
+| Name | ServiceBook |
 | Version | 1.1.0 |
 | Stack | React 18 + Vite + MUI 5 + Redux Toolkit + Supabase |
 | Port | 5173 (dev) |
@@ -27,17 +27,17 @@ Source: `pharmanet-admin/`
 | Feature | Route | Description |
 |---------|-------|-------------|
 | [Dashboard](./features/dashboard.md) | `/` | KPI cards, charts, recent activity |
-| [Users](./features/users.md) | `/users` | User management, pharmacy approval |
-| [Products](./features/products.md) | `/products` | Product CRUD, approval, variants, brands |
+| [Users](./features/users.md) | `/users` | User management, service provider approval |
+| [Services](./features/services.md) | `/services` | Service CRUD, approval, variants, brands |
 | [Categories](./features/categories.md) | `/categories` | Category tree with drag-and-drop |
-| [Orders](./features/orders.md) | `/orders` | Order management, status updates |
+| [Bookings](./features/bookings.md) | `/bookings` | Booking management, status updates |
 | [Payments](./features/payments.md) | `/payments` | Transactions, Chapa config, logs |
 | [CMS](./features/cms.md) | `/cms/banners`, `/cms/pages` | Banners, static pages |
 | [Promotions](./features/promotions.md) | `/promotions` | Campaign CRUD, activate/end |
-| [Reports](./features/reports.md) | `/reports` | Sales, product, seller performance |
+| [Reports](./features/reports.md) | `/reports` | Sales, service, seller performance |
 | [Settings](./features/settings.md) | `/settings` | General, payment, email config |
-| [Featured Products](./features/featured-products.md) | `/featured-products` | Manage boosted products |
-| [Subscriptions](./features/subscriptions.md) | `/subscriptions` | Pharmacy subscription oversight |
+| [Featured Services](./features/featured-services.md) | `/featured-services` | Manage boosted services |
+| [Subscriptions](./features/subscriptions.md) | `/subscriptions` | Service Provider subscription oversight |
 
 ---
 
@@ -72,14 +72,14 @@ graph TB
 | Slice | State Shape | Key Actions |
 |-------|-------------|-------------|
 | `auth` | user, isAuthenticated, loading | login, verifyToken, logout |
-| `users` | users[], pendingPharmacies[], filters | fetchUsers, approvePharmacy |
-| `products` | products[], brands[], attributes[], filters | fetchProducts, approveProduct |
-| `orders` | orders[], filters, pagination | fetchOrders, subscribeToOrders |
+| `users` | users[], pendingService Providers[], filters | fetchUsers, approveService Provider |
+| `services` | services[], brands[], attributes[], filters | fetchServices, approveService |
+| `bookings` | bookings[], filters, pagination | fetchBookings, subscribeToBookings |
 | `ui` | sidebarOpen, darkMode, modals, notifications | toggleSidebar, toggleDarkMode |
 | `dashboard` | stats, overview | fetchDashboardStats |
-| `categories` | categories[], selectedCategory | fetchCategories, reorderCategories |
-| `featureProduct` | featured_products[], filters | fetchFeaturedProducts |
-| `pharmacySubscription` | subscriptions[], analytics | fetchPharmacySubscriptions |
+| `categories` | categories[], selectedCategory | fetchCategories, rebookingCategories |
+| `featureService` | featured_services[], filters | fetchFeaturedServices |
+| `service providerSubscription` | subscriptions[], analytics | fetchService ProviderSubscriptions |
 
 ---
 
@@ -88,20 +88,20 @@ graph TB
 | Module | File | Key Functions |
 |--------|------|---------------|
 | Auth | `services/auth.js` | login, logout, verifyToken |
-| Users | `services/users.js` | getUsers, approvePharmacy, rejectPharmacy |
-| Products | `services/products.js` | getProducts, createProduct, approveProduct |
-| Orders | `services/orders.js` | getOrders, updateOrderStatus |
+| Users | `services/users.js` | getUsers, approveService Provider, rejectService Provider |
+| Services | `services/services.js` | getServices, createService, approveService |
+| Bookings | `services/bookings.js` | getBookings, updateBookingStatus |
 | Payments | `services/payments.js` | getTransactions, updateChapaSettings |
 | Dashboard | `services/dashboard.js` | getStats, getOverview |
-| Categories | `services/categories.js` | getCategories, reorderCategories |
+| Categories | `services/categories.js` | getCategories, rebookingCategories |
 | CMS | `services/cms.js` | getBanners, createBanner, getPages |
 | Promotions | `services/promotions.js` | getPromotions, activatePromotion, endPromotion |
 | Notifications | `services/notifications.js` | getNotifications, createNotification, subscribeToNotifications |
-| Reports | `services/reports.js` | getSalesReport, getProductPerformance |
+| Reports | `services/reports.js` | getSalesReport, getServicePerformance |
 | Settings | `services/settings.js` | getSettings, updateSettings |
 | Chapa | `services/chapa.js` | initializeChapaKeys, verifyPayment |
-| Featured Products | `services/featuredProducts.js` | getFeaturedProducts, activateFeaturedProduct |
-| Subscriptions | `services/pharmacySubscription.js` | getPharmacySubscriptions, activateSubscription |
+| Featured Services | `services/featuredServices.js` | getFeaturedServices, activateFeaturedService |
+| Subscriptions | `services/service providerSubscription.js` | getService ProviderSubscriptions, activateSubscription |
 
 ---
 
@@ -118,4 +118,4 @@ graph TB
 
 ## Source Code
 
-Source: `pharmanet-admin/src/`
+Source: `servicebook-admin/src/`

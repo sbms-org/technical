@@ -1,6 +1,6 @@
 ---
 icon: lucide/star
-description: Reviews table — user ratings and reviews for products and pharmacies.
+description: Reviews table — user ratings and reviews for services and service providers.
 ---
 
 # Reviews
@@ -13,8 +13,8 @@ Table: `public.reviews`
 |--------|------|---------|-------------|
 | `id` | `uuid` | PK | UUID |
 | `user_id` | `uuid` | FK → `profiles(id)` | Reviewer |
-| `product_id` | `uuid` | FK → `products(id)` nullable | Product review |
-| `pharmacy_id` | `uuid` | FK → `sellers(id)` nullable | Pharmacy review |
+| `service_id` | `uuid` | FK → `services(id)` nullable | Service review |
+| `service provider_id` | `uuid` | FK → `sellers(id)` nullable | Service Provider review |
 | `rating` | `int` | NOT NULL | 1-5 |
 | `comment` | `text` | nullable | |
 | `images` | `jsonb` | `'[]'` | Photo URLs |
@@ -25,8 +25,8 @@ Table: `public.reviews`
 
 ## Indexes
 
-- `idx_reviews_product` on `reviews(product_id)`
-- `idx_reviews_pharmacy` on `reviews(pharmacy_id)`
+- `idx_reviews_service` on `reviews(service_id)`
+- `idx_reviews_service provider` on `reviews(service provider_id)`
 
 ## Related
 

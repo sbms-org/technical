@@ -1,18 +1,18 @@
 ---
 icon: lucide/receipt
-description: Order, OrderItem, Payment, and OrderStatusHistory data models.
+description: Booking, BookingItem, Payment, and BookingStatusHistory data models.
 ---
 
-# Order Models
+# Booking Models
 
-Source: `pharmanet/lib/core/models/order_model.dart`
+Source: `servicebook/lib/core/models/booking_model.dart`
 
-## Order — `@freezed`
+## Booking — `@freezed`
 
 | Field | Type | Description |
 |-------|------|-------------|
 | `id` | `String` | UUID |
-| `orderNumber` | `String` | Human-readable order # |
+| `bookingNumber` | `String` | Human-readable booking # |
 | `userId` | `String?` | FK to profiles |
 | `addressId` | `String?` | FK to addresses |
 | `shippingAddress` | `Map<String, dynamic>?` | Snapshot of address |
@@ -23,36 +23,36 @@ Source: `pharmanet/lib/core/models/order_model.dart`
 | `totalAmount` | `double` | Final total |
 | `paymentMethod` | `String?` | Payment method used |
 | `paymentStatus` | `String` | `pending`, `paid`, `failed`, `refunded` |
-| `orderStatus` | `String` | `pending`, `confirmed`, `processing`, `shipped`, `delivered`, `cancelled` |
+| `bookingStatus` | `String` | `pending`, `confirmed`, `processing`, `shipped`, `delivered`, `cancelled` |
 | `notes` | `String?` | Customer notes |
 | `adminNotes` | `String?` | Admin/Seller notes |
 | `trackingNumber` | `String?` | Delivery tracking |
 | `carrier` | `String?` | Delivery carrier |
-| `prescriptionUrl` | `String?` | Uploaded Rx image |
-| `prescriptionStatus` | `String` | `pending`, `verified`, `rejected` |
+| `booking requestUrl` | `String?` | Uploaded Rx image |
+| `booking requestStatus` | `String` | `pending`, `verified`, `rejected` |
 | `user` | `Profile?` | Included user data |
-| `items` | `List<OrderItem>?` | Order line items |
+| `items` | `List<BookingItem>?` | Booking line items |
 
-## OrderItem — `@freezed`
+## BookingItem — `@freezed`
 
 | Field | Type | Description |
 |-------|------|-------------|
 | `id` | `String` | UUID |
-| `orderId` | `String` | FK to orders |
-| `productId` | `String?` | FK to products |
+| `bookingId` | `String` | FK to bookings |
+| `serviceId` | `String?` | FK to services |
 | `sellerId` | `String?` | FK to sellers |
 | `variantCombinationId` | `String?` | FK to variant combos |
-| `quantity` | `int` | Units ordered |
+| `quantity` | `int` | Units bookinged |
 | `priceAtPurchase` | `double` | Price snapshot |
 | `status` | `String` | Per-item status |
-| `products` | `Product?` | Included product |
+| `services` | `Service?` | Included service |
 
 ## Payment — `@freezed`
 
 | Field | Type | Description |
 |-------|------|-------------|
 | `id` | `String` | UUID |
-| `orderId` | `String` | FK to orders |
+| `bookingId` | `String` | FK to bookings |
 | `transactionId` | `String?` | Chapa transaction ID |
 | `paymentMethod` | `String?` | Method used |
 | `amount` | `double` | Payment amount |
@@ -65,12 +65,12 @@ Source: `pharmanet/lib/core/models/order_model.dart`
 | `refundedAt` | `DateTime?` | Refund timestamp |
 | `refundReason` | `String?` | Refund reason |
 
-## OrderStatusHistory — `@freezed`
+## BookingStatusHistory — `@freezed`
 
 | Field | Type | Description |
 |-------|------|-------------|
 | `id` | `String` | UUID |
-| `orderId` | `String` | FK to orders |
+| `bookingId` | `String` | FK to bookings |
 | `oldStatus` | `String?` | Previous status |
 | `newStatus` | `String` | New status |
 | `updatedBy` | `String?` | Who made the change |
@@ -79,6 +79,6 @@ Source: `pharmanet/lib/core/models/order_model.dart`
 
 ## Related
 
-- [Orders Feature](../features/orders.md) — Order management
+- [Bookings Feature](../features/bookings.md) — Booking management
 - [Payments Feature](../features/payments.md) — Chapa integration
-- [DB: Orders](../../supabase/tables/orders.md) — Orders table schema
+- [DB: Bookings](../../supabase/tables/bookings.md) — Bookings table schema
