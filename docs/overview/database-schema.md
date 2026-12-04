@@ -5,6 +5,8 @@ description: Entity-relationship overview of all 32 database tables across the S
 
 # Database Schema
 
+> **Legacy revision-1 page.** This page describes the earlier pharmacy/e-commerce baseline. For the current product model see [Revision 2 Overview](./revision-2.md); the client rebuild status is summarised there.
+
 ## Entity Relationship Overview
 
 ```mermaid

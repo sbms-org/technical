@@ -5,6 +5,8 @@ description: System architecture showing how the Flutter app, React web apps, an
 
 # Architecture
 
+> **Legacy revision-1 page.** This page describes the earlier pharmacy/e-commerce baseline. For the current product model see [Revision 2 Overview](./revision-2.md); the client rebuild status is summarised there.
+
 ## High-Level Architecture
 
 ```mermaid

@@ -5,6 +5,8 @@ description: Complete technology stack with pinned versions for all platform com
 
 # Tech Stack
 
+> **Legacy revision-1 page.** This page describes the earlier pharmacy/e-commerce baseline. For the current product model see [Revision 2 Overview](./revision-2.md); the client rebuild status is summarised there.
+
 ## Flutter Mobile App
 
 | Category | Technology | Version |
