@@ -5,6 +5,8 @@ description: Complete documentation for the ServiceBook Admin Web App — platfo
 
 # Admin Web App
 
+> **Legacy revision-1 page.** This page describes the earlier pharmacy/e-commerce baseline. For the current product model see [Revision 2 Overview](../overview/revision-2.md); the client rebuild status is summarised there.
+
 The **ServiceBook Admin Web App** is a React SPA for platform administrators to manage users, services, bookings, payments, CMS content, promotions, and system settings.
 
 Source: `servicebook-admin/`

@@ -5,6 +5,8 @@ description: Complete documentation for the ServiceBook Flutter mobile app — c
 
 # Flutter Mobile App
 
+> **Legacy revision-1 page.** This page describes the earlier pharmacy/e-commerce baseline. For the current product model see [Revision 2 Overview](../overview/revision-2.md); the client rebuild status is summarised there.
+
 The ServiceBook mobile app is a cross-platform application built with **Flutter 3.x** and **Dart**. It serves two user roles: **customers** browsing and bookinging services, and **service providers** managing their service provider operations on the go.
 
 ---

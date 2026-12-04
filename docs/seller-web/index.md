@@ -5,6 +5,8 @@ description: Complete documentation for the ServiceBook Seller Web App — servi
 
 # Seller Web App
 
+> **Legacy revision-1 page.** This page describes the earlier pharmacy/e-commerce baseline. For the current product model see [Revision 2 Overview](../overview/revision-2.md); the client rebuild status is summarised there.
+
 The **ServiceBook Seller Web App** is a React SPA for service provider owners to manage their store, services, bookings, promotions, featured services, and subscriptions.
 
 Source: `servicebook-web/`
