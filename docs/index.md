@@ -22,10 +22,10 @@ Requirement Analysis and Design Report-1.pdf`**. It supersedes the earlier
 
 | Component | Stack | Users | Status |
 |---|---|---|---|
-| [`api/`](../api/index.md) | Express 5, TypeScript, TypeORM, MySQL 8, Socket.IO | All clients | Active — revision 2 aligned |
-| [`web/`](../web/index.md) | React 18, MUI 5, Redux Toolkit, Vite | Clients, providers | Rebuilt as SBMS client |
-| [`admin/`](../admin/index.md) | React 18, MUI 5, Redux Toolkit, Vite | Support agents, administrators | Rebuilt as SBMS console |
-| [`mobile/`](../mobile/index.md) | Flutter 3, `ChangeNotifier` | All four roles | Rebuilt as SBMS client |
+| [`api/`](api/index.md) | Express 5, TypeScript, TypeORM, MySQL 8, Socket.IO | All clients | Active — revision 2 aligned |
+| [`web/`](web/index.md) | React 18, MUI 5, Redux Toolkit, Vite | Clients, providers | Rebuilt as SBMS client |
+| [`admin/`](admin/index.md) | React 18, MUI 5, Redux Toolkit, Vite | Support agents, administrators | Rebuilt as SBMS console |
+| [`mobile/`](mobile/index.md) | Flutter 3, `ChangeNotifier` | All four roles | Rebuilt as SBMS client |
 | [`technical/`](index.md) | Zensical | Developers | This site |
 | `guide-docs/` | Mintlify | End users | Rewritten client/provider handbook |
 
@@ -121,12 +121,12 @@ admin, mobile, technical and guide-docs are independent repositories.
 | Architecture | [Platform architecture](./overview/architecture.md) |
 | Tech stack | [Tech stack](./overview/tech-stack.md) |
 | Database | [Schema](./overview/database-schema.md) |
-| API contract | [API contract](../api/index.md) |
-| Authentication | [Auth](../api/auth.md) |
-| Bookings | [Booking flow](../api/bookings.md) |
-| Web app | [Web overview](../web/index.md) |
-| Admin console | [Admin overview](../admin/index.md) |
-| Mobile app | [Mobile overview](../mobile/index.md) |
+| API contract | [API contract](api/index.md) |
+| Authentication | [Auth](api/auth.md) |
+| Bookings | [Booking flow](api/bookings.md) |
+| Web app | [Web overview](web/index.md) |
+| Admin console | [Admin overview](admin/index.md) |
+| Mobile app | [Mobile overview](mobile/index.md) |
 | Local setup | [Setup guide](./guides/setup-local.md) |
 | Contributing | [Contributing guide](./guides/contributing.md) |
 
