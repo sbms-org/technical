@@ -1,63 +1,90 @@
 ---
 icon: lucide/compass
-description: High-level overview of the ServiceBook platform architecture, components, and data flow.
+description: How the ServiceBook Management System is put together and where each responsibility lives.
 ---
 
 # Platform Overview
 
-ServiceBook connects **customers**, **service providers**, and **platform administrators** through a unified ecosystem.
+ServiceBook (SBMS) is a verified local-services marketplace. Clients find and
+book providers; providers publish services and manage jobs; support agents and
+administrators run the platform. The source of truth is the revised 88-page
+**SBMS Requirement Analysis and Design Report-1.pdf**.
 
-## Business Domains
+## Projects
 
-| Domain | Description |
-|--------|-------------|
-| **Customer Experience** | Browse services, find nearby service providers, place bookings, track deliveries, chat with service providers |
-| **Service Provider Operations** | Manage inventory, process bookings, configure store profile, create promotions, track earnings |
-| **Platform Administration** | Manage users, approve service providers/services, configure CMS, review reports, handle payments |
+| Path | Stack | Audience | Calls |
+|---|---|---|---|
+| `api/` | Express 5, TypeScript, TypeORM, MySQL 8, Socket.IO | Every client | — |
+| `web/` | React 18, MUI 5, Redux Toolkit, Vite | Clients, providers | `/api/v1` |
+| `admin/` | React 18, MUI 5, Redux Toolkit, Vite | Support agents, administrators | `/api/v1` |
+| `mobile/` | Flutter 3, ChangeNotifier | Clients, providers, support, admins | `/api/v1` |
+| `guide-docs/` | Mintlify | End users | — |
+| `technical/` | Zensical | Developers | — |
 
-## User Roles
+Each project is its own git repository. There is no shared npm package; the API
+contract is the integration boundary.
 
-| Role | Access | Description |
-|------|--------|-------------|
-| `customer` | Mobile App | Browse, booking, review, chat, manage profile |
-| `seller` | Mobile App + Seller Web | Manage service provider, services, bookings, promotions |
-| `admin` | Admin Web | Full system management, approvals, analytics |
+## Roles
 
-## Data Flow
+Exactly four roles, seeded from the report:
+
+| Role | Scope |
+|---|---|
+| `client` | Discovery, booking, check-in, reviews, issues |
+| `provider` | Profile, services, bookings, check-in codes, work posts, verification |
+| `support_agent` | Issues, reports, moderation, read-only verification review |
+| `administrator` | Everything, including verification decisions and report outcomes |
+
+Authorization is data-driven through **18 permissions** and **42 role grants**.
+See `api/docs/ROLES-MATRIX.md` for the matrix; no role or permission is invented
+in client code.
+
+## Core flows
 
 ```mermaid
-sequenceDiagram
-    participant C as Customer (Mobile)
-    participant P as Service Provider (Mobile/Seller Web)
-    participant A as Admin (Admin Web)
-    participant S as Supabase
-    participant CP as Chapa
-
-    C->>S: Browse services, search, filter
-    S-->>C: Service data
-    C->>S: Add to cart, create booking
-    C->>CP: Pay via Chapa
-    CP-->>C: Payment callback
-    C->>S: Confirm payment
-    S-->>P: Notify of new booking
-    P->>S: Update booking status
-    S-->>C: Real-time booking update
-    A->>S: Approve service provider/service
-    S-->>P: Notification of approval
+flowchart LR
+  A[Client discovers provider] --> B[Requests booking]
+  B --> C{Provider decision}
+  C -->|Accept| D[Confirmed]
+  C -->|Offer / reschedule| B
+  C -->|Decline| E[Closed]
+  D --> F[Provider arrives]
+  F --> G[Client checks in]
+  G --> H[Work done]
+  H --> I[Client checks out]
+  I --> J[Review]
+  J --> K[Work post with consent]
 ```
 
-## Cross-Cutting Concerns
+## What is out of scope
 
-- **Authentication**: Supabase Auth with email/password, OTP, Google OAuth
-- **Authorization**: Row-Level Security (RLS) policies on all tables
-- **Real-time**: Supabase Realtime for live booking updates, chat, notifications
-- **Storage**: Supabase Storage for service images, banners, service provider documents
-- **Payments**: Chapa payment gateway with hosted checkout
-- **Push Notifications**: Firebase Cloud Messaging (FCM) via mobile app
-- **Localization**: English and Amharic (Flutter app via `flutter_localizations` + `intl`)
+In-app payment processing, settlement, invoicing, receipts, platform fees,
+commissions and payouts. Broker and company/team surfaces are retired. Legacy
+property-management routes remain frozen behind `LEGACY_PM_ENABLED=false`.
 
-## Related
+## Architecture at a glance
 
-- [Architecture](./architecture.md) — Detailed system design
-- [Tech Stack](./tech-stack.md) — All technologies and versions
-- [Database Schema](./database-schema.md) — Entity-relationship overview
+```mermaid
+graph TB
+  subgraph Clients
+    W[web]
+    A[admin]
+    M[mobile]
+  end
+  W --> API
+  A --> API
+  M --> API
+  API[Express API /api/v1] --> DB[(MySQL 8)]
+  API --> FCM[Firebase Cloud Messaging]
+  API --> MAIL[SMTP / SMS]
+  API --> STORE[Object storage adapter]
+  API -.-> WS[Socket.IO]
+  WS -.-> M
+```
+
+## Next reads
+
+- [Architecture](./architecture.md)
+- [Database schema](./database-schema.md)
+- [Revision 2 changes](./revision-2.md)
+- [API contract](../api/index.md)

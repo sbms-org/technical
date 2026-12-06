@@ -1,79 +1,86 @@
 ---
 icon: lucide/rocket
-description: Build and deployment guides for Flutter mobile app and React web apps.
+description: Build and release the API, web, admin and mobile projects.
 ---
 
 # Deployment
 
-## Flutter Mobile
-
-### Android
+## API
 
 ```bash
-cd servicebook
-
-# Build APK
-flutter build apk --release
-
-# Build App Bundle (Play Store)
-flutter build appbundle --release
-```
-
-### iOS
-
-```bash
-cd servicebook
-
-# Build iOS
-flutter build ios --release
-
-# Open in Xcode for archive & upload
-open ios/Runner.xcworkspace
-```
-
-## Web Apps
-
-### Admin Web
-
-```bash
-cd servicebook-admin
-
-# Build
+cd api
+npm ci
 npm run build
-
-# Deploy (example: Vercel)
-npx vercel --prod
+NODE_ENV=production npm run start:prod
 ```
 
-### Seller Web
+- Set every value from `.env.example` through the environment or a secret manager.
+- Keep `LEGACY_PM_ENABLED`, `SBMS_PAYMENTS_ENABLED`, `SBMS_BROKER_ENABLED` and
+  `SBMS_COMPANIES_ENABLED` false.
+- Run `npm run db:migrate` as a release step, never on boot.
+- Gate traffic on `GET /ready`.
+- Terminate TLS at the proxy and forward `X-Forwarded-*`.
+- Socket.IO needs sticky sessions if you run more than one instance.
+
+## Web
 
 ```bash
-cd servicebook-web
-
-# Build
+cd web
+npm ci
 npm run build
-
-# Deploy
-npx vercel --prod
 ```
 
-## Environment Configuration
+Publish `dist/` to the CDN or static host. Configure SPA fallback to
+`index.html` and set `VITE_API_URL` at build time.
 
-Ensure serviceion environment variables are set in your hosting platform:
+## Admin
 
-| Variable | Apps | Source |
-|----------|------|--------|
-| `NEXT_PUBLIC_SUPABASE_URL` | Admin, Seller | Supabase project |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Admin, Seller | Supabase project |
-| `SUPABASE_SERVICE_ROLE_KEY` | Admin, Seller (server) | Supabase project |
-| `CHAPA_SECRET_KEY` | Admin, Seller | Chapa dashboard |
-| `NEXT_PUBLIC_APP_URL` | Admin, Seller | Your domain |
+```bash
+cd admin
+npm ci
+npm run build
+```
 
-## CI/CD
+Same hosting model as web, ideally on a restricted hostname or behind SSO/VPN
+because it exposes moderation tooling.
 
-The project uses GitHub Actions. Pipeline configuration is at `.github/workflows/` in each repository.
+## Mobile
 
-## Related
+```bash
+cd mobile
+flutter pub get
+flutter build appbundle --release   # Play Store
+flutter build ipa --release         # App Store
+```
 
-- [Local Setup](./setup-local.md) — Development environment
-- [Database Setup](./setup-database.md) — Serviceion database
+The GitHub release workflow builds a debug-signed APK for prereleases and reads
+the version from `pubspec.yaml`. Tags must start with `v<version>`.
+
+## Documentation
+
+```bash
+cd technical && zensical build
+cd guide-docs && mint build
+```
+
+## Release order
+
+1. Database backup.
+2. API migrations.
+3. API deploy and readiness check.
+4. Web and admin deploy.
+5. Mobile rollout.
+6. Post-deploy smoke path from [Testing](./testing.md).
+
+## Rollback
+
+- API: redeploy the previous build; revert the last migration only if it is
+  backward compatible with the previous code.
+- Web/admin: redeploy the previous `dist/`.
+- Mobile: halt the staged rollout; ship a forward fix.
+
+## Secrets
+
+Never bake secrets into client bundles. Web and admin receive only the public API
+URL. Mobile receives only `API_BASE_URL`. Server secrets stay in the API
+environment.

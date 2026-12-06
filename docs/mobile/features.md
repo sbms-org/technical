@@ -1,0 +1,81 @@
+---
+icon: lucide/list-checks
+description: Every mobile screen, what it calls and how the role gaps are handled.
+---
+
+# Mobile Features
+
+## Authentication
+
+- **Splash** restores the session and routes by role.
+- **Login** supports password and OTP challenge.
+- **Register** collects name, phone, email, password and role.
+- **Forgot password** requests and confirms a reset code.
+- **Verify OTP** completes login or reset.
+
+## Client
+
+### Discover
+Category chips, search, location filter and provider cards from
+`GET /providers`. Tapping a card opens the profile.
+
+### Provider profile
+Bio, verification, rating, availability, services, work posts and a **Book**
+action per service. Disabled when the provider is not accepting bookings.
+
+### Book service
+Date/time, meeting mode, address or GPS, note and draft recovery. Sends
+`POST /bookings` with an idempotency key.
+
+## Bookings
+
+- **List** filters active/completed/cancelled/all from `GET /bookings`.
+- **Detail** shows service, provider, timeline, location when active, price and
+  buttons from `GET /bookings/:id/available-actions`.
+- Actions: confirm, decline, offer, accept/reject offer, reschedule, cancel,
+  no-show.
+- **Check-in**: provider generates arrival/completion codes; client enters or
+  scans them. The QR dialog renders with `qr_flutter`; the scanner uses
+  `mobile_scanner`.
+- **SOS** inside an active booking shares location with the safety team.
+
+## Provider
+
+- **Dashboard** — profile, availability toggles, stats, verification, badges,
+  services and quick actions.
+- **Profile form** — display name, bio, experience, radius, home base.
+- **Add service** — category, pricing model, price, duration, remote flag.
+- **Work posts** — list, publish drafts, create a caption-only post.
+
+## Support
+
+- **Issue queue** with open/closed filters.
+- **Create issue** from a booking or generally, with draft recovery.
+- **Issue detail** thread, staff status/priority update, internal notes, close
+  and reopen.
+
+## Console
+
+- **Overview** — user, booking and issue metrics. No revenue panel because
+  payments are out of scope.
+- **Verifications** — queue; support reads, administrator decides.
+- **Reports** — queue; support reads, administrator updates status.
+
+## Profile
+
+- **Profile** — identity, roles, verification, switch role.
+- **Edit profile** — name, phone, email.
+- **Settings** — language, notification preferences, sign out all devices.
+- **Notifications** — list and mark read.
+
+## Deliberately absent
+
+Cart, checkout, orders, pharmacy, subscriptions, Chapa, image picking and media
+upload. Upload sessions exist in the API but only record metadata, so work posts
+are text-only here.
+
+## Verification checklist
+
+- `flutter analyze` clean.
+- `flutter build apk --debug` succeeds.
+- Login, discovery, booking, check-in and issue creation exercise the live API.

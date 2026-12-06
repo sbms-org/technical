@@ -1,15 +1,17 @@
 ---
 icon: lucide/git-compare
-description: What changed in the revised SBMS report and how each project is being migrated.
+description: What changed in the revised SBMS report and how each project was migrated.
 ---
 
 # Revision 2 Overview
 
-The revised **ServiceBook Management(SBMS) Requirement Analysis and Design Report-1.pdf** (88 pages) is the source of truth. It supersedes the 93-page design that shaped the first API build and the pharmacy/e-commerce portals.
+The revised **ServiceBook Management(SBMS) Requirement Analysis and Design
+Report-1.pdf** (88 pages) is the source of truth. It supersedes the 93-page
+design that shaped the first API build and the pharmacy/e-commerce portals.
 
 ---
 
-## What Changed
+## What changed
 
 | Area | Revision 1 | Revision 2 |
 |---|---|---|
@@ -30,54 +32,77 @@ The detailed API-side change log is `api/docs/REVISION-2-DELTA.md`.
 
 ---
 
-## Project Status
+## Project status
 
-### `api/` — active
+### `api/` — done
 
-- Migration `0020-revision2-rbac-verification` seeds the 42 grants, adds verification columns, renames the four categories, adds review dimensions, and aligns issue/report vocabulary.
-- Payment, broker and company routers are mounted only when `SBMS_PAYMENTS_ENABLED`, `SBMS_BROKER_ENABLED` or `SBMS_COMPANIES_ENABLED` is true (all default `false`).
+- Migration `0020-revision2-rbac-verification` seeds the 42 grants, adds
+  verification columns, renames permissions, maps issue/report vocabulary and
+  gates payment surfaces.
+- Payment, broker and company routers mount only when `SBMS_PAYMENTS_ENABLED`,
+  `SBMS_BROKER_ENABLED` or `SBMS_COMPANIES_ENABLED` is true (all default
+  `false`).
 - Legacy property-management routers are frozen behind `LEGACY_PM_ENABLED=false`.
 - Hiring lives in `SbmsHiringRouter`.
-- `GET /ready` reports database and migration readiness; `GET /openapi.json` serves the bootstrap document outside production.
-- Build and lint pass. Migration round-trip verification still requires a MySQL/TiDB instance.
+- Verification decisions and report export are `requireRole('administrator')`.
+- `GET /ready` reports database and migration readiness; `GET /openapi.json`
+  serves the bootstrap document outside production.
+- Build and lint pass. Migration round-trip verification still requires a
+  MySQL/TiDB instance.
 
-### `web/` and `admin/` — rebuild required
+### `web/` — done
 
-The current React portals are a pharmacy/e-commerce product (products, orders, pharmacy subscriptions, Supabase auth). They are not an SBMS UI and cannot be "aligned" by renaming roles. The rebuild targets:
+React 18 + MUI 5 client/provider portal rebuilt against `/api/v1`: auth and
+session, discovery, provider profile, booking request, booking timeline,
+check-in/check-out, provider workspace, work posts, reviews, issues, profile and
+settings. Pharmacy, cart, order, Chapa, Prisma, Supabase and test scaffolding
+removed. `npm run lint` and `npm run build` pass.
 
-- **Web (client + provider):** sign-up/login, explore, search results, provider profile, booking form, meeting mode and location picker, booking timeline, check-in/check-out, provider dashboard, calendar and availability, Work Posts area, composer, consent request and decision, post view, chat, report/issue form, reports dashboard, safety settings.
-- **Admin (support + administrator):** verification queue, moderation queue, users, categories, settings, feature flags, notification templates, localization strings, platform reports, activity log, issues and incident reports.
+### `admin/` — done
 
-Both must use the `/api/v1` contract and the 18-permission model, with no Supabase client.
+Support/administrator console rebuilt on the retained MUI theme and responsive
+shell. Pages: dashboard, verifications, users, categories, meeting places,
+reports, issues, trust, platform settings, feature flags, notification templates,
+localization, activity log and settings. Navigation is permission-aware and
+decision routes are hidden for support agents. Lint and build pass.
 
-### `mobile/` — rebuild required
+### `mobile/` — done
 
-The Flutter app currently targets the pharmacy product with Supabase auth and `admin`/`seller` roles. The rebuild must use API-backed sessions, the four SBMS roles, camera/GPS/QR, push notifications and offline drafts. The shared `ApiClient` can be retained after its credential logging is redacted.
+Flutter client rebuilt for all four roles with API-backed sessions, a plain
+`ChangeNotifier` auth controller, camera/QR check-in, GPS, push notifications
+and offline drafts. The pharmacy/Riverpod code and Supabase dependencies are
+deleted. `flutter analyze` reports no issues. Media upload is caption-only
+because the API's upload routes record metadata only.
 
-### `guide-docs/` — content rewrite required
+### `guide-docs/` — done
 
-The customer/seller guides describe ordering pharmacy products. They must be rewritten for client and provider journeys: discovery, booking, meeting modes, check-in, consent, work posts, reviews, issues and safety.
+Client and provider handbooks rewritten in English and Amharic, plus a help
+section. `customer/`, `seller/` and the pharmacy pages are deleted.
 
 ### `technical/` — this site
 
-The landing page and this overview are revision-2 aligned. Legacy `mobile/`, `admin-web/` and `seller-web/` pages remain until their replacement pages are written, and are explicitly marked as legacy.
+Rewritten as the revision-2 developer reference. The legacy `mobile/`,
+`admin-web/`, `seller-web/` and `supabase/` trees are deleted.
 
 ---
 
-## Migration Order
+## Migration order used
 
-1. **API contract and schema** — complete for revision 2 (migration `0020`).
-2. **Web client foundation** — API client, auth/session, role-aware routing, design tokens.
-3. **Client journeys** — discovery, provider profile, booking, check-in, reviews, issues.
-4. **Provider journeys** — profile, services, availability, jobs, work posts, consent.
-5. **Admin console** — verification, moderation, users, configuration, reports, audit.
+1. **API contract and schema** — migration `0020`.
+2. **Web client foundation** — API client, auth/session, role-aware routing.
+3. **Client journeys** — discovery, provider profile, booking, check-in,
+   reviews, issues.
+4. **Provider journeys** — profile, services, availability, jobs, work posts,
+   consent.
+5. **Admin console** — verification, moderation, users, configuration, reports,
+   audit.
 6. **Mobile** — API auth, discovery, booking, check-in/QR, push, offline drafts.
 7. **Guide docs** — client and provider handbooks.
-8. **Supabase removal** — delete the dependency, service wrappers, environment variables and documentation only after the replacement flows are verified.
+8. **Supabase removal** — dependency, wrappers, environment variables and docs.
 
 ---
 
-## Open Questions Carried Forward
+## Open questions carried forward
 
 | ID | Question | Current interpretation |
 |---|---|---|
@@ -87,4 +112,19 @@ The landing page and this overview are revision-2 aligned. Legacy `mobile/`, `ad
 | OQ-R2-05 | `refund` is an issue outcome, but refunds are out of scope | Record the decision only; settle externally |
 | OQ-R2-07 | 2FA named only for providers and administrators | Enforce enrolment for those two roles only |
 
-Product-owner confirmation is still required for these items and for the exact "limited" support scope.
+Product-owner confirmation is still required for these items and for the exact
+"limited" support scope.
+
+---
+
+## Known gaps
+
+- No local MySQL/TiDB, so the `0001`–`0020` up/down chain has not been
+  round-trip verified.
+- The PDF has numbering gaps (FREQ-48–50 absent, FREQ-76–83 referenced but
+  undefined, BR-17/BR-19 absent, screen S-18 absent). Conservative
+  interpretations are recorded in `api/docs/SBMS-REQUIREMENTS-EXTRACT.md` §15.
+- Uploads cannot complete end to end because the API expects external object
+  storage.
+- Automated tests are deferred by product decision; build, lint and analysis are
+  the gates until the system is finalized.

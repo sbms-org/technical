@@ -1,101 +1,118 @@
 ---
 icon: lucide/table-2
-description: Entity-relationship overview of all 32 database tables across the ServiceBook platform.
+description: Domain tables, relationships and migration rules for the SBMS MySQL schema.
 ---
 
 # Database Schema
 
-> **Legacy revision-1 page.** This page describes the earlier pharmacy/e-commerce baseline. For the current product model see [Revision 2 Overview](./revision-2.md); the client rebuild status is summarised there.
+MySQL 8 with TypeORM migrations. `synchronize` is always false; the only way to
+change the schema is a versioned migration with a working `down()`.
 
-## Entity Relationship Overview
+## Domain groups
+
+| Group | Tables |
+|---|---|
+| Identity | `users`, `roles`, `permissions`, `role_permissions`, `user_roles`, `user_sessions`, `otp_challenges`, `contact_share_consents` |
+| Catalogue | `categories`, `services`, `service_media` |
+| Providers | `provider_profiles`, `provider_badges`, `verifications`, `availability_slots` |
+| Bookings | `bookings`, `booking_offers`, `booking_events`, `check_in_codes`, `meeting_places`, `booking_mode_proposals` |
+| Showcase | `work_posts`, `work_post_media`, `post_consents`, `post_likes`, `post_comments`, `post_views` |
+| Trust | `reviews`, `review_dimensions`, `reports`, `report_actions` |
+| Support | `issues`, `issue_messages`, `issue_sla` |
+| Messaging | `conversations`, `conversation_participants`, `messages`, `notifications`, `notification_preferences` |
+| Platform | `platform_settings`, `feature_flags`, `notification_templates`, `localization_strings`, `activity_logs` |
+| Hiring | `job_posts`, `applications`, `agreements` |
+| Dormant | payment, invoice, fee, payout, broker, company and legacy property tables |
+
+## Core relationships
 
 ```mermaid
 erDiagram
-    profiles ||--o| sellers : "service provider_id"
-    profiles ||--o{ bookings : "user_id"
-    profiles ||--o{ addresses : "user_id"
-    profiles ||--o{ reviews : "user_id"
-    profiles ||--o{ notifications : "user_id"
-    profiles ||--o{ chats : "via chat_participants"
-    profiles ||--o{ wishlists : "user_id"
-
-    sellers ||--o{ services : "seller_id"
-    sellers ||--o{ bookings : "via booking_items.seller_id"
-    sellers ||--o{ featured_service_payments : "service provider_id"
-    sellers ||--o{ service provider_subscriptions : "service provider_id"
-    sellers ||--o{ analytics : "service provider_id"
-    sellers ||--o{ offer_services : "service provider_id"
-
-    categories ||--o{ categories : "parent_id"
-    categories ||--o{ services : "category_id"
-    brands ||--o{ services : "brand_id"
-
-    services ||--o{ booking_items : "service_id"
-    services ||--o{ variant_options : "service_id"
-    services ||--o{ variant_combinations : "service_id"
-    services ||--o{ reviews : "service_id"
-    services ||--o{ wishlist_items : "service_id"
-    services ||--o{ offer_services : "service_id"
-    services ||--o{ featured_service_payments : "service_id"
-    services ||--o{ featured_service_access : "service_id"
-
-    variant_options ||--o{ variant_values : "variant_option_id"
-    variant_combinations ||--o{ variant_combination_values : "variant_combination_id"
-    variant_values ||--o{ variant_combination_values : "variant_value_id"
-
-    bookings ||--o{ booking_items : "booking_id"
-    bookings ||--o{ payments : "booking_id"
-    bookings ||--o{ booking_status_history : "booking_id"
-
-    carts ||--o{ cart_items : "cart_id"
-    cart_items ||--o| services : "service_id"
-
-    chats ||--o{ messages : "chat_id"
-    chats ||--o{ chat_participants : "chat_id"
-
-    promotions ||--o{ offer_services : "promotion_id"
-    banners ||--o| promotions : "promotion_id"
+    users ||--o{ user_roles : has
+    roles ||--o{ user_roles : grants
+    roles ||--o{ role_permissions : includes
+    permissions ||--o{ role_permissions : maps
+    users ||--o| provider_profiles : owns
+    provider_profiles ||--o{ services : offers
+    users ||--o{ bookings : client
+    provider_profiles ||--o{ bookings : receives
+    bookings ||--o{ booking_events : records
+    bookings ||--o{ check_in_codes : issues
+    bookings ||--o| work_posts : backs
+    work_posts ||--o{ post_consents : requires
+    bookings ||--o{ reviews : reviewed_by
+    users ||--o{ issues : reports
+    issues ||--o{ issue_messages : contains
 ```
 
-## Table Inventory
+## Key columns
 
-| # | Table | Domain | Key Columns |
-|---|-------|--------|-------------|
-| 1 | `profiles` | Users | id, email, role, fcm_token, security prefs |
-| 2 | `sellers` | Users | id, user_id, store_name, approval_status, bank info |
-| 3 | `categories` | Catalog | id, name, parent_id, sort_booking |
-| 4 | `brands` | Catalog | id, name, slug, logo |
-| 5 | `services` | Catalog | id, seller_id, price, discount, booking request, variants |
-| 6 | `variant_options` | Catalog | id, service_id, option_name |
-| 7 | `variant_values` | Catalog | id, variant_option_id, value_name |
-| 8 | `variant_combinations` | Catalog | id, service_id, sku, price, stock |
-| 9 | `variant_combination_values` | Catalog | id, combo_id, value_id |
-| 10 | `carts` | Commerce | id, user_id |
-| 11 | `cart_items` | Commerce | id, cart_id, service_id, quantity |
-| 12 | `addresses` | Users | id, user_id, address_line, city, is_default |
-| 13 | `bookings` | Commerce | id, booking_number, user_id, total, status |
-| 14 | `booking_items` | Commerce | id, booking_id, service_id, seller_id, price, status |
-| 15 | `payments` | Commerce | id, booking_id, tx_ref, amount, status, chapa_response |
-| 16 | `booking_status_history` | Commerce | id, booking_id, old_status, new_status, notes |
-| 17 | `reviews` | Engagement | id, service_id, user_id, rating, comment |
-| 18 | `wishlists` | Engagement | id, user_id |
-| 19 | `wishlist_items` | Engagement | id, wishlist_id, service_id |
-| 20 | `chats` | Engagement | id, last_message, unread_count |
-| 21 | `chat_participants` | Engagement | id, chat_id, user_id |
-| 22 | `messages` | Engagement | id, chat_id, sender_id, content, type, attachment |
-| 23 | `notifications` | Engagement | id, user_id, type, title, message, related_id, data |
-| 24 | `banners` | CMS | id, title, image_url, link_url, position, sort_booking, promotion_id |
-| 25 | `static_pages` | CMS | id, title, slug, content |
-| 26 | `settings` | CMS | id, key, value, group, type |
-| 27 | `analytics` | Analytics | id, service provider_id, booking_id, metrics |
-| 28 | `featured_service_payments` | Monetization | id, service_id, service provider_id, duration, status, amount |
-| 29 | `service provider_subscriptions` | Monetization | id, service provider_id, type, status, amount, tx_ref |
-| 30 | `featured_service_access` | Monetization | id, service_id, date, views, clicks, conversions |
-| 31 | `promotions` | Promotions | id, title, status, start_date, end_date, created_by |
-| 32 | `offer_services` | Promotions | id, service_id, promotion_id, service provider_id, discount, price |
+### `users`
+`id`, `phone`, `email`, `password_hash`, `first_name`, `last_name`, `locale`,
+`is_active`, `verification_level`, timestamps.
+
+### `provider_profiles`
+`user_id`, `display_name`, `bio`, `years_experience`, `service_radius_m`,
+`home_lat`, `home_lng`, `is_available`, `accepting_bookings`, `avg_rating`,
+`total_bookings`, `completion_rate`.
+
+### `services`
+`provider_user_id`, `category_id`, `title`, `description`,
+`pricing_model` (`fixed|hourly|per_item|quote`), `base_price_minor`, `currency`,
+`duration_min`, `is_remote`, `status`.
+
+### `bookings`
+`client_id`, `provider_user_id`, `assigned_staff_id`, `service_id`, `mode`
+(`provider_comes|client_goes|third_location|in_person|home_visit`), `status`,
+`starts_at`, `ends_at`, `lat`, `lng`, `landmark`, `address_text`,
+`meeting_place_id`, `price_minor`, `currency`, `note`.
+
+### `check_in_codes`
+`booking_id`, `type` (`arrive|finish`), `code_hash`, `expires_at`, `used_at`,
+`issued_by`. A code is valid for 30 minutes and once only.
+
+### `work_posts`
+`provider_user_id`, `service_id`, `category_id`, `source_booking_id`, `title_en`,
+`title_am`, `caption`, `type`, `status` (`draft|published|hidden`).
+
+### `post_consents`
+`work_post_id`, `client_user_id`, `decision` (`granted|limited|denied|revoked`),
+`scope`, `created_at`.
+
+### `issues`
+`reporter_id`, `booking_id`, `type`, `title`, `description`, `status`
+(`new|in_review|waiting_for_user|escalated|resolved|dismissed|closed|reopened`),
+`priority` (`normal|high|urgent`), `assigned_to`, `due_at`.
+
+### `reviews`
+`booking_id`, `client_id`, `provider_user_id`, `rating_quality`,
+`rating_punctuality`, `rating_communication`, `rating_value`, `comment`.
+
+## Migration rules
+
+1. Files live in `api/src/migrations/`, named `202601010000NN-description.ts`.
+2. Every migration implements `up()` and `down()`; `down()` restores the prior
+   schema and seed state.
+3. Seed data that RBAC depends on belongs in the migration, not a separate script.
+4. Never edit an applied migration; add a new one.
+5. `GET /ready` fails when pending migrations exist.
+
+## Migration set (revision 2)
+
+`0001`–`0019` build the SBMS schema and seed baseline RBAC. `0020` is the
+revision-2 migration:
+
+- adds `verification_level` and `level_granted`;
+- retires company/broker roles and grants;
+- renames `verify_providers_brokers` → `verify_providers` and
+  `configure_platform_fees` → `configure_platform`;
+- seeds the final 18 permissions and 42 grants;
+- maps issue/report states and priorities;
+- gates payment surfaces off.
+
+Round-trip verification of `0001`–`0020` requires a local MySQL/TiDB instance.
 
 ## Related
 
-- [Full Supabase Schema](../supabase/schema.md) — Complete table definitions with constraints
-- [Supabase Tables](../supabase/tables/) — Detailed column-level documentation
-- [Migrations](../supabase/migrations.md) — Schema migration history
+- `api/docs/SCHEMA.md` — column-level reference
+- `api/docs/ROLES-MATRIX.md` — RBAC seed
