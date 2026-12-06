@@ -19,16 +19,16 @@ description: Set up Flutter and run the SBMS mobile client.
 ```bash
 cd mobile
 flutter pub get
-flutter run --dart-define=API_BASE_URL=http://10.0.2.2:4000/api/v1
+flutter run --dart-define=SBMS_API_BASE_URL=http://10.0.2.2:4242/api/v1
 ```
 
 | Target | Base URL |
 |---|---|
-| Android emulator | `http://10.0.2.2:4000/api/v1` |
-| iOS simulator | `http://localhost:4000/api/v1` |
+| Android emulator | `http://10.0.2.2:4242/api/v1` |
+| iOS simulator | `http://localhost:4242/api/v1` |
 | Physical device | Your machine's LAN IP |
 
-`API_BASE_URL` is read by `AppConfig`; the URL is never hardcoded.
+`SBMS_API_BASE_URL` is read by `AppConfig`; the URL is never hardcoded.
 
 ## Firebase
 

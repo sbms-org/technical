@@ -57,7 +57,7 @@ cd mobile
 flutter clean
 flutter pub get
 flutter analyze
-flutter run --dart-define=API_BASE_URL=http://10.0.2.2:4000/api/v1
+flutter run --dart-define=SBMS_API_BASE_URL=http://10.0.2.2:4242/api/v1
 ```
 
 ## Database

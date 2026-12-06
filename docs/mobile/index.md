@@ -57,7 +57,7 @@ The app ships English and Amharic ARB files and uses
 ```bash
 flutter pub get
 flutter analyze
-flutter run --dart-define=API_BASE_URL=http://10.0.2.2:4000/api/v1
+flutter run --dart-define=SBMS_API_BASE_URL=http://10.0.2.2:4242/api/v1
 ```
 
 Android package `com.alyahsoftware.servicebook`. Release workflow builds an APK
