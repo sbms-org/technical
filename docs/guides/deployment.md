@@ -82,5 +82,5 @@ cd guide-docs && mint build
 ## Secrets
 
 Never bake secrets into client bundles. Web and admin receive only the public API
-URL. Mobile receives only `API_BASE_URL`. Server secrets stay in the API
+URL. Mobile receives only `SBMS_API_BASE_URL`. Server secrets stay in the API
 environment.

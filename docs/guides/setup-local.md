@@ -81,7 +81,7 @@ npm run db:bootstrap-admin
 ```bash
 cd mobile
 flutter pub get
-flutter run --dart-define=API_BASE_URL=http://10.0.2.2:4000/api/v1
+flutter run --dart-define=SBMS_API_BASE_URL=http://10.0.2.2:4242/api/v1
 ```
 
 Use `localhost` for iOS simulators and your LAN IP for physical devices.
@@ -94,6 +94,6 @@ Use `localhost` for iOS simulators and your LAN IP for physical devices.
 | api | `JWT_SECRET` | 32+ random bytes |
 | api | `CORS_ORIGINS` | `http://localhost:5173,http://localhost:5174` |
 | web/admin | `VITE_API_URL` | `http://localhost:4242/api/v1` |
-| mobile | `API_BASE_URL` | `http://10.0.2.2:4000/api/v1` |
+| mobile | `SBMS_API_BASE_URL` | `http://10.0.2.2:4242/api/v1` |
 
 Never commit `.env` files or real credentials.
