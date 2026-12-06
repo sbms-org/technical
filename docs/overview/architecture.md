@@ -1,137 +1,97 @@
 ---
 icon: lucide/network
-description: System architecture showing how the Flutter app, React web apps, and Supabase backend connect.
+description: Component boundaries, request lifecycle and realtime design of the SBMS platform.
 ---
 
 # Architecture
 
-> **Legacy revision-1 page.** This page describes the earlier pharmacy/e-commerce baseline. For the current product model see [Revision 2 Overview](./revision-2.md); the client rebuild status is summarised there.
-
-## High-Level Architecture
+## System shape
 
 ```mermaid
 graph TB
-    subgraph "Client Tier"
-        M["Flutter Mobile App<br/>Dart 3.x / Riverpod"]
-        AW["Admin Web App<br/>React 18 / MUI 5 / Redux"]
-        SW["Seller Web App<br/>React 18 / MUI 5 / Redux"]
-    end
-
-    subgraph "Backend Tier"
-        SAPI["Supabase API<br/>PostgREST + Auth + Realtime"]
-        PG[("PostgreSQL 15<br/>32 tables + views + functions")]
-        SS["Supabase Storage<br/>Images, Documents"]
-        SF["Supabase Edge Functions<br/>Deno (coming soon)"]
-    end
-
-    subgraph "External"
-        CH["Chapa Payment Gateway<br/>Ethiopian Payments"]
-        FCM["Firebase Cloud Messaging<br/>Push Notifications"]
-        CL["Cloudinary<br/>Chat Image Hosting"]
-    end
-
-    M --> SAPI
-    AW --> SAPI
-    SW --> SAPI
-    SAPI --> PG
-    M --> SS
-    AW --> SS
-    SW --> SS
-    M --> CH
-    M --> FCM
-    M --> CL
+  subgraph Browsers
+    WEB[web &#40;client + provider&#41;]
+    ADM[admin &#40;support + administrator&#41;]
+  end
+  subgraph Mobile
+    APP[mobile &#40;all roles&#41;]
+  end
+  subgraph API[api — Express 5 / TypeScript]
+    R[Router] --> C[Controller]
+    C --> S[Service]
+    S --> REPO[TypeORM / raw SQL]
+    S --> JOBS[In-process cron + queue]
+  end
+  WEB -->|HTTPS /api/v1| R
+  ADM -->|HTTPS /api/v1| R
+  APP -->|HTTPS /api/v1| R
+  REPO --> DB[(MySQL 8)]
+  S --> FCM[Firebase Cloud Messaging]
+  S --> SMTP[SMTP / SMS gateway]
+  S --> STORE[Upload adapter]
+  S -.->|Socket.IO| APP
 ```
 
-## Flutter App Architecture
+The API is internally modular — one router/service area per domain — but is
+deployed as a single Express application. The PDF's "modular monolith" wording is
+interpreted this way; the repository stays multi-project.
 
-```
-servicebook/
-├── lib/
-│   ├── main.dart                    # App entry, providers, routing
-│   ├── firebase_options.dart        # Firebase config
-│   ├── core/                        # Shared layer
-│   │   ├── api/                     # 20 API classes (Supabase client wrappers)
-│   │   ├── config/                  # App & payment config
-│   │   ├── constants/               # Colors, strings, constants
-│   │   ├── enums/                   # UserRole enum
-│   │   ├── models/                  # 14 freezed data models
-│   │   ├── providers/               # 25 Riverpod providers
-│   │   ├── routes/                  # Named route definitions
-│   │   ├── services/                # 12 service classes
-│   │   ├── theme/                   # AppTheme with light/dark
-│   │   └── utils/                   # Helpers, validators, logger
-│   ├── features/                    # Feature modules
-│   │   ├── auth/                    # Login, register, OTP
-│   │   ├── cart/                    # Cart, checkout
-│   │   ├── onboarding/              # Welcome screens
-│   │   ├── bookings/                  # Booking list, detail, tracking
-│   │   ├── service provider/              # Seller dashboard, services, bookings
-│   │   ├── service provider/                # Catalog, detail, map
-│   │   ├── profile/                 # Profile, settings, addresses, security
-│   │   └── public/                  # Home, notifications, wishlist
-│   ├── widgets/                     # Reusable widgets
-│   │   ├── cart/                    # Cart summary
-│   │   ├── home/                    # Nearby service providers
-│   │   └── shared/                  # 18 shared widgets
-│   └── l10n/                        # English + Amharic locales
-```
+## Request lifecycle
 
-## React Web App Architecture
+1. `helmet`, CORS, JSON body parsing, request-ID and access logging.
+2. Rate limiting on sensitive routes.
+3. `requireAuth` validates the bearer access token and loads `req.sbmsUser`.
+4. `requirePermission` / `requireAnyPermission` / `requireRole` enforces RBAC.
+5. `express-validator` validates params, query and body.
+6. Controller delegates to a service; the service owns transactions and rules.
+7. Response envelope `{ data, meta: { request_id } }` or
+   `{ error: { code, message, details, request_id } }`.
+8. Socket.IO emits domain events for connected clients.
 
-```
-servicebook-{admin,web}/
-├── src/
-│   ├── main.jsx                     # Entry point
-│   ├── App.jsx                      # Root with providers
-│   ├── routes.jsx                   # React Router v6 config
-│   ├── assets/styles/               # Global CSS + MUI theme
-│   ├── components/                  # Reusable UI components
-│   │   ├── common/                  # DataTable, modals, spinners
-│   │   ├── layouts/                 # Header, Sidebar, MainLayout
-│   │   ├── dashboard/               # Charts, stats cards
-│   │   ├── services/                # Service form, list, variants
-│   │   ├── bookings/                  # Booking list, timeline, status
-│   │   ├── users/                   # User/service provider management
-│   │   ├── payments/                # Transactions, Chapa config
-│   │   ├── cms/                     # Banners, pages
-│   │   ├── reports/                 # Sales, performance
-│   │   └── settings/                # General, payment, email
-│   ├── pages/                       # Page components (lazy-loaded)
-│   ├── services/                    # 18 service modules (Supabase queries)
-│   ├── store/                       # 9 Redux Toolkit slices
-│   ├── hooks/                       # Custom hooks
-│   ├── utils/                       # Constants, formatters, helpers
-│   └── test/                        # Integration, accessibility, visual tests
-```
+## Layer rules
 
-## Database Schema
+| Layer | Owns | Must not |
+|---|---|---|
+| Router | paths, middleware, validation | business rules |
+| Controller | request → service call → response | SQL |
+| Service | rules, authorization checks, transactions | Express types |
+| Data access | SQL/TypeORM queries | HTTP concerns |
+| Client | presentation, optimistic UI | authorization decisions |
 
-32 tables across the following domains:
+## Authentication
 
-| Domain | Tables |
-|--------|--------|
-| Users | `profiles`, `sellers`, `addresses` |
-| Catalog | `categories`, `brands`, `services`, `variant_options`, `variant_values`, `variant_combinations` |
-| Commerce | `carts`, `cart_items`, `bookings`, `booking_items`, `payments`, `booking_status_history` |
-| Engagement | `reviews`, `wishlists`, `chats`, `messages`, `notifications` |
-| CMS | `banners`, `static_pages`, `settings` |
-| Promotions | `promotions`, `offer_services` |
-| Monetization | `featured_service_payments`, `service provider_subscriptions`, `featured_service_access` |
-| Analytics | `analytics` |
+- Password login with optional OTP challenge.
+- Short-lived access JWT (`JWT_ACCESS_TTL`, default 900s) and rotating refresh
+  token (`JWT_REFRESH_TTL`, default 30 days).
+- Native clients receive `refresh_token` in the body and store it in secure
+  storage; browsers receive an HttpOnly `sbms_refresh` cookie.
+- Refresh tokens are bound to `X-Device-ID`, revoked on sign-out, and listed in
+  the session manager.
+- `users.verification_level` mirrors provider verification for fast reads.
 
-## Key Design Decisions
+## Realtime
 
-| Decision | Rationale |
-|----------|-----------|
-| **Supabase over custom backend** | Built-in auth, real-time, storage, and RLS reduce backend code to near zero |
-| **Riverpod over BLoC** | Simpler syntax, better testability, compile-time safety with code generation |
-| **Redux Toolkit over Context** | Predictable state management, middleware for real-time subscriptions, Redux DevTools |
-| **Freezed models** | Immutable data classes with JSON serialization, union types, and copy-with support |
-| **Prisma for schema** | Type-safe database client, auto-generated types, migration management |
-| **Chapa for payments** | Ethiopian market, hosted checkout reduces PCI compliance scope |
-| **MUI 5** | Mature component library, responsive out of the box, customizable theme |
+Socket.IO carries booking state changes, issue replies and notification badges.
+Events are best-effort: clients must still refetch on resume because sockets drop
+on mobile networks. No authorization decision relies on a socket message.
+
+## Uploads
+
+`POST /uploads` creates a session, `PUT /uploads/:id/parts/:n` records a part and
+`POST /uploads/:id/complete` finalises metadata. The current adapter only records
+metadata; media bytes are expected to be handed to external object storage. This
+is why mobile work posts are caption-only in this build.
+
+## Failure behaviour
+
+- Database errors become `INTERNAL_ERROR` with a request ID; details stay in logs.
+- Validation errors return field-level `details`.
+- Rate limits return `429` with `Retry-After`.
+- `GET /ready` reports database and migration readiness; `GET /openapi.json`
+  serves the bootstrap contract outside production.
 
 ## Related
 
-- [Platform Overview](./index.md) — Business domain overview
-- [Tech Stack](./tech-stack.md) — All versions and dependencies
+- [Tech stack](./tech-stack.md)
+- [Database schema](./database-schema.md)
+- [API contract](../api/index.md)

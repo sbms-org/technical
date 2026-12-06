@@ -1,92 +1,70 @@
 ---
 icon: lucide/smartphone
-description: Complete documentation for the ServiceBook Flutter mobile app — customer and service provider features.
+description: Flutter client for every SBMS role — architecture, screens and API usage.
 ---
 
-# Flutter Mobile App
+# Mobile App
 
-> **Legacy revision-1 page.** This page describes the earlier pharmacy/e-commerce baseline. For the current product model see [Revision 2 Overview](../overview/revision-2.md); the client rebuild status is summarised there.
+`mobile/` is the Flutter client for all four roles. Role-specific bottom
+navigation is built from the permissions returned at login.
 
-The ServiceBook mobile app is a cross-platform application built with **Flutter 3.x** and **Dart**. It serves two user roles: **customers** browsing and bookinging services, and **service providers** managing their service provider operations on the go.
+## Architecture
 
----
+| Layer | Contents |
+|---|---|
+| Core | `ApiClient`, `SbmsApi`, `AuthController`/`AuthScope`, config, constants, services, theme |
+| Features | auth, shell, client, bookings, provider, support, console, profile |
+| Widgets | shared cards, buttons, pills, empty/error/loading views |
 
-## App Identity
+State is plain `ChangeNotifier` exposed through `InheritedNotifier`; no Riverpod.
 
-| Property | Value |
-|----------|-------|
-| Package | `servicebook` |
-| Version | `1.9.5+31` |
-| SDK Constraint | `Dart ^3.9.2`, `Flutter >3.41.0` |
-| State Management | Riverpod ^3.2.1 |
-| Backend | supabase_flutter ^2.12.0 |
-| Platforms | Android, iOS, Web, Linux, macOS, Windows |
+## Screen map
 
----
+| Area | Screens |
+|---|---|
+| Auth | Splash, Login, Register, Forgot password, Verify OTP |
+| Shell | `RoleShell` with per-role tabs |
+| Client | Discover, Provider profile, Book service |
+| Bookings | List, Detail, QR scanner |
+| Provider | Dashboard, Profile form, Add service, Work posts |
+| Support | Issue queue, Create issue, Issue detail |
+| Console | Overview, Verifications, Reports |
+| Profile | Profile, Edit profile, Settings, Notifications |
 
-## Key Features
+## Session handling
 
-| Feature | Customer | Service Provider |
-|---------|----------|------------|
-| Browse & Search Services | ✓ | — |
-| Nearby Service Provider Map | ✓ | — |
-| Place & Track Bookings | ✓ | ✓ (process) |
-| In-App Chat | ✓ | ✓ |
-| Service Reviews | ✓ | — |
-| Wishlist | ✓ | — |
-| Promotion Discounts | ✓ | ✓ (create offers) |
-| Push Notifications | ✓ | ✓ |
-| Dashboard & Analytics | — | ✓ |
-| Inventory Management | — | ✓ |
-| Featured Services | — | ✓ (pay to boost) |
-| Subscription Management | — | ✓ |
+- Access token and refresh token in `flutter_secure_storage`.
+- `ApiClient` attaches `Authorization`, `X-Device-ID` and
+  `X-Client-Platform: android|ios`.
+- On `401` it refreshes once, rotates the stored refresh token, and retries.
+- Logout revokes the current session and clears storage.
 
----
+## Device capabilities
 
-## Project Structure
+- **Camera** — `mobile_scanner` for check-in QR codes.
+- **GPS** — `geolocator` for nearby search, booking location and check-in.
+- **Push** — `firebase_messaging` with local notifications; preference toggles
+  map to the API.
+- **Offline drafts** — booking and issue forms persist to `shared_preferences`.
 
-```
-lib/
-├── main.dart                    # Entry point, providers, routing
-├── firebase_options.dart        # Firebase config
-├── core/
-│   ├── api/                     # 20 API classes
-│   ├── config/                  # App & payment config
-│   ├── constants/               # Colors, strings, constants
-│   ├── enums/                   # UserRole enum
-│   ├── models/                  # 14 freezed models
-│   ├── providers/               # 25 Riverpod providers
-│   ├── routes/                  # Named route definitions
-│   ├── services/                # 12 service classes
-│   ├── theme/                   # Light/dark theme
-│   └── utils/                   # Helpers, validators
-├── features/
-│   ├── auth/                    # Auth pages & widgets
-│   ├── cart/                    # Cart & checkout
-│   ├── onboarding/              # Onboarding flow
-│   ├── bookings/                  # Booking management
-│   ├── service provider/              # Seller dashboard
-│   ├── service provider/                # Catalog & detail
-│   ├── profile/                 # User profile & settings
-│   └── public/                  # Home, notifications
-├── widgets/                     # Shared widgets
-└── l10n/                        # Localization (EN + AM)
+## Localization
+
+The app ships English and Amharic ARB files and uses
+`GlobalMaterialLocalizations`. `AppSettings` stores the chosen locale.
+
+## Build
+
+```bash
+flutter pub get
+flutter analyze
+flutter run --dart-define=API_BASE_URL=http://10.0.2.2:4000/api/v1
 ```
 
----
+Android package `com.alyahsoftware.servicebook`. Release workflow builds an APK
+on GitHub release.
 
-## Sections
+## Related
 
-| Section | Description |
-|---------|-------------|
-| [Getting Started](./getting-started.md) | Setup, prerequisites, running the app |
-| [Architecture](./architecture.md) | Code structure, Riverpod, routing deep-dive |
-| [Features](./features/) | Detailed feature documentation with code references |
-| [Models](./models/) | All data models with field-level documentation |
-| [Providers](./providers/) | All Riverpod providers with state flow |
-
----
-
-## Source Code
-
-Source: `servicebook/lib/`
+- [Getting started](./getting-started.md)
+- [Architecture](./architecture.md)
+- [Screens and flows](./features.md)

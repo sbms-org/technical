@@ -1,9 +1,9 @@
 [project]
 
 site_name = "ServiceBook Technical Docs"
-site_description = "Complete technical documentation for ServiceBook — a verified service providers network and search Technical built with Flutter, React, Supabase, and PostgreSQL."
+site_description = "Developer documentation for the ServiceBook Management System (SBMS) — Express/MySQL API, React web and admin portals, Flutter mobile app."
 site_author = "ServiceBook Team"
-site_url = "https://github.com/servicebook-org/techical"
+site_url = "https://github.com/servicebook-org/technical"
 
 nav = [
   { "Overview" = [
@@ -12,126 +12,41 @@ nav = [
     { "Architecture" = "overview/architecture.md" },
     { "Tech Stack" = "overview/tech-stack.md" },
     { "Database Schema" = "overview/database-schema.md" },
+    { "Revision 2 Changes" = "overview/revision-2.md" },
+  ]},
+  { "API" = [
+    { "Contract" = "api/index.md" },
+    { "Authentication" = "api/auth.md" },
+    { "Bookings" = "api/bookings.md" },
+    { "Providers & Discovery" = "api/providers.md" },
+    { "Support & Trust" = "api/support.md" },
+    { "Platform Administration" = "api/admin.md" },
+  ]},
+  { "Web App (Client + Provider)" = [
+    { "Overview" = "web/index.md" },
+    { "Getting Started" = "web/getting-started.md" },
+    { "Features" = "web/features.md" },
+  ]},
+  { "Admin Console" = [
+    { "Overview" = "admin/index.md" },
+    { "Getting Started" = "admin/getting-started.md" },
+    { "Features" = "admin/features.md" },
   ]},
   { "Mobile App (Flutter)" = [
     { "Overview" = "mobile/index.md" },
     { "Getting Started" = "mobile/getting-started.md" },
     { "Architecture" = "mobile/architecture.md" },
-    { "Features" = [
-      { "Overview" = "mobile/features/index.md" },
-      { "Authentication" = "mobile/features/auth.md" },
-      { "Onboarding" = "mobile/features/onboarding.md" },
-      { "Home" = "mobile/features/home.md" },
-      { "Services" = "mobile/features/services.md" },
-      { "Service Providers" = "mobile/features/service providers.md" },
-      { "Cart & Checkout" = "mobile/features/cart.md" },
-      { "Bookings" = "mobile/features/bookings.md" },
-      { "Payments" = "mobile/features/payments.md" },
-      { "Promotions & Offers" = "mobile/features/promotions-offers.md" },
-      { "Notifications" = "mobile/features/notifications.md" },
-      { "Profile & Security" = "mobile/features/profile.md" },
-      { "Wishlist" = "mobile/features/wishlist.md" },
-      { "Chat & Messenger" = "mobile/features/chat.md" },
-      { "Reviews" = "mobile/features/reviews.md" },
-      { "Service Provider Dashboard" = "mobile/features/service provider.md" },
-      { "Featured & Subscriptions" = "mobile/features/featured-subscriptions.md" },
-    ]},
-    { "Models" = [
-      { "Overview" = "mobile/models/index.md" },
-      { "User & Profile" = "mobile/models/user.md" },
-      { "Service" = "mobile/models/service.md" },
-      { "Booking" = "mobile/models/booking.md" },
-      { "Promotion" = "mobile/models/promotion.md" },
-      { "Notification" = "mobile/models/notification.md" },
-      { "Cart" = "mobile/models/cart.md" },
-      { "Address" = "mobile/models/address.md" },
-      { "Chat" = "mobile/models/chat.md" },
-      { "Review" = "mobile/models/review.md" },
-    ]},
-    { "Providers" = [
-      { "Overview" = "mobile/providers/index.md" },
-      { "Auth" = "mobile/providers/auth.md" },
-      { "Services" = "mobile/providers/services.md" },
-      { "Bookings" = "mobile/providers/bookings.md" },
-      { "Cart" = "mobile/providers/cart.md" },
-      { "Notifications" = "mobile/providers/notifications.md" },
-      { "Promotions" = "mobile/providers/promotions.md" },
-      { "Location" = "mobile/providers/location.md" },
-      { "Settings" = "mobile/providers/settings.md" },
-    ]},
-  ]},
-  { "Admin Web App" = [
-    { "Overview" = "admin-web/index.md" },
-    { "Getting Started" = "admin-web/getting-started.md" },
-    { "Architecture" = "admin-web/architecture.md" },
-    { "Features" = [
-      { "Overview" = "admin-web/features/index.md" },
-      { "Dashboard" = "admin-web/features/dashboard.md" },
-      { "Users" = "admin-web/features/users.md" },
-      { "Services" = "admin-web/features/services.md" },
-      { "Categories" = "admin-web/features/categories.md" },
-      { "Bookings" = "admin-web/features/bookings.md" },
-      { "Payments" = "admin-web/features/payments.md" },
-      { "CMS: Banners & Pages" = "admin-web/features/cms.md" },
-      { "Promotions" = "admin-web/features/promotions.md" },
-      { "Reports" = "admin-web/features/reports.md" },
-      { "Settings" = "admin-web/features/settings.md" },
-      { "Featured Services" = "admin-web/features/featured-services.md" },
-      { "Service Provider Subscriptions" = "admin-web/features/subscriptions.md" },
-    ]},
-    { "Services" = "admin-web/services.md" },
-  ]},
-  { "Seller Web App" = [
-    { "Overview" = "seller-web/index.md" },
-    { "Getting Started" = "seller-web/getting-started.md" },
-    { "Architecture" = "seller-web/architecture.md" },
-    { "Features" = [
-      { "Overview" = "seller-web/features/index.md" },
-      { "Dashboard" = "seller-web/features/dashboard.md" },
-      { "Services" = "seller-web/features/services.md" },
-      { "Bookings" = "seller-web/features/bookings.md" },
-      { "Payments" = "seller-web/features/payments.md" },
-      { "Promotions & Offers" = "seller-web/features/promotions-offers.md" },
-      { "Settings" = "seller-web/features/settings.md" },
-      { "Featured Services" = "seller-web/features/featured-services.md" },
-      { "Subscriptions" = "seller-web/features/subscriptions.md" },
-      { "Reports" = "seller-web/features/reports.md" },
-    ]},
-    { "Services" = "seller-web/services.md" },
-  ]},
-  { "Supabase Backend" = [
-    { "Overview" = "supabase/index.md" },
-    { "Schema" = "supabase/schema.md" },
-    { "Tables" = [
-      { "Profiles" = "supabase/tables/profiles.md" },
-      { "Sellers (Service Providers)" = "supabase/tables/sellers.md" },
-      { "Services" = "supabase/tables/services.md" },
-      { "Categories & Brands" = "supabase/tables/categories.md" },
-      { "Bookings" = "supabase/tables/bookings.md" },
-      { "Notifications" = "supabase/tables/notifications.md" },
-      { "Promotions & Offers" = "supabase/tables/promotions.md" },
-      { "Banners" = "supabase/tables/banners.md" },
-      { "Subscriptions" = "supabase/tables/subscriptions.md" },
-      { "Featured Services" = "supabase/tables/featured-services.md" },
-      { "Addresses" = "supabase/tables/addresses.md" },
-      { "Reviews" = "supabase/tables/reviews.md" },
-      { "Chats & Messages" = "supabase/tables/chats.md" },
-      { "Settings & Pages" = "supabase/tables/settings.md" },
-    ]},
-    { "Views" = "supabase/views.md" },
-    { "RLS Policies" = "supabase/rls-policies.md" },
-    { "Realtime" = "supabase/realtime.md" },
-    { "Migrations" = "supabase/migrations.md" },
+    { "Features" = "mobile/features.md" },
   ]},
   { "Guides" = [
     { "Overview" = "guides/index.md" },
     { "Local Setup" = "guides/setup-local.md" },
-    { "Database Setup" = "guides/setup-database.md" },
-    { "Contributing" = "guides/contribute.md" },
+    { "Database" = "guides/database.md" },
+    { "Testing" = "guides/testing.md" },
     { "Debugging" = "guides/debugging.md" },
     { "Deployment" = "guides/deployment.md" },
+    { "Contributing" = "guides/contributing.md" },
   ]},
-  { "Contributing" = "contributing.md" },
 ]
 
 [project.theme]
@@ -178,7 +93,7 @@ link = "https://github.com/servicebook-org"
 
 [[project.extra.social]]
 icon = "fontawesome/brands/github"
-link = "https://github.com/servicebook-org/servicebook-guide-docs/issues"
+link = "https://github.com/servicebook-org/technical/issues"
 name = "Report an issue"
 
 [project.markdown_extensions.abbr]

@@ -1,226 +1,99 @@
 # ServiceBook Technical Documentation
 
-Internal developer documentation for the ServiceBook platform — covering architecture, features, data models, and guides for the Flutter mobile app, React web portals, and Supabase backend.
+Internal developer documentation for the **ServiceBook Management System
+(SBMS)** — a verified local-services marketplace. Covers the Express/MySQL API,
+the React client/provider portal, the React support/admin console, the Flutter
+mobile app, and the operational guides.
 
-Built with [Zensical](https://zensical.com) — a static site generator with Material for MkDocs–like theming.
+Built with [Zensical](https://zensical.com), a MkDocs-style static site
+generator.
 
-## Tech Stack 
+## Source of truth
+
+The revised **88-page `ServiceBook Management(SBMS) Requirement Analysis and
+Design Report-1.pdf`** supersedes the earlier 93-page design. The API's own
+`api/docs/` folder holds the requirement extract, role matrix, schema and
+contract of record.
+
+## Tech stack
 
 | Technology | Description |
 |---|---|
 | **Zensical** | Static site generator (`.toml` configuration) |
 | **Markdown** | Content written in standard `.md` |
 | **Theme** | Zensical default (MkDocs-inspired, dark/light palette) |
-| **Extensions** | Admonitions, footnotes, tabs, task lists, Mermaid diagrams, code annotations, emoji |
+| **Extensions** | Admonitions, footnotes, tabs, task lists, Mermaid, code annotations, emoji |
 | **Font** | Inter (body), JetBrains Mono (code) |
 
-## Architecture
+## Structure
 
 ```
 docs/
-├── docs/                               # All documentation content
-│   ├── index.md                        # Landing page — About ServiceBook
-│   │
-│   ├── overview/                       # Platform overview (5 pages)
-│   │   ├── index.md
-│   │   ├── architecture.md
-│   │   ├── tech-stack.md
-│   │   └── database-schema.md
-│   │
-│   ├── mobile/                         # Flutter mobile app (30+ pages)
-│   │   ├── index.md
-│   │   ├── getting-started.md
-│   │   ├── architecture.md
-│   │   │
-│   │   ├── features/                   # 16 feature pages
-│   │   │   ├── index.md
-│   │   │   ├── auth.md
-│   │   │   ├── onboarding.md
-│   │   │   ├── home.md
-│   │   │   ├── services.md
-│   │   │   ├── service providers.md
-│   │   │   ├── cart.md
-│   │   │   ├── bookings.md
-│   │   │   ├── payments.md
-│   │   │   ├── promotions-offers.md
-│   │   │   ├── notifications.md
-│   │   │   ├── profile.md
-│   │   │   ├── wishlist.md
-│   │   │   ├── chat.md
-│   │   │   ├── reviews.md
-│   │   │   ├── service provider.md
-│   │   │   └── featured-subscriptions.md
-│   │   │
-│   │   ├── models/                     # 9 data model pages
-│   │   │   ├── index.md
-│   │   │   ├── user.md
-│   │   │   ├── service.md
-│   │   │   ├── booking.md
-│   │   │   ├── promotion.md
-│   │   │   ├── notification.md
-│   │   │   ├── cart.md
-│   │   │   ├── address.md
-│   │   │   ├── chat.md
-│   │   │   └── review.md
-│   │   │
-│   │   └── providers/                  # 8 Riverpod provider pages
-│   │       ├── index.md
-│   │       ├── auth.md
-│   │       ├── services.md
-│   │       ├── bookings.md
-│   │       ├── cart.md
-│   │       ├── notifications.md
-│   │       ├── promotions.md
-│   │       ├── location.md
-│   │       └── settings.md
-│   │
-│   ├── admin-web/                      # Admin web app (13+ pages)
-│   │   ├── index.md
-│   │   ├── getting-started.md
-│   │   ├── architecture.md
-│   │   ├── features/                   # 12 feature pages
-│   │   │   ├── index.md
-│   │   │   ├── dashboard.md
-│   │   │   ├── users.md
-│   │   │   ├── services.md
-│   │   │   ├── categories.md
-│   │   │   ├── bookings.md
-│   │   │   ├── payments.md
-│   │   │   ├── cms.md
-│   │   │   ├── promotions.md
-│   │   │   ├── reports.md
-│   │   │   ├── settings.md
-│   │   │   ├── featured-services.md
-│   │   │   └── subscriptions.md
-│   │   └── services.md
-│   │
-│   ├── seller-web/                     # Seller web app (10+ pages)
-│   │   ├── index.md
-│   │   ├── getting-started.md
-│   │   ├── architecture.md
-│   │   ├── features/                   # 10 feature pages
-│   │   │   ├── index.md
-│   │   │   ├── dashboard.md
-│   │   │   ├── services.md
-│   │   │   ├── bookings.md
-│   │   │   ├── payments.md
-│   │   │   ├── promotions-offers.md
-│   │   │   ├── settings.md
-│   │   │   ├── featured-services.md
-│   │   │   ├── subscriptions.md
-│   │   │   └── reports.md
-│   │   └── services.md
-│   │
-│   ├── supabase/                       # Supabase backend (16+ pages)
-│   │   ├── index.md
-│   │   ├── schema.md
-│   │   ├── views.md
-│   │   ├── rls-policies.md
-│   │   ├── realtime.md
-│   │   ├── migrations.md
-│   │   └── tables/                     # 14 table documentation pages
-│   │       ├── profiles.md
-│   │       ├── sellers.md
-│   │       ├── services.md
-│   │       ├── categories.md
-│   │       ├── bookings.md
-│   │       ├── notifications.md
-│   │       ├── promotions.md
-│   │       ├── banners.md
-│   │       ├── subscriptions.md
-│   │       ├── featured-services.md
-│   │       ├── addresses.md
-│   │       ├── reviews.md
-│   │       ├── chats.md
-│   │       └── settings.md
-│   │
-│   └── guides/                         # Developer guides (6 pages)
-│       ├── index.md
-│       ├── setup-local.md
-│       ├── setup-database.md
-│       ├── contribute.md
-│       ├── debugging.md
-│       └── deployment.md
-│
-├── site/                               # Generated static HTML output
-├── zensical.toml                       # Site configuration
-└── README.md                           # This file
+├── index.md                      # Landing page
+├── overview/
+│   ├── index.md                  # Platform overview
+│   ├── architecture.md           # Components and request lifecycle
+│   ├── tech-stack.md             # Pinned technology per project
+│   ├── database-schema.md        # Domain tables and migration rules
+│   └── revision-2.md             # What the revised report changed
+├── api/
+│   ├── index.md                  # Envelope, headers, endpoint map
+│   ├── auth.md                   # Registration, OTP, refresh, sessions
+│   ├── bookings.md               # Booking lifecycle and check-in
+│   ├── providers.md              # Discovery, profiles, services, verification
+│   ├── support.md                # Issues, reports, reviews, support scope
+│   └── admin.md                  # Dashboard, decisions, configuration, audit
+├── web/
+│   ├── index.md                  # Client/provider portal
+│   ├── getting-started.md
+│   └── features.md
+├── admin/
+│   ├── index.md                  # Support/administrator console
+│   ├── getting-started.md
+│   └── features.md
+├── mobile/
+│   ├── index.md                  # Flutter app for all four roles
+│   ├── getting-started.md
+│   ├── architecture.md
+│   └── features.md
+└── guides/
+    ├── index.md
+    ├── setup-local.md
+    ├── database.md
+    ├── testing.md
+    ├── debugging.md
+    ├── deployment.md
+    └── contributing.md
 ```
 
-## Features
+## Product facts reflected here
 
-- **Comprehensive Documentation** — Covers all platform components: mobile app, admin web, seller web, Supabase backend
-- **70+ Pages** — Deep documentation of features, architecture, data models, providers, services, and database schema
-- **Mermaid Diagrams** — Architecture and flow diagrams rendered inline
-- **Code Annotations** — Interactive code examples with line highlighting
-- **Dark/Light Mode** — Palette toggle between default and slate themes
-- **Full-Text Search** — Built-in search with highlighting
-- **Responsive** — Mobile-friendly navigation with sections and indexes
-- **MkDocs-Style Navigation** — Hierarchical nav with instant loading, breadcrumbs, and table of contents
+- Four roles: `client`, `provider`, `support_agent`, `administrator`.
+- 18 permissions, 42 role grants, seeded from the report.
+- Providers publish services with `fixed`, `hourly`, `per_item` or `quote`
+  pricing.
+- Check-in and check-out use provider-generated 6-digit codes valid for 30
+  minutes, once.
+- Work posts backed by a completed booking require recorded client consent.
+- **No in-app payments** — settlement, invoicing, receipts, fees, commissions
+  and payouts are out of scope.
+- **No Supabase, Prisma or Chapa.** Every client calls `/api/v1`.
 
-## Navigation Structure (from `zensical.toml`)
-
-1. **Overview** — About, Platform Overview, Architecture, Tech Stack, Database Schema
-2. **Mobile App (Flutter)** — Getting Started, Architecture, 16 Features, 9 Models, 8 Providers
-3. **Admin Web App** — Getting Started, Architecture, 12 Features, Services
-4. **Seller Web App** — Getting Started, Architecture, 10 Features, Services
-5. **Supabase Backend** — Schema, 14 Tables, Views, RLS Policies, Realtime, Migrations
-6. **Guides** — Local Setup, Database Setup, Contributing, Debugging, Deployment
-
-## Allowed Users
-
-| User Type | Access |
-|---|---|
-| **Developers (internal team)** | Read/write via git |
-| **Public** | Can be deployed and accessed publicly |
-
-## Hardcoded Credentials (Test Purposes Only)
-
-None. This documentation project contains only placeholder/template values in `.env.example` files referenced in guide pages:
-
-- `SUPABASE_URL=https://your-project.supabase.co`
-- `SUPABASE_ANON_KEY=your-anon-key`
-- `CHAPA_SECRET_KEY=your-chapa-key`
-
-These are templates — no real credentials are hardcoded.
-
-## Prerequisites
-
-- Zensical CLI installed globally
-
-## How to Run
+## Run locally
 
 ```bash
-# 1. Navigate to the project
-cd docs
-
-# 2. Start the development server
-zensical serve
-
-# Or build the static site:
-zensical build
+zensical serve      # live reload
+zensical build      # static output in site/
 ```
 
-Preview at the URL shown by Zensical (typically `http://localhost:8000`).
+## Writing rules
 
-## Available Commands
+- Describe what the code does today, not a roadmap.
+- Keep `api/docs/` authoritative for the contract; this site summarises it.
+- Do not document retired pharmacy/e-commerce surfaces as current.
+- Never include real credentials, tokens or phone numbers.
+- Update this site when behaviour changes.
 
-| Command | Description |
-|---|---|
-| `zensical serve` | Start development server with live reload |
-| `zensical build` | Build static site to `site/` directory |
-| `zensical serve --port 8080` | Start on custom port |
-
-## Configuration
-
-Key configuration in `zensical.toml`:
-
-```toml
-site_name = "ServiceBook Technical Docs"
-site_description = "Complete technical documentation for ServiceBook..."
-site_author = "ServiceBook Team"
-```
-  
 ## License
 
 Proprietary — ServiceBook, Alyah Software © 2026
