@@ -17,8 +17,8 @@ reviews. A provider that is not accepting bookings disables the book action.
 
 ### Booking request
 Date and time picker, meeting-mode selector, address or GPS for travel modes,
-note field, client-side validation and `Idempotency-Key`. A failed request keeps
-a draft in local storage.
+MapTiler-backed map pin for the exact place, note field, client-side validation
+and `Idempotency-Key`. A failed request keeps a draft in local storage.
 
 ### Bookings
 Tabs for active, completed, cancelled and all. Detail shows service, provider,
