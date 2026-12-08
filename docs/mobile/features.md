@@ -16,8 +16,8 @@ description: Every mobile screen, what it calls and how the role gaps are handle
 ## Client
 
 ### Discover
-Category chips, search, location filter and provider cards from
-`GET /providers`. Tapping a card opens the profile.
+Category chips, search, location filter, a MapTiler provider map and provider
+cards from `GET /providers`. Tapping a card or pin opens the profile.
 
 ### Provider profile
 Bio, verification, rating, availability, services, work posts and a **Book**

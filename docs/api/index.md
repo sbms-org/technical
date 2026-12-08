@@ -68,7 +68,8 @@ List routes return `meta.limit`, `meta.next_cursor` and sometimes
 | Communication | `/conversations`, `/notifications` | chat and notifications |
 | Platform | `/admin` | dashboard, verifications, reports, settings, flags, localization, activity |
 | Hiring | `/job-posts`, `/applications`, `/agreements` | in scope |
-| Uploads | `/uploads` | session metadata only |
+| Uploads | `/uploads` | session metadata and single-shot direct upload |
+| Config | `/config` | public map provider configuration (MapTiler tile/style URLs) |
 | Health | `/ready`, `/health` | readiness and liveness |
 | Dormant | `/payments`, `/broker`, `/companies` | mounted only when the matching flag is true |
 
