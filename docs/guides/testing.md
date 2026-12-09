@@ -1,5 +1,5 @@
 ---
-icon: lucide/vial
+icon: lucide/test-tube
 description: What is verified today, what is deferred, and how to check the system before release.
 ---
 
