@@ -3,7 +3,7 @@
 site_name = "ServiceBook Technical Docs"
 site_description = "Developer documentation for the ServiceBook Management System (SBMS) — Express/MySQL API, React web and admin portals, Flutter mobile app."
 site_author = "ServiceBook Team"
-site_url = "https://github.com/servicebook-org/technical"
+site_url = "https://github.com/sbms-org/technical"
 
 nav = [
   { "Overview" = [
@@ -51,8 +51,8 @@ nav = [
 
 [project.theme]
 language = "en"
-logo = "https://avatars.githubusercontent.com/u/259612302?s=200&v=4"
-favicon = "https://avatars.githubusercontent.com/u/259612302?s=200&v=4"
+logo = "servicebook.png"
+favicon = "servicebook.png"
 
 features = [
     "announce.dismiss",
@@ -79,11 +79,15 @@ code = "Jetbrains Mono"
 
 [[project.theme.palette]]
 scheme = "default"
+primary = "green"
+accent = "green"
 toggle.icon = "lucide/sun"
 toggle.name = "Switch to dark mode"
 
 [[project.theme.palette]]
 scheme = "slate"
+primary = "green"
+accent = "green"
 toggle.icon = "lucide/moon"
 toggle.name = "Switch to light mode"
 
