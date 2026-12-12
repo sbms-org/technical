@@ -58,7 +58,7 @@ List routes return `meta.limit`, `meta.next_cursor` and sometimes
 |---|---|---|
 | Auth | `/auth` | register, login, OTP, refresh, logout, sessions, switch-role |
 | Users | `/users` | profile, preferences, sessions |
-| Catalogue | `/categories`, `/services` | public reads, provider writes |
+| Catalogue | `/categories`, `/service-types`, `/services` | public reads, provider writes |
 | Providers | `/providers` | search, profile, own profile, stats, hours, badges, verifications |
 | Bookings | `/bookings` | lifecycle, offers, timeline, actions, check-in, reviews |
 | Showcase | `/work-posts` | feed, own posts, publish/hide, likes, comments, consent |
