@@ -53,22 +53,32 @@ Upsert body: `display_name`, `bio`, `years_experience`, `service_radius_m`,
 | Route | Permission |
 |---|---|
 | `GET /services`, `GET /services/:id` | public / any signed-in |
-| `POST /services` | `manage_services` |
+| `POST /services` | `manage_profile_services` |
 | `PATCH /services/:id` | owner |
 | `DELETE /services/:id` | owner |
 
-Create body: `category_id`, `title`, `description`, `pricing_model`
-(`fixed|hourly|per_item|quote`), `base_price_minor`, `currency`, `duration_min`,
-`is_remote`.
+Create body: `service_type_id` (required, from the curated catalog),
+`base_price_minor` (optional; omit or `null` for "price on request"),
+`duration_min` (optional), `is_remote`, and `pricing_model`
+(`fixed|hourly|per_item|quote`, defaulting to `quote` when no price is set).
+Titles and descriptions are derived from the selected service type, so
+providers no longer type free-text names for the same work.
 
-## Categories
+## Categories and service types
 
-`GET /categories` is public. The seeded revision-2 categories are:
+`GET /categories` is public and returns the active top-level categories with
+their English and Amharic names. `GET /service-types?category_id=` returns the
+curated services inside a category, each with `name_en`, `name_am`,
+`description_en` and `description_am`. Providers pick one category and one
+service type when they publish a listing.
 
-- Personal & Beauty
-- Home & Technical
-- Professional & Educational
-- Creative & Custom
+Seeded categories include Home Services, Cleaning & Domestic Help, Technical &
+Electrical Services, Appliance & Electronics Repair, Dish/Satellite & Internet,
+Photography & Videography, Personal Care & Beauty, Events & Catering,
+Professional & Digital Services, Tutoring & Languages, Tailoring & Textiles,
+Auto & Motorcycle Services, Gardening & Outdoor Work, Security & Caretaking,
+Health & Wellness, Transport & Delivery, Daily Labor & Moving, and Freelance &
+Errands.
 
 ## Verification
 
