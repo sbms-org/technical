@@ -65,13 +65,23 @@ List routes return `meta.limit`, `meta.next_cursor` and sometimes
 | Trust | `/reviews`, `/reports` | reviews and user reports |
 | Support | `/issues` | issues, messages, close/reopen, SLA, KB |
 | Places | `/meeting-places` | meeting place catalogue |
-| Communication | `/conversations`, `/notifications` | chat and notifications |
+| Communication | `/conversations`, `/notifications`, `/devices` | chat, in-app notifications and FCM device tokens |
 | Platform | `/admin` | dashboard, verifications, reports, settings, flags, localization, activity |
 | Hiring | `/job-posts`, `/applications`, `/agreements` | in scope |
 | Uploads | `/uploads` | session metadata and single-shot direct upload |
 | Config | `/config` | public map provider configuration (MapTiler tile/style URLs) |
 | Health | `/ready`, `/health` | readiness and liveness |
 | Dormant | `/payments`, `/broker`, `/companies` | mounted only when the matching flag is true |
+
+## Push notifications
+
+Business events write a row to `notifications` (the in-app inbox) and, when
+Firebase credentials are configured, fan the same payload out through Firebase
+Cloud Messaging to every active device registered via `POST /devices`.
+Delivery respects `notification_preferences.push_enabled`; unregistered tokens
+are revoked. Clients register with platform `android`/`ios` (mobile), `web`
+(client site) or `admin` (console). Push is best-effort: the in-app row remains
+the source of truth when Firebase is unconfigured or a device is offline.
 
 ## Permission enforcement
 

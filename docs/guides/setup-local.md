@@ -76,6 +76,26 @@ BOOTSTRAP_ADMIN_PASSWORD="at-least-12-chars" \
 npm run db:bootstrap-admin
 ```
 
+## Push notifications (Firebase)
+
+In-app notifications work without Firebase. Push delivery needs credentials:
+
+- **API**: set one of `FIREBASE_SERVICE_ACCOUNT_PATH`,
+  `FIREBASE_SERVICE_ACCOUNT_JSON`, `FIREBASE_SERVICE_ACCOUNT_JSON_BASE64`, or the
+  `FIREBASE_PROJECT_ID` / `FIREBASE_CLIENT_EMAIL` / `FIREBASE_PRIVATE_KEY` trio.
+  On Render, base64 of the service-account JSON is the easiest option.
+- **Web and admin**: copy the `VITE_FIREBASE_*` values from `.env.example` into
+  the local `.env`, then add `VITE_FIREBASE_VAPID_KEY` from
+  *Firebase Console → Project settings → Cloud Messaging → Web Push
+  certificates*. Without the VAPID key both sites still show the in-app inbox,
+  but do not register for background push.
+- **Mobile**: `android/app/google-services.json` is already present. iOS push
+  needs `ios/Runner/GoogleService-Info.plist` before it can register a token.
+
+`web/public/firebase-messaging-sw.js` and
+`admin/public/firebase-messaging-sw.js` contain the same public Firebase web
+config. Update them if the Firebase project changes.
+
 ## 5. Mobile
 
 ```bash
