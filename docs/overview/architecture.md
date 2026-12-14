@@ -71,9 +71,13 @@ interpreted this way; the repository stays multi-project.
 
 ## Realtime
 
-Socket.IO carries booking state changes, issue replies and notification badges.
-Events are best-effort: clients must still refetch on resume because sockets drop
-on mobile networks. No authorization decision relies on a socket message.
+Socket.IO carries chat messages, edits, deletions, read receipts and typing
+indicators, plus `notification:new` events for the in-app bell. It is attached
+to the same HTTP server and authenticates each handshake with the shared
+`resolveSbmsUser` session resolver. The REST API remains authoritative: every
+socket write goes through the same service layer, and clients refetch on resume
+because sockets drop on mobile networks. No authorization decision relies on a
+socket message.
 
 ## Uploads
 
