@@ -26,16 +26,38 @@ scope; clients do not display it.
 
 ## Users
 
+Mounted at `/admin/users` and gated by `manage_users`. Administrators hold it
+with `any` scope; support agents hold it with `limited` scope.
+
 | Route | Purpose |
 |---|---|
 | `GET /admin/users` | Cursor-paginated list with `role_codes` |
+| `POST /admin/users` | Create an account with `full_name`, optional `email`/`phone`, `password` and `role_codes` |
 | `GET /admin/users/:id` | Detail and roles |
-| `PATCH /admin/users/:id` | Activate/deactivate, update profile fields |
-| `POST /admin/users/:id/roles` | Grant a role |
-| `DELETE /admin/users/:id/roles/:role` | Revoke a role |
+| `PATCH /admin/users/:id` | Activate/deactivate, update name, email or `is_active` |
+| `POST /admin/users/:id/suspend` | Suspend an account |
+| `POST /admin/users/:id/unsuspend` | Restore an account |
+| `POST /admin/users/:id/roles` | Grant one role |
+| `DELETE /admin/users/:id/roles/:roleId` | Revoke one role |
+| `PUT /admin/users/:id/roles` | Replace the full role set |
+| `GET /admin/users/roles` | Role catalogue |
+| `GET /admin/users/permissions` | Permission catalogue |
+| `GET /admin/users/roles/:id/permissions` | Grants for a role |
 
 Response items include `role_codes: ["client"]`, `is_active`,
 `verification_level` and timestamps.
+
+### Delegated scope
+
+The permission alone is not enough; the service enforces per-row scope:
+
+- An **administrator** may create, edit, suspend and re-role any account.
+- A **support agent** may only manage accounts whose active roles are a non-empty
+  subset of `client` and `provider`. Support/administrator accounts are invisible
+  and cannot be modified, and the agent cannot grant roles above client/provider.
+
+Support agents therefore use the same Users page as administrators, with the
+list, role options and actions scoped to what they are allowed to touch.
 
 ## Verifications
 
@@ -94,7 +116,7 @@ is administrator-only.
 | Review reports | yes | yes |
 | Set report outcome | no | yes |
 | Export reports | no | yes |
-| Users and roles | no | yes |
+| Users and roles | limited (client/provider only) | yes |
 | Settings, flags, localization | no | yes |
 | Full activity log | limited | yes |
 

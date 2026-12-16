@@ -25,9 +25,9 @@ State is plain `ChangeNotifier` exposed through `InheritedNotifier`; no Riverpod
 | Auth | Splash, Login, Register, Forgot password, Verify OTP |
 | Shell | `RoleShell` with per-role tabs |
 | Client | Discover, Provider profile, Book service |
-| Bookings | List, Detail, QR scanner |
+| Bookings | List, Detail (with booking chat), QR scanner |
 | Provider | Dashboard, Profile form, Add service, Work posts |
-| Support | Issue queue, Create issue, Issue detail |
+| Support | Ticket queue, Create ticket, Ticket detail |
 | Console | Overview, Verifications, Reports |
 | Profile | Profile, Edit profile, Settings, Notifications |
 

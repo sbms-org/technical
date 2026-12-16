@@ -23,6 +23,7 @@ description: Pinned technology choices across the API, web, admin console and mo
 | Logging | winston + morgan |
 | Rate limiting | express-rate-limit |
 | Uploads | multer + Cloudinary adapter |
+| AI summaries | Cloudflare Workers AI REST (`CF_AI_MODEL`, free daily neurons) |
 | Scheduling | node-cron |
 
 ## Web (`web/`)
@@ -64,7 +65,7 @@ No Supabase, Riverpod, Prisma, Chapa or image-picking dependencies remain.
 | Site | Generator |
 |---|---|
 | `technical/` | Zensical (MkDocs-style) |
-| `guide-docs/` | Mintlify |
+| `guide-docs/` | Zensical (MkDocs-style) |
 
 ## Deployment assumptions
 

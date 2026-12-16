@@ -59,14 +59,16 @@ List routes return `meta.limit`, `meta.next_cursor` and sometimes
 | Auth | `/auth` | register, login, OTP, refresh, logout, sessions, switch-role |
 | Users | `/users` | profile, preferences, sessions |
 | Catalogue | `/categories`, `/service-types`, `/services` | public reads, provider writes |
-| Providers | `/providers` | search, profile, own profile, stats, hours, badges, verifications |
+| Providers | `/providers` | search, profile, public reviews, own profile, stats, hours, badges, verifications |
 | Bookings | `/bookings` | lifecycle, offers, timeline, actions, check-in, reviews |
 | Showcase | `/work-posts` | feed, own posts, publish/hide, likes, comments, consent |
 | Trust | `/reviews`, `/reports` | reviews and user reports |
-| Support | `/issues` | issues, messages, close/reopen, SLA, KB |
+| Review summaries | `/reviews/summaries` | cached AI summaries, single and batch |
+| Support | `/issues` | support tickets, messages, resolve/close/reopen, SLA, KB |
 | Places | `/meeting-places` | meeting place catalogue |
-| Communication | `/conversations`, `/notifications`, `/devices` | chat, in-app notifications and FCM device tokens |
+| Communication | `/conversations`, `/notifications`, `/devices` | booking chat, in-app notifications and FCM device tokens |
 | Platform | `/admin` | dashboard, verifications, reports, settings, flags, localization, activity |
+| Users admin | `/admin/users` | scoped user management (`manage_users`) |
 | Hiring | `/job-posts`, `/applications`, `/agreements` | in scope |
 | Uploads | `/uploads` | session metadata and single-shot direct upload |
 | Config | `/config` | public map provider configuration (MapTiler tile/style URLs) |

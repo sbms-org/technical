@@ -23,7 +23,7 @@ description: Support agent and administrator console — permissions, pages and 
 | Reports (read) | yes | yes |
 | Report outcome/export | no | yes |
 | Issues | yes | yes |
-| Users and roles | no | yes |
+| Users and roles | limited (client/provider) | any |
 | Categories, meeting places | no | yes |
 | Settings, flags, localization | no | yes |
 | Activity log | limited | full |
@@ -40,6 +40,7 @@ description: Support agent and administrator console — permissions, pages and 
 | `/meeting-places` | Meeting place catalogue |
 | `/reports` | Trust/safety reports |
 | `/issues`, `/issues/:id` | Issue queue and thread |
+| `/messages` | Support inbox (same `/issues` data) |
 | `/trust` | Trust signals |
 | `/platform-settings` | Platform settings |
 | `/feature-flags` | Feature flags |
@@ -55,7 +56,10 @@ All calls go through `src/services/` to `/api/v1`:
 
 - `GET /admin/dashboard`
 - `GET /admin/verifications`, `POST /admin/verifications/:id/approve|reject`
-- `GET /admin/users`, `PATCH /admin/users/:id`
+- `GET /admin/users`, `POST /admin/users`, `PATCH /admin/users/:id`,
+  `POST /admin/users/:id/suspend|unsuspend`, `PUT /admin/users/:id/roles`
+- `GET /issues`, `PATCH /issues/:id`, `GET|POST /issues/:id/messages`,
+  `PATCH|DELETE /issues/:id/messages/:messageId`, `POST /issues/:id/resolve`
 - `GET /admin/reports`, `PATCH /admin/reports/:id`
 - `GET /admin/settings`, `/admin/feature-flags`, `/admin/localization-strings`
 - `GET /admin/activity-logs`

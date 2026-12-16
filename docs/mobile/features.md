@@ -20,8 +20,12 @@ Category chips, search, location filter, a MapTiler provider map and provider
 cards from `GET /providers`. Tapping a card or pin opens the profile.
 
 ### Provider profile
-Bio, verification, rating, availability, services, work posts and a **Book**
-action per service. Disabled when the provider is not accepting bookings.
+Bio, verification, rating, availability, services, **reviews**, an **AI review
+summary**, work posts and a **Book** action per service. The review section sits
+between Services and Work posts. When no summary exists, **Summarize reviews**
+generates one; an existing summary offers **Regenerate** and shows a "New
+reviews" hint when the review set changed. Disabled when the provider is not
+accepting bookings.
 
 ### Book service
 Date/time, meeting mode, address or GPS, note and draft recovery. Sends
@@ -37,6 +41,8 @@ Date/time, meeting mode, address or GPS, note and draft recovery. Sends
 - **Check-in**: provider generates arrival/completion codes; client enters or
   scans them. The QR dialog renders with `qr_flutter`; the scanner uses
   `mobile_scanner`.
+- **Message**: the booking detail opens or creates the booking conversation and
+  pushes the chat screen.
 - **SOS** inside an active booking shares location with the safety team.
 
 ## Provider
@@ -49,10 +55,14 @@ Date/time, meeting mode, address or GPS, note and draft recovery. Sends
 
 ## Support
 
-- **Issue queue** with open/closed filters.
-- **Create issue** from a booking or generally, with draft recovery.
-- **Issue detail** thread, staff status/priority update, internal notes, close
-  and reopen.
+- **Support tab** on every role (clients, providers, support agents and
+  administrators) driven by `RoleShell`.
+- **Ticket queue** with open/closed filters, newest activity first.
+- **Create ticket** from a booking or generally, with draft recovery.
+- **Ticket detail** thread, staff status/priority update, internal notes,
+  message edit/delete, close and reopen.
+- **Live refresh**: the ticket detail polls every 12 seconds while open, so
+  support replies appear without a manual pull.
 
 ## Console
 

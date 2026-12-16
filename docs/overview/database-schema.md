@@ -17,7 +17,7 @@ change the schema is a versioned migration with a working `down()`.
 | Providers | `provider_profiles`, `provider_badges`, `verifications`, `availability_slots` |
 | Bookings | `bookings`, `booking_offers`, `booking_events`, `check_in_codes`, `meeting_places`, `booking_mode_proposals` |
 | Showcase | `work_posts`, `work_post_media`, `post_consents`, `post_likes`, `post_comments`, `post_views` |
-| Trust | `reviews`, `review_dimensions`, `reports`, `report_actions` |
+| Trust | `reviews`, `review_dimensions`, `provider_review_summaries`, `reports`, `report_actions` |
 | Support | `issues`, `issue_messages`, `issue_sla` |
 | Messaging | `conversations`, `conversation_participants`, `messages`, `notifications`, `notification_preferences` |
 | Platform | `platform_settings`, `feature_flags`, `notification_templates`, `localization_strings`, `activity_logs` |
@@ -41,6 +41,7 @@ erDiagram
     bookings ||--o| work_posts : backs
     work_posts ||--o{ post_consents : requires
     bookings ||--o{ reviews : reviewed_by
+    provider_profiles ||--o| provider_review_summaries : summarizes
     users ||--o{ issues : reports
     issues ||--o{ issue_messages : contains
 ```
@@ -85,8 +86,15 @@ erDiagram
 `priority` (`normal|high|urgent`), `assigned_to`, `due_at`.
 
 ### `reviews`
-`booking_id`, `client_id`, `provider_user_id`, `rating_quality`,
-`rating_punctuality`, `rating_communication`, `rating_value`, `comment`.
+`booking_id`, `reviewer_id`, `reviewee_id`, `rating`, `comment`,
+`is_published`. Provider rating stats (`avg_rating`, `rating_count`,
+`total_reviews`) are recomputed from published reviews after a review is written.
+
+### `provider_review_summaries`
+`provider_id` (primary key → `provider_profiles.id`), `reviews_hash` (SHA-256 of
+the sorted review id/rating/comment set), `review_count`, `summary_text`,
+`model_used`, `created_at`, `updated_at`. One row per provider; the hash decides
+whether a cached summary is stale.
 
 ## Migration rules
 
@@ -110,7 +118,17 @@ revision-2 migration:
 - maps issue/report states and priorities;
 - gates payment surfaces off.
 
-Round-trip verification of `0001`–`0020` requires a local MySQL/TiDB instance.
+Later migrations:
+
+- `0021` seeds the curated service catalogue (categories and service types).
+- `0022` adds message edit/delete metadata to ticket messages.
+- `0023` adds `manage_users`, granted to support agents (`limited`) and
+  administrators (`any`).
+- `0024` creates `provider_review_summaries` for the cached AI summaries.
+
+Round-trip verification of the full set requires a local MySQL/TiDB instance.
+`npm run db:migrate` applies every pending migration and `GET /ready` stays
+unready until it does.
 
 ## Related
 

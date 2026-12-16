@@ -12,8 +12,19 @@ Category browsing, text search, distance and rating filters, availability toggle
 and pagination over `GET /providers`.
 
 ### Provider profile
-Bio, verification level, rating, completed bookings, services, work posts and
-reviews. A provider that is not accepting bookings disables the book action.
+Bio, verification level, rating, completed bookings, services, **reviews**,
+**AI review summary** and work posts. The review section sits between Services
+and Work posts and shows every published review with the reviewer name, avatar,
+rating, comment, date and service. A provider that is not accepting bookings
+disables the book action.
+
+### Reviews and the AI summary
+The **What other clients say** section loads a cached summary of the provider's
+published reviews. When no summary exists, **Summarize reviews** generates one on
+demand through the API's Cloudflare Workers AI integration. Once a summary is
+cached, **Regenerate** refreshes it; a **New reviews** chip appears when the
+review set has changed since the cached summary. Summaries are written only from
+review text and are shown with the review count and model.
 
 ### Booking request
 Date and time picker, meeting-mode selector, address or GPS for travel modes,
@@ -23,7 +34,8 @@ and `Idempotency-Key`. A failed request keeps a draft in local storage.
 ### Bookings
 Tabs for active, completed, cancelled and all. Detail shows service, provider,
 timeline, meeting place, location when active, price and actions returned by
-`available-actions`.
+`available-actions`. A **Message** action on the booking detail creates or reuses
+the booking conversation and opens it.
 
 ### Check-in and check-out
 Provider generates a 6-digit code/QR; the client enters or scans it. Codes expire
@@ -35,6 +47,22 @@ Four ratings plus a comment, submitted after completion.
 ### Issues
 Create an issue from a booking or the support page, reply in the thread, close
 and reopen. Priority and status are visible; internal notes are staff-only.
+Authors can edit or delete their own ticket messages.
+
+## Messages
+
+The **Messages** page is a hub with two tabs:
+
+- **Booking chats** — conversations tied to a booking, with message history, read
+  state and mute. Booking conversations come from `/conversations`.
+- **Support tickets** — the ticket inbox backed by `/issues`. Clients and
+  providers see their own tickets; support agents and administrators see the
+  queue. Staff can post internal notes, resolve with an outcome, and use the SLA
+  view.
+
+The two systems stay separate in the API even though they share a page. Direct
+links are `/messages?tab=chats`, `/messages?tab=support`, `/support` and
+`/support/:id`.
 
 ## Provider
 

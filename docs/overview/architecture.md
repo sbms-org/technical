@@ -29,6 +29,7 @@ graph TB
   S --> FCM[Firebase Cloud Messaging]
   S --> SMTP[SMTP / SMS gateway]
   S --> STORE[Upload adapter]
+  S --> CF[Cloudflare Workers AI]
   S -.->|Socket.IO| APP
 ```
 
@@ -71,13 +72,31 @@ interpreted this way; the repository stays multi-project.
 
 ## Realtime
 
-Socket.IO carries chat messages, edits, deletions, read receipts and typing
-indicators, plus `notification:new` events for the in-app bell. It is attached
-to the same HTTP server and authenticates each handshake with the shared
+Socket.IO carries booking-chat messages, edits, deletions, read receipts and
+typing indicators, plus `notification:new` events for the in-app bell. It is
+attached to the same HTTP server and authenticates each handshake with the shared
 `resolveSbmsUser` session resolver. The REST API remains authoritative: every
 socket write goes through the same service layer, and clients refetch on resume
 because sockets drop on mobile networks. No authorization decision relies on a
 socket message.
+
+## Support and messaging
+
+Support tickets (`issues` + `issue_messages`) and booking chat (`conversations` +
+`messages`) are separate domains. Tickets have staff status, priority, SLA and
+internal notes; conversations are participant chat tied to a booking. The web
+**Messages** page and the admin **Messages** inbox surface tickets, while booking
+chat is opened from a booking. Merging their data would leak staff-only notes and
+is deliberately avoided.
+
+## AI review summaries
+
+`reviewSummarizer.service.ts` calls Cloudflare Workers AI over REST and
+`reviewSummaries.service.ts` owns the cache and job rules. Reads are database-only;
+generation is bounded (review count and character budget), deduplicated per
+provider, and chunked for batch runs. A failed inference leaves the last good
+summary in place. The model is configurable so a deprecated free-tier model can
+be replaced without a code change.
 
 ## Uploads
 

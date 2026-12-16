@@ -24,6 +24,7 @@ description: Client and provider portal — structure, routes and API integratio
 | Discovery | `/discover`, `/providers/:id`, `/categories/:id` |
 | Booking | `/bookings`, `/bookings/:id`, `/services/:id/book` |
 | Provider | `/provider`, `/provider/profile`, `/provider/services`, `/provider/bookings`, `/provider/work-posts` |
+| Messages | `/messages` (booking chats + support tickets), `/support`, `/support/:id` |
 | Trust | `/reviews`, `/issues`, `/issues/:id`, `/reports` |
 | Account | `/profile`, `/settings`, `/notifications` |
 | Errors | `/403`, `*` |

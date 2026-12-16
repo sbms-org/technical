@@ -57,6 +57,34 @@ npm run dev
 
 Add the web origin to `CORS_ORIGINS` in `api/.env`.
 
+## AI review summaries (Cloudflare)
+
+Provider review summaries use **Cloudflare Workers AI** over REST. Without the
+credentials the profile still shows reviews and the summary endpoints return a
+clear `AI_NOT_CONFIGURED` error.
+
+1. In the Cloudflare dashboard open **Workers & Pages → AI**.
+2. Create an API token with **Workers AI** permission.
+3. Copy the account id and token into `api/.env`:
+
+```bash
+CF_ACCOUNT_ID=your_cloudflare_account_id
+CF_API_TOKEN=your_cloudflare_api_token
+CF_AI_MODEL=@cf/meta/llama-3.2-3b-instruct
+# optional guardrails
+# CF_AI_TIMEOUT_MS=25000
+# CF_AI_MAX_REVIEWS=40
+# CF_AI_MAX_REVIEW_CHARS=3000
+```
+
+The free tier allows 10,000 neurons/day, resetting at 00:00 UTC. The model is an
+environment value because Cloudflare retires and re-scopes free models over time.
+If a request returns `429`, the cached summary is kept; wait for the daily reset
+or switch `CF_AI_MODEL`.
+
+Run `npm run db:migrate` after pulling so `provider_review_summaries` exists, then
+open any provider profile with published reviews and press **Summarize reviews**.
+
 ## 4. Admin
 
 ```bash
@@ -113,6 +141,8 @@ Use `localhost` for iOS simulators and your LAN IP for physical devices.
 | api | `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` | local MySQL |
 | api | `JWT_SECRET` | 32+ random bytes |
 | api | `CORS_ORIGINS` | `http://localhost:5173,http://localhost:5174` |
+| api | `CF_ACCOUNT_ID`, `CF_API_TOKEN` | Cloudflare Workers AI credentials |
+| api | `CF_AI_MODEL` | `@cf/meta/llama-3.2-3b-instruct` |
 | web/admin | `VITE_API_URL` | `http://localhost:4242/api/v1` |
 | mobile | `SBMS_API_BASE_URL` | `http://10.0.2.2:4242/api/v1` |
 

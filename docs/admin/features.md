@@ -23,8 +23,25 @@ scope.
 ## Users
 
 - Cursor-paginated list with role codes and active state.
-- Grant or revoke roles; deactivate accounts.
+- Create accounts, edit profile fields, grant or revoke roles, suspend and
+  restore.
 - Role changes take effect on the user's next login/switch-role.
+- **Administrators** manage every account and role.
+- **Support agents** hold the same `manage_users` permission with `limited`
+  scope: they only see and modify accounts whose active roles are a subset of
+  `client` and `provider`, and can only assign those two roles.
+
+## Messages
+
+- Support inbox backed by `/issues`, at `/messages`.
+- Tickets show reporter, priority, status, message preview and age, ordered by
+  newest activity.
+- Open a ticket to reply, post an internal note, change status/priority, resolve
+  with an outcome, and read SLA information.
+- Internal notes are hidden from the reporter; authors and staff can edit or
+  delete their own messages.
+- Booking conversations remain a separate system and are not shown here as
+  tickets.
 
 ## Reports and trust
 
